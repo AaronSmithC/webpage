@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Aegis Station Infrastructure</title>
+<meta name="description" content="Flight software, verification and simulation services for lunar surface and orbital projects: cFS flight software, fleet coordination, independent testing, and physics simulation with known ground truth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f3ee;
+    --sheet: #fbfaf7;
+    --ink: #17191b;
+    --text: #3a3e41;
+    --muted: #7b7f82;
+    --rule: #d8d4cb;
+    --rule-strong: #17191b;
+    --line: #17191b;        /* drawing line */
+    --faint: #b9b5ab;       /* drawing construction line */
+    --mark: #c5442d;        /* the one accent: a redline */
+    --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --gutter: clamp(20px, 5vw, 72px);
+    --measure: 1240px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--mark); }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── top bar ─────────────────────────────────────────── */
+  header.bar { border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 10; }
+  .bar-in { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+  .firm { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; text-decoration: none; }
+  .firm span { color: var(--muted); font-weight: 400; }
+  nav.top { display: flex; gap: 22px; flex-wrap: wrap; }
+  nav.top a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  nav.top a:hover { color: var(--ink); }
+
+  /* ── hero ────────────────────────────────────────────── */
+  .hero { padding-top: clamp(48px, 9vw, 120px); padding-bottom: clamp(32px, 5vw, 64px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
+  h1 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(34px, 5.4vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .lede { margin: 28px 0 0; max-width: 58ch; font-size: clamp(16px, 1.3vw, 18px); color: var(--text); }
+  .titleblock { border-top: 1px solid var(--rule-strong); }
+  .titleblock div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .titleblock dt { color: var(--muted); }
+  .titleblock dd { margin: 0; color: var(--ink); text-align: right; }
+  dl.titleblock { margin: 0; }
+
+  /* ── drawings ────────────────────────────────────────── */
+  figure { margin: 0; }
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); }
+  .sheet svg { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .dw { fill: none; stroke: var(--line); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .dw-thin { fill: none; stroke: var(--line); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+  .dw-faint { fill: none; stroke: var(--faint); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+  .dw-dash { fill: none; stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+  .dw-mark { fill: none; stroke: var(--mark); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .fill-ink { fill: var(--line); }
+  .fill-mark { fill: var(--mark); }
+  .fill-sheet { fill: var(--sheet); }
+  .t { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; fill: var(--muted); text-transform: uppercase; }
+  .t-ink { fill: var(--ink); }
+  .t-mark { fill: var(--mark); }
+  .photo { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+
+  /* ── sections ────────────────────────────────────────── */
+  section.part { border-top: 1px solid var(--rule-strong); padding: clamp(40px, 6vw, 88px) 0; }
+  .part-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 96px); }
+  .part-head { position: sticky; top: 84px; align-self: start; }
+  .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mark); }
+  h2 { margin: 6px 0 14px; font-weight: 300; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); }
+  .part-head p { margin: 0 0 28px; max-width: 44ch; }
+  .items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .items li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 0 12px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .items .n { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 5px; }
+  h3 { margin: 0 0 6px; font-weight: 500; font-size: 18px; line-height: 1.3; color: var(--ink); }
+  .items p { margin: 0; max-width: 62ch; }
+
+  /* ── jobs ────────────────────────────────────────────── */
+  .section-lede { margin: 0; max-width: 64ch; font-size: clamp(16px, 1.3vw, 18px); }
+  .jobs { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 5vw, 80px); padding: clamp(24px, 3.5vw, 44px) 0; border-bottom: 1px solid var(--rule); }
+  .job h3 { margin: 6px 0 10px; font-weight: 300; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.01em; }
+  .job-head p { margin: 0; max-width: 48ch; }
+  .job-terms { margin: 0; border-top: 1px solid var(--rule); }
+  .job-terms > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 0 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .job-terms dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+  .job-terms dd { margin: 0; font-size: 15px; }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); margin-top: clamp(28px, 4vw, 48px); align-items: start; }
+
+  /* ── schedules (tables) ──────────────────────────────── */
+  .schedule { margin-top: clamp(32px, 5vw, 64px); }
+  .schedule-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); }
+  td { vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  td:first-child { color: var(--ink); font-weight: 500; }
+  td:last-child, th:last-child { padding-right: 0; }
+  td.pg { font-family: var(--mono); font-size: 12px; line-height: 1.9; }
+  th:first-child { width: 24%; }
+  th:last-child { width: 31%; }
+  .note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* ── limits and contact ──────────────────────────────── */
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: 28px; }
+  .cols > div { border-top: 1px solid var(--rule); padding-top: 16px; }
+  .cols p { margin: 0; }
+  .contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: clamp(28px, 6vw, 96px); align-items: end; }
+  .mail { font-weight: 300; font-size: clamp(24px, 3.6vw, 48px); letter-spacing: -0.015em; color: var(--ink); text-decoration-color: var(--mark); overflow-wrap: anywhere; }
+  .refs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .refs li { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .part-grid, .contact, .job, .figs { grid-template-columns: minmax(0, 1fr); }
+    .job-terms > div { grid-template-columns: minmax(0, 1fr); }
+    .part-head { position: static; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    header.bar { position: static; }
+    nav.top { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="firm" href="index.html">Aegis Station Infrastructure <span>/ Services</span></a>
+    <nav class="top">
+      <a href="#jobs">Jobs</a>
+      <a href="#basis">Basis</a>
+      <a href="#runs">Runs</a>
+      <a href="#limits">Limits</a>
+      <a href="#contact">Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══ HERO ═══ -->
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Flight software, verification and simulation for lunar and orbital projects.</h1>
+      <p class="lede">Services offered by Aegis Station Infrastructure, separate from the station program. Five defined jobs are listed below, each with what you supply, what you receive, and the work of ours it is based on.</p>
+    </div>
+    <dl class="titleblock">
+      <div><dt>Sheet</dt><dd>S-00 Services</dd></div>
+      <div><dt>Issued</dt><dd>November 2026</dd></div>
+      <div><dt>Jobs offered</dt><dd>5</dd></div>
+      <div><dt>Flight software stacks</dt><dd>9, on cFS</dd></div>
+      <div><dt>Largest fleet run</dt><dd>84 vehicles</dd></div>
+      <div><dt>Flown on hardware</dt><dd>None</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="wrap">
+  <figure>
+    <!-- Optional photograph or rendered image: add images/services-hero.jpg and it is shown above the drawing. -->
+    <img class="photo" src="images/services-hero.jpg" alt="" onerror="this.remove()" style="margin-bottom:16px">
+    <div class="sheet">
+      <svg viewBox="0 0 1200 380" role="img" aria-label="Site plan: four survey areas, each a grid of four cells walked in sequence, with two rovers and their routes between areas.">
+        <!-- construction grid -->
+        <g class="dw-faint">
+          <path d="M40 60H1160M40 140H1160M40 220H1160M40 300H1160"/>
+          <path d="M120 30V350M320 30V350M520 30V350M720 30V350M920 30V350M1120 30V350"/>
+        </g>
+        <!-- four areas: a 2 x 2 grid of cells each, walked from the lower left -->
+        <defs>
+          <g id="area">
+            <rect class="dw fill-sheet" x="0" y="0" width="150" height="80"/>
+            <path class="dw-faint" d="M75 0V80M0 40H150"/>
+            <path class="dw-thin" d="M37 60H113V20H37"/>
+            <circle class="fill-ink" cx="37" cy="60" r="3.2"/><circle class="fill-ink" cx="113" cy="60" r="3.2"/>
+            <circle class="fill-ink" cx="113" cy="20" r="3.2"/><circle class="fill-ink" cx="37" cy="20" r="3.2"/>
+          </g>
+        </defs>
+        <use href="#area" x="170" y="200"/><use href="#area" x="470" y="200"/>
+        <use href="#area" x="770" y="200"/><use href="#area" x="170" y="60"/>
+        <!-- transit: WOK 1 from area 1 to area 4, WOK 2 from area 2 to area 3 -->
+        <path class="dw-dash" d="M207 212V128"/>
+        <path class="dw-dash" d="M591 216Q700 150 800 254"/>
+        <!-- drilled cells -->
+        <circle class="dw-mark" cx="207" cy="220" r="8"/><circle class="dw-mark" cx="583" cy="220" r="8"/>
+        <!-- rovers, where they are now -->
+        <rect class="dw-mark" x="276" y="113" width="14" height="14"/><text class="t t-mark" x="332" y="123">WOK 1</text>
+        <rect class="dw-mark" x="876" y="213" width="14" height="14"/><text class="t t-mark" x="932" y="223">WOK 2</text>
+        <!-- labels -->
+        <text class="t t-ink" x="170" y="296">Area 1</text><text class="t t-ink" x="470" y="296">Area 2</text>
+        <text class="t t-ink" x="770" y="296">Area 3</text><text class="t t-ink" x="170" y="52">Area 4</text>
+        <text class="t" x="170" y="310">2 × 2 cells · surveyed once</text>
+        <!-- scale bar and north -->
+        <g transform="translate(980 322)"><path class="dw" d="M0 0H120M0 -4V4M60 -4V4M120 -4V4"/><text class="t" x="0" y="18">0</text><text class="t" x="52" y="18">10</text><text class="t" x="108" y="18">20 m</text></g>
+        <g transform="translate(1120 80)"><path class="dw" d="M0 22V-22M-7 -10L0 -22L7 -10"/><text class="t t-ink" x="-4" y="38">X</text></g>
+        <g transform="translate(980 60)"><circle class="dw-mark" cx="6" cy="0" r="6"/><text class="t" x="20" y="3">Drilled cell</text>
+          <path class="dw-dash" d="M0 20H12"/><text class="t" x="20" y="23">Transit</text>
+          <path class="dw-thin" d="M0 40H12"/><text class="t" x="20" y="43">Survey path</text></g>
+      </svg>
+    </div>
+    <figcaption><span>Fig. 1 — Two rovers, four survey areas, one site frame</span><span>Plan</span></figcaption>
+  </figure>
+</div>
+
+<!-- ═══ 01 JOBS ═══ -->
+<section class="part" id="jobs" style="margin-top:clamp(48px,7vw,104px)">
+  <div class="wrap">
+    <div class="num">01</div>
+    <h2>Five jobs</h2>
+    <p class="section-lede">Each job is defined by what you supply and what you receive. Jobs 1 to 3 end in a report and need no integration with your team. Write for a quote.</p>
+    <ol class="jobs">
+      <li class="job">
+        <div class="job-head">
+          <div class="num">Job 1</div>
+          <h3>Run your flight software as a fleet</h3>
+          <p>Your flight software is run as several instances on one host under a coordinator, each with its own number, link and data store. The purpose is to find faults that a single-vehicle test does not.</p>
+        </div>
+        <dl class="job-terms">
+          <div><dt>You supply</dt><dd>A cFS build that runs on Linux, with its simulator, and the commands and telemetry needed to start a mission and see its state.</dd></div>
+          <div><dt>You receive</dt><dd>The build running as a numbered fleet, and a written report of what failed: commands sent before telemetry had updated, instances writing the same files, work assigned twice, and anything else found.</dd></div>
+          <div><dt>Basis</dt><dd>Done on our prospecting rover and tanker stacks. The rover run found two faults, described on the <a href="foreman.html#simulation">Foreman page</a>.</dd></div>
+        </dl>
+      </li>
+      <li class="job">
+        <div class="job-head">
+          <div class="num">Job 2</div>
+          <h3>Fault scenario campaign</h3>
+          <p>A set of fault scenarios is written for your system, run against the flight software image in simulation, and recorded.</p>
+        </div>
+        <dl class="job-terms">
+          <div><dt>You supply</dt><dd>A running flight software image with a simulator, or an operations concept detailed enough to build the scenarios from.</dd></div>
+          <div><dt>You receive</dt><dd>The scenario scripts, a pass or fail result for each, and the recorded runs.</dd></div>
+          <div><dt>Basis</dt><dd>Scripted fault libraries on four of our stacks: the <a href="ahid.html">inspection drone</a>, the <a href="hub_ring_boundary.html">crossing</a>, the <a href="gradientone.html">rotating platform</a> and the <a href="aocn.html">compute node</a>.</dd></div>
+        </dl>
+      </li>
+      <li class="job">
+        <div class="job-head">
+          <div class="num">Job 3</div>
+          <h3>Repository release audit</h3>
+          <p>A read-only audit of a repository before it is published or shared with a partner. Nothing in the repository is changed.</p>
+        </div>
+        <dl class="job-terms">
+          <div><dt>You supply</dt><dd>Read access to the repository and its history, and the intended audience and licence.</dd></div>
+          <div><dt>You receive</dt><dd>A list of blockers with their locations: build failures from a clean clone, secrets or third-party names in the tree or the history, and licence and notice gaps.</dd></div>
+          <div><dt>Basis</dt><dd>Three audits of our own repositories, the largest covering sixteen.</dd></div>
+        </dl>
+      </li>
+      <li class="job">
+        <div class="job-head">
+          <div class="num">Job 4</div>
+          <h3>Flight software for a second vehicle or an instrument</h3>
+          <p>A flight software image on NASA's core Flight System for a vehicle or instrument your team is not staffed for, built against your interfaces.</p>
+        </div>
+        <dl class="job-terms">
+          <div><dt>You supply</dt><dd>The interface definitions and requirements for the vehicle or instrument, and the hardware interface it must port to.</dd></div>
+          <div><dt>You receive</dt><dd>A cFS image with its mission applications, a simulator behind the hardware abstraction layer, an operator console, and the tests.</dd></div>
+          <div><dt>Basis</dt><dd>Nine stacks built this way, listed below. Two are public: <a href="https://github.com/Aegis-Station-Infrastructure/lrmh-cfs">lrmh-cfs</a> and <a href="https://github.com/Aegis-Station-Infrastructure/wok-cfs">wok-cfs</a>.</dd></div>
+        </dl>
+      </li>
+      <li class="job">
+        <div class="job-head">
+          <div class="num">Job 5</div>
+          <h3>Fleet operations model for a proposal</h3>
+          <p>Your fleet and site are run as a schedule in simulation, so the vehicle counts and throughput in a proposal come from a run.</p>
+        </div>
+        <dl class="job-terms">
+          <div><dt>You supply</dt><dd>Vehicle types and counts, cycle times, the site's stations or pads, and any rate the fleet has to meet.</dd></div>
+          <div><dt>You receive</dt><dd>The fleet run over one or more operating days: throughput, where vehicles wait, what a breakdown costs, and the model itself.</dd></div>
+          <div><dt>Basis</dt><dd>The <a href="fleet_commander.html">tanker fleet</a> on a launch schedule, and an excavator and dumper pit on the <a href="foreman.html">Foreman page</a>.</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ 02 BASIS ═══ -->
+<section class="part" id="basis">
+  <div class="wrap">
+    <div class="num">02</div>
+    <h2>What the jobs rest on</h2>
+    <p class="section-lede">The existing stacks share one structure. Fleet tests compare instances with a baseline. Instrument simulations are scored against the model that produced the data.</p>
+    <div class="figs">
+      <figure>
+          <div class="sheet">
+            <svg viewBox="0 0 440 300" role="img" aria-label="Section: operator console above mission applications, above the hardware abstraction layer, above the customer's hardware or a simulator.">
+              <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#b9b5ab" stroke-width="0.8"/></pattern></defs>
+              <rect class="dw-thin" x="60" y="26" width="320" height="34"/><text class="t t-ink" x="74" y="47">Operator console</text>
+              <path class="dw-dash" d="M220 60V84"/>
+              <rect class="dw" x="60" y="84" width="320" height="72"/>
+              <g class="dw-thin"><rect x="74" y="114" width="44" height="16"/><rect x="126" y="114" width="44" height="16"/><rect x="178" y="114" width="44" height="16"/><rect x="230" y="114" width="44" height="16"/><rect x="282" y="114" width="44" height="16"/></g>
+              <text class="t t-ink" x="74" y="104">Mission applications</text><text class="t" x="74" y="147">Same on simulator and hardware</text>
+              <rect class="dw" x="60" y="156" width="320" height="30"/><text class="t t-mark" x="74" y="175">Hardware abstraction layer</text>
+              <path class="dw-mark" d="M60 186H380"/>
+              <rect x="60" y="186" width="150" height="70" class="dw-thin" style="fill:url(#hatch)"/>
+              <rect class="dw-thin" x="230" y="186" width="150" height="70"/>
+              <text class="t t-ink" x="72" y="276">Customer hardware</text><text class="t t-ink" x="242" y="276">Simulator</text>
+              <text class="t" x="400" y="194" transform="rotate(90 400 194)">Port here</text>
+            </svg>
+          </div>
+          <figcaption><span>Fig. 2 — Stack structure</span></figcaption>
+        </figure>
+      <figure>
+          <div class="sheet">
+            <svg viewBox="0 0 440 300" role="img" aria-label="Diagram: four instances of the same software run in parallel; a baseline run below; one instance departs from the baseline and is marked.">
+              <g class="dw-faint"><path d="M70 40V250M150 40V250M230 40V250M310 40V250M390 40V250"/></g>
+              <text class="t" x="20" y="64">V1</text><text class="t" x="20" y="104">V2</text><text class="t" x="20" y="144">V3</text><text class="t" x="20" y="184">V4</text><text class="t t-ink" x="20" y="234">Base</text>
+              <path class="dw" d="M50 60H400"/><path class="dw" d="M50 100H400"/><path class="dw" d="M50 180H400"/>
+              <path class="dw" d="M50 140H228"/><path class="dw-mark" d="M228 140C250 140 252 122 276 122H400"/>
+              <path class="dw-dash" d="M50 230H400"/>
+              <g class="fill-ink"><circle cx="70" cy="60" r="2.6"/><circle cx="150" cy="60" r="2.6"/><circle cx="230" cy="60" r="2.6"/><circle cx="310" cy="60" r="2.6"/><circle cx="390" cy="60" r="2.6"/>
+                <circle cx="70" cy="100" r="2.6"/><circle cx="150" cy="100" r="2.6"/><circle cx="230" cy="100" r="2.6"/><circle cx="310" cy="100" r="2.6"/><circle cx="390" cy="100" r="2.6"/>
+                <circle cx="70" cy="140" r="2.6"/><circle cx="150" cy="140" r="2.6"/>
+                <circle cx="70" cy="180" r="2.6"/><circle cx="150" cy="180" r="2.6"/><circle cx="230" cy="180" r="2.6"/><circle cx="310" cy="180" r="2.6"/><circle cx="390" cy="180" r="2.6"/></g>
+              <circle class="dw-mark" cx="230" cy="140" r="11"/><circle class="fill-mark" cx="230" cy="140" r="2.6"/>
+              <text class="t t-mark" x="248" y="158">Departs from baseline</text>
+              <text class="t" x="50" y="274">Mission time →</text>
+            </svg>
+          </div>
+          <figcaption><span>Fig. 3 — Instances against a baseline</span></figcaption>
+        </figure>
+      <figure>
+          <div class="sheet">
+            <svg viewBox="0 0 440 300" role="img" aria-label="Section through the ground: a seismic source and four geophones on the surface, ray paths refracting along a layer boundary, and an ice lens; the estimated boundary is drawn against the modelled one.">
+              <path class="dw" d="M30 80H410"/>
+              <g class="dw-faint"><path d="M30 80l-8 10M60 80l-8 10M90 80l-8 10M120 80l-8 10M150 80l-8 10M180 80l-8 10M210 80l-8 10M240 80l-8 10M270 80l-8 10M300 80l-8 10M330 80l-8 10M360 80l-8 10M390 80l-8 10"/></g>
+              <path class="dw" d="M30 172C120 160 200 186 290 170S380 164 410 168"/>
+              <path class="dw-mark" d="M30 178C120 168 200 190 290 176S380 170 410 173" stroke-dasharray="5 4"/>
+              <path class="dw-thin" d="M236 196c22-14 74-12 96 2c-20 16-76 16-96-2z"/>
+              <g class="dw-faint"><path d="M244 196h80M252 202h64M250 190h70"/></g>
+              <rect class="fill-ink" x="64" y="68" width="16" height="12"/>
+              <path class="dw-thin" d="M72 80L130 168H170L150 80M72 80L130 168H250L230 80M72 80L130 168H330L310 80M72 80L130 168H398L384 80"/>
+              <g class="fill-sheet"><path class="dw" d="M144 80l6-12l6 12z"/><path class="dw" d="M224 80l6-12l6 12z"/><path class="dw" d="M304 80l6-12l6 12z"/><path class="dw" d="M378 80l6-12l6 12z"/></g>
+              <text class="t t-ink" x="56" y="56">Source</text><text class="t t-ink" x="224" y="56">Geophones</text>
+              <text class="t" x="34" y="154">Regolith</text><text class="t" x="34" y="236">Layer 2</text><text class="t t-ink" x="262" y="232">Ice lens</text>
+              <g transform="translate(34 262)"><path class="dw" d="M0 0H22"/><text class="t" x="30" y="3">Model (truth)</text><path class="dw-mark" d="M150 0H172" stroke-dasharray="5 4"/><text class="t" x="180" y="3">Estimate</text></g>
+            </svg>
+          </div>
+          <figcaption><span>Fig. 4 — Estimate against the model</span></figcaption>
+        </figure>
+    </div>
+    <div class="schedule">
+      <div class="schedule-title"><span class="label">Schedule A — Existing stacks</span><span class="label">9 + coordinators</span></div>
+      <div class="scroll">
+      <table>
+            <thead><tr><th>Stack</th><th>What the software does</th><th>Page</th></tr></thead>
+            <tbody>
+              <tr><td>Prospecting rover</td><td>Seismic survey, coupling checks, drilling and evolved-gas sampling, as a grid of survey cells</td><td class="pg"><a href="wok.html">WOK</a></td></tr>
+              <tr><td>Regolith mechanics head</td><td>A nine-phase bearing test per site, for an instrument carried on a host rover</td><td class="pg"><a href="lrmh.html">LRMH</a></td></tr>
+              <tr><td>Pressurized rover</td><td>Thermal, power, life support, radiation, communications, and waypoint navigation with a range gate</td><td class="pg"><a href="Aegis_Class_Rover.html">Rover</a></td></tr>
+              <tr><td>Tanker</td><td>A complete sortie from surface to orbit and back; one image copied across the fleet</td><td class="pg"><a href="lunar_tanker_fleet.html">Tanker fleet</a></td></tr>
+              <tr><td>Hopper</td><td>Crewed surface-to-surface and surface-to-orbit flights, in simulation</td><td class="pg"><a href="short_hopper.html">Short Hopper</a></td></tr>
+              <tr><td>Hull inspection drone</td><td>Inspection sorties over a station's exterior, by surface and grid cell</td><td class="pg"><a href="ahid.html">AHID</a></td></tr>
+              <tr><td>Station mechanisms</td><td>The hub and ring crossing, a rotating research platform, an orbital compute node</td><td class="pg"><a href="hub_ring_boundary.html">Crossing</a> · <a href="gradientone.html">Gradient One</a> · <a href="aocn.html">AOCN</a></td></tr>
+              <tr><td>Coordinators</td><td>A tanker fleet dispatcher, a like-fleet foreman, a mixed-fleet tier</td><td class="pg"><a href="fleet_commander.html">Fleet Commander</a> · <a href="foreman.html">Foreman</a> · <a href="mixed-fleet-surface-operations.html">Mixed fleet</a></td></tr>
+            </tbody>
+          </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 RUNS ═══ -->
+<section class="part" id="runs">
+  <div class="wrap">
+    <div class="num">03</div>
+    <h2>Runs completed</h2>
+    <!-- Optional image: add images/services-fleet.jpg and it is shown here. -->
+    <img class="photo" src="images/services-fleet.jpg" alt="" onerror="this.remove()" style="margin:20px 0 8px">
+    <div class="schedule" style="margin-top:28px">
+      <div class="schedule-title"><span class="label">Schedule B — Runs to date</span><span class="label">Each with the page that documents it</span></div>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Run</th><th>Result</th><th>Page</th></tr></thead>
+        <tbody>
+          <tr><td>84 tankers, one coordinator</td><td>82 flying and a reserve of two over eleven pads; each vehicle a complete flight software stack, all on one host</td><td class="pg"><a href="fleet_commander.html">Fleet Commander</a></td></tr>
+          <tr><td>Two prospecting rovers, four areas</td><td>Each rover numbered, told its start point and sent areas in turn; each area surveyed once; sixteen sites in one frame; data products separate per rover</td><td class="pg"><a href="foreman.html#simulation">Foreman</a></td></tr>
+          <tr><td>Mixed fleet, one site</td><td>Excavators and dumpers (in-process models) sharing stations and queues, alongside prospecting-rover flight software instances, on one console</td><td class="pg"><a href="foreman.html">Foreman</a> · <a href="mixed-fleet-surface-operations.html">Mixed fleet</a></td></tr>
+          <tr><td>Seismic survey against ground truth</td><td>Onboard picks and drill readings compared with the simulated subsurface that produced them</td><td class="pg"><a href="wok.html">WOK</a></td></tr>
+          <tr><td>Public repositories</td><td>Flight software for the regolith penetrometer and the prospecting kit, under Apache 2.0</td><td class="pg"><a href="https://github.com/Aegis-Station-Infrastructure/lrmh-cfs">lrmh-cfs</a> · <a href="https://github.com/Aegis-Station-Infrastructure/wok-cfs">wok-cfs</a></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">The other flight software repositories are private and are available for evaluation under agreement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 LIMITS ═══ -->
+<section class="part" id="limits">
+  <div class="wrap">
+    <div class="num">04</div>
+    <h2>Limits</h2>
+    <p class="section-lede">Everything here has been run in simulation; none of it has run on hardware. The work is done by one engineer, on the company's own systems, and none of these jobs has yet been done for a customer.</p>
+  </div>
+</section>
+
+<!-- ═══ 05 CONTACT ═══ -->
+<section class="part" id="contact">
+  <div class="wrap">
+    <div class="num">05</div>
+    <h2>Write for a quote</h2>
+    <div class="contact" style="margin-top:24px">
+      <div>
+        <a class="mail" href="mailto:contact@aegisstation.com">contact@aegisstation.com</a>
+        <p style="max-width:52ch; margin:18px 0 0">Give the job number and the vehicle or system it concerns. Replies come from the engineer who would do the work.</p>
+      </div>
+      <ul class="refs">
+        <li><a href="engagement.html">Engage</a> — who the company works with, and on what terms</li>
+        <li><a href="index.html">Aegis Station</a> — the program</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="label">Aegis Station Infrastructure LLC</span>
+    <span class="label">Services · November 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
