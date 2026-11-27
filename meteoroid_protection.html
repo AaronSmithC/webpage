@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+  <title>Aegis Station — Meteoroid Protection</title>
+
+  <meta name="description" content="What strikes two square kilometres of ring wall in a 100 km lunar orbit, meteoroids and ejecta thrown up from the surface, and what a spaced outer wall buys over a single skin of the same mass. From a model, with a wall to fire at."/>
+  <meta name="keywords" content="Aegis Station, meteoroid, micrometeoroid, Whipple shield, ballistic limit, lunar ejecta, low lunar orbit, rotating habitat, water shield"/>
+  <meta name="author" content="Aegis Station"/>
+
+  <meta property="og:title" content="Aegis Station — Meteoroid Protection"/>
+  <meta property="og:description" content="Meteoroids and lunar ejecta against the wall of a rotating habitat, from a model, with a wall to fire at."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://aegisstation.com/images/meteoroid_protection_hero.jpg"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+
+  <style>
+html,body{margin:0}
+body{font-size:14px}
+[hidden]{display:none!important}
+/* Layout: one 900px column on the aegisstation.com dark page, figures full width with captions, numbers in tables. Same system as the Rotational Dynamics Rev 0 page. */
+:root{
+  --bg:#0b0b0b; --surface:#101010; --line:#2b2b2b; --fg:#e6e6e6; --muted:#9a9a9a;
+  --acc:#4dd0e1; --acc-dim:#1e5e66; --warn:#d3756a;
+  --plate:#e7772f; --spaced:#3fc3d6; --water:#12384d; --water-line:#2f7ea6; --metal:#8f8f8f; --hot:#ffd27a; --ejecta:#9887ef;
+  --display:"Orbitron",system-ui,sans-serif; --body:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding-block:2.2rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);letter-spacing:.5px;text-wrap:balance;margin:0}
+h1{font-size:1.9rem;margin:.2rem 0 .6rem}
+h2{font-size:1.2rem;margin:2.2rem 0 .6rem}
+h3{font-size:.95rem;margin:1.2rem 0 .4rem}
+.kicker{color:var(--muted);margin:0;font-size:.95rem;letter-spacing:1px;text-transform:uppercase}
+p{color:var(--fg);max-width:68ch}
+p.lead{color:var(--muted)}
+.pill{display:inline-block;padding:.15rem .55rem;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--muted);margin:.25rem .3rem 0 0}
+figure{margin:1.2rem 0 .4rem;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.8rem .8rem .6rem}
+figure svg,figure canvas{display:block;width:100%;height:auto;max-width:100%;color:var(--fg)}
+.plot{position:relative;overflow-x:auto}
+.plot svg,.plot canvas{min-width:560px}
+th:first-child,td:first-child{min-width:8.5rem}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;font-size:.8rem;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+.tip b{font-weight:600}
+.tip i{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.35rem}
+figcaption{margin:.6rem 0 0;font-size:.86rem;color:var(--muted);line-height:1.5}
+svg text{font-family:var(--body);font-size:11px;fill:var(--fg)}
+svg .lab{fill:var(--muted);font-size:10px}
+svg .hd{font-family:var(--display);font-size:11px;letter-spacing:.8px;fill:var(--fg)}
+svg .tk{fill:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin:.8rem 0 0;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.72rem;letter-spacing:.6px;color:var(--fg)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.you td{color:var(--acc)}
+.tbl{overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem .7rem;align-items:center;margin:.6rem 0 .2rem;font-size:.85rem;color:var(--muted)}
+.ctl button{font:inherit;font-family:var(--display);font-size:.72rem;letter-spacing:.6px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.45rem .75rem;cursor:pointer}
+.ctl button:hover{border-color:var(--acc)}
+.ctl button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.ctl button:focus-visible,.sl input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem 1.2rem;margin:.6rem 0 .2rem}
+.sl{min-width:0;font-size:.85rem}
+.sl label{display:flex;justify-content:space-between;gap:.5rem;color:var(--muted)}
+.sl output{color:var(--fg);font-variant-numeric:tabular-nums}
+.sl input{width:100%;accent-color:var(--acc);margin:0}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem .9rem;margin:.6rem 0 .2rem}
+.ro div{min-width:0}
+.ro .k{display:block;font-size:.72rem;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--fg)}
+.ro .v.bad{color:var(--warn)}
+.ro .v.good{color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.82rem;color:var(--fg);margin:0 0 .3rem}
+.legend i{display:inline-block;width:1.1rem;height:3px;border-radius:2px;vertical-align:middle;margin-right:.4rem}
+.forks{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:.8rem}
+@media (min-width:720px){.forks{grid-template-columns:1fr 1fr}}
+.fork{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.8rem .95rem;min-width:0}
+.fork h3{margin:0 0 .3rem;font-size:.85rem}
+.fork p{font-size:.88rem;margin:.25rem 0;max-width:none}
+.fork .rec{color:var(--acc);font-weight:600}
+.fork.flag{border-color:var(--warn)}
+.fork.flag .rec{color:var(--warn)}
+.note{color:var(--muted);font-size:.88rem}
+ul{padding-left:1.1rem;max-width:68ch}
+li{margin:.3rem 0}
+
+/* the site's own: links, the hero and the clip, the way back */
+.wrap p{margin:0 0 .9rem}
+.wrap a{color:#ffffff;text-decoration:underline}
+.kicker a{color:inherit}
+figure img,figure video{display:block;width:100%;height:auto;border-radius:8px}
+figure.hero{padding:0;overflow:hidden}
+figure.hero img{border-radius:12px 12px 0 0}
+figure.hero figcaption{padding:0 .9rem .7rem}
+.toc{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.9rem 1rem;margin-top:1.2rem}
+.toc ul{list-style:none;padding:0;margin:0;line-height:1.75}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.rule{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
+.back{display:inline-block;margin-top:1rem;padding:.7rem 1rem;border-radius:10px;border:1px solid var(--line);background:#141414;text-decoration:none!important}
+.back:hover{background:#1a1a1a}
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <p class="kicker"><a href="aegis_station.html">Aegis Station</a></p>
+  <h1>Meteoroid Protection</h1>
+  <p class="lead">Each of the station's three rings is a tube 100 m across with 3 m of water in its wall, and together they present two square kilometres to space, in an orbit 100 km above the Moon. This page is what strikes that wall and how often, what a spaced outer wall buys over a single skin of the same mass, and what a strike does to a wall with water behind it.</p>
+  <p class="lead">Behind it is a model with 58 checks against results known without it. The figures are drawn by the model's equations as the page loads, and the wall in section 3 can be fired at. Nothing here is built or tested, and one part of it, the ejecta from the lunar surface, rests on a 1969 model carried well past where it was meant to be used. That part is marked wherever it appears.</p>
+
+  <figure class="hero">
+    <img src="images/meteoroid_protection_hero.jpg" width="1672" height="941" alt="A close view along the outside of a ring, with the Moon below and the Earth small in the distance. A panel of the thin outer skin is cut away to show the gap behind it, the lattice frames that hold the skin off, and the heavier wall beneath. A meteoroid has just punched a small hole in the outer skin, and from the hole a spray of glowing dust widens across the gap onto the inner wall."/>
+    <figcaption>A meteoroid a moment after it meets the outer skin, with a panel cut away to show the gap. It goes through the skin as a point and reaches the wall behind as a wide, spent cloud. An illustration, not a result: the numbers are below, and the wall in section 3 can be fired at.</figcaption>
+  </figure>
+
+  <div class="toc"><ul>
+    <li><a href="#strikes">1. What strikes the station</a></li>
+    <li><a href="#ejecta">2. Ejecta from the lunar surface</a></li>
+    <li><a href="#wall">3. One wall or two</a></li>
+    <li><a href="#leak">4. A cell opened to vacuum</a></li>
+    <li><a href="#energy">5. The energy, and the water</a></li>
+    <li><a href="#open">6. What follows, and what is open</a></li>
+    <li><a href="#status">7. What changed, and what this is</a></li>
+  </ul></div>
+
+  <h2 id="strikes">1. What strikes the station</h2>
+  <p>The interplanetary flux at the Earth's distance from the Sun, less what the Moon hides. There is no orbital debris to speak of here, so meteoroids are the whole of the fast population. A space station's wall is designed against a particle of about a centimetre because its few thousand square metres will almost never meet one. This station's rings present two square kilometres, and they will.</p>
+  <figure>
+    <div class="legend"><span><i style="background:var(--acc)"></i>Meteoroids</span><span><i style="background:var(--ejecta)"></i>Ejecta from the lunar surface</span></div>
+    <div class="plot"><svg id="fluxfig" viewBox="0 0 880 380" role="img" aria-label="Strikes on the station per year against particle diameter, on logarithmic scales, for meteoroids and for ejecta from the lunar surface"></svg><div class="tip" id="fluxtip" hidden></div></div>
+    <figcaption>Strikes a year on the whole station by particles of a diameter or larger. Meteoroids: Grün's 1985 flux, 0.66 of it left by the Moon at 100 km, particles taken as spheres of 2.5 g/cm³. Above about 4 cm that flux is past the data it was fitted to and probably runs low. The ejecta line is the least certain thing on the page (section 2).</figcaption>
+  </figure>
+  <div class="tbl"><table id="hitstbl"></table></div>
+
+  <h3>The sky from 100 km</h3>
+  <figure>
+    <svg id="skyfig" viewBox="0 0 880 250" role="img" aria-label="The Moon and the station's orbit to scale, with the cone of sky the Moon hides"></svg>
+    <figcaption>To scale. The lunar horizon is 19° below the station's own, so the Moon hides a cone of 71° half-angle and a third of the flux with it. With the spin axis on the orbit normal every part of a ring's wall turns through the sheltered side and the open one once a rotation, so the rings see the average.</figcaption>
+  </figure>
+
+  <h2 id="ejecta">2. Ejecta from the lunar surface</h2>
+  <p>Every meteoroid that strikes the Moon throws up many times its own mass, slowly. Almost all of it falls back within a few kilometres. A particle leaving at 45° needs <span id="ejmin"></span> km/s to reach the station's height, where it has slowed to a few hundred metres a second and the station runs into it at its own orbital speed, about <span id="ejw"></span> km/s.</p>
+  <p>The only published flux law found is NASA's 1969 model (SP-8013), which gives the flux at the surface in three intervals of ejecta speed and was meant for use up to 30 km. The model here reads those intervals as one law, the count of particles faster than v falling as v to the power −<span id="ejexp"></span>, and follows each particle up its ballistic path to 100 km. By that reckoning the station meets about as many slow particles of a given size as fast ones.</p>
+  <p class="note">Take the ejecta figures as a reason to look, not as a count. The law is carried to three times its stated height, on launch speeds at and beyond its fastest interval, with no largest particle, and lunar soil is mostly finer than a millimetre. Launched straight up there would be <span id="ejup"></span> times as many, and at 60° from the vertical <span id="ej60"></span> times. NASA's newer model finds SP-8013 high overall but low for speeds of 0.25 to 1 km/s, and is made for assets on the surface. If you know of an ejecta flux for a low lunar orbit, we would like to hear of it.</p>
+
+  <h2 id="wall">3. One wall or two</h2>
+  <p>A particle at meteoroid speeds does not survive a thin plate. It and the plate's plug come out the back as a spreading cloud of fragments, melt and vapour, and a second wall some way behind meets that cloud over a wide patch in place of a point. The same mass of wall stops a particle several times larger when it is split and spaced. Fire a particle at the wall below, then change the wall.</p>
+  <figure>
+    <div class="ctl" role="group" aria-label="Wall">
+      <button id="bSingle" type="button" aria-pressed="false">One plate</button>
+      <button id="bSpaced" type="button" aria-pressed="true">Bumper and rear wall</button>
+      <button id="bFire" type="button">Fire</button>
+    </div>
+    <div class="plot"><canvas id="demo" width="880" height="300" role="img" aria-label="Section through the ring wall: space, the outer wall, the water, the pressure hull, and a particle striking it"></canvas></div>
+    <div class="sliders">
+      <div class="sl"><label for="sD">Particle <output id="oD"></output></label><input id="sD" type="range" min="0" max="100" value="58"></div>
+      <div class="sl"><label for="sV">Speed <output id="oV"></output></label><input id="sV" type="range" min="1" max="40" step="0.5" value="15"></div>
+      <div class="sl"><label for="sS">Standoff <output id="oS"></output></label><input id="sS" type="range" min="5" max="200" step="5" value="100"></div>
+      <div class="sl"><label for="sF">Bumper's share of the mass <output id="oF"></output></label><input id="sF" type="range" min="10" max="50" step="1" value="30"></div>
+      <div class="sl"><label for="sM">Wall mass <output id="oM"></output></label><input id="sM" type="range" min="20" max="100" step="1" value="36"></div>
+    </div>
+    <div class="ro">
+      <div><span class="k">On arrival at the rear wall</span><span class="v" id="rRegime"></span></div>
+      <div><span class="k">This wall stops, at this speed</span><span class="v" id="rDc"></span></div>
+      <div><span class="k">Outcome</span><span class="v" id="rOut"></span></div>
+      <div><span class="k">Strikes this size or larger, three rings</span><span class="v" id="rHits"></span></div>
+      <div><span class="k">Cells opened by meteoroids, three rings</span><span class="v" id="rPerf"></span></div>
+      <div><span class="k">Cells opened by slow ejecta</span><span class="v" id="rPerfE"></span></div>
+    </div>
+    <figcaption>The section is drawn head on and not to scale; the water is drawn short. The cloud, the jet and the shock are drawn for the eye. The outcome and every number are the model's: the single-plate and spaced-wall ballistic limit equations of NASA TP-2003-210788, and for the last two figures those summed over every speed and angle of arrival.</figcaption>
+  </figure>
+  <figure>
+    <video controls muted playsinline preload="none" poster="images/meteoroid_protection_poster.jpg">
+      <source src="media/meteoroid_protection.mp4" type="video/mp4">
+    </video>
+    <figcaption>Five shots at the same wall section, slowed. One plate and a 4 mm meteoroid; the same mass as two walls; a meteoroid about the largest the rings meet in a century, with the walls 30 cm apart and then a metre; and a slow particle from the lunar surface, which passes the bumper whole.</figcaption>
+  </figure>
+
+  <h3>The ballistic limit</h3>
+  <figure>
+    <div class="legend"><span><i style="background:var(--plate)"></i>One plate</span><span><i style="background:var(--spaced)"></i>Bumper and rear wall</span><span class="note">● the particle above</span></div>
+    <div class="plot"><svg id="blefig" viewBox="0 0 880 360" role="img" aria-label="Largest particle stopped against speed, for one plate and for a bumper and rear wall of the same mass"></svg><div class="tip" id="bletip" hidden></div></div>
+    <figcaption>The largest particle each wall stops, head on, against speed. Anything above a line goes through that wall. The spaced wall has its weak place near 3 km/s, where a particle is slow enough to pass the bumper whole. Most meteoroids arrive well to the right of it. Ejecta from the surface arrives to the left.</figcaption>
+  </figure>
+
+  <h3>The same mass four ways</h3>
+  <div class="tbl"><table id="casetbl"></table></div>
+  <p>Spacing the wall does nothing against the slow particles: they pass the bumper whole, and the two walls stop about what one plate of their combined thickness would. So the ejecta column is the same at every standoff, and past about 0.3 m it is what opens most cells. More standoff stops paying there. More rear wall, or a tough layer in the gap, is what moves that column.</p>
+  <p class="note">36 kg/m² is what the ring's concept-level sizing allows for the wall that contains the shield water, and none is added. The frames that hold the bumper off are not counted. The equations are fitted to some 200 tests with particles to 1.9 cm, speeds to 8 km/s and standoffs of 3 to 140 particle diameters. At meteoroid speeds they are an extrapolation.</p>
+
+  <h2 id="leak">4. A cell opened to vacuum</h2>
+  <p>Behind the outer wall is water, so a hole in it is a leak and not a loss of cabin air. The crew is not at risk from the hole. The ring's balance is: each ring's shield is in 40 segments, each with a trim range of 1 % of its water (<a href="rotational_dynamics.html">rotational dynamics</a>), and a hole the size of a finger spends that in days. A segment losing water is also an imbalance that grows, which the balance already reads from the hub's motion, so the station would know of a leak before anyone looked for the hole. Finding it is work for the <a href="ahid.html">hull inspection</a> free-flyer.</p>
+  <div class="tbl"><table id="leaktbl"></table></div>
+  <p class="note">Flow through a sharp hole, with no credit for ice forming in it. The two heads are a cell no deeper than the shield (3 m of water at about 1 g) and a shield with no divisions at all, top of the tube to the bottom. The shield's internal layout is open.</p>
+
+  <h2 id="energy">5. The energy, and the water</h2>
+  <p>No meteoroid on any timescale that matters reaches the pressure hull as a body: 3 m of water is 3 t on every square metre, and a rock is stopped once it has swept up a few times its own mass. What can reach the hull is the shock. The table takes the largest strike expected in a span and puts all of its energy into the water as if it were explosive, 3 m from the hull.</p>
+  <div class="tbl"><table id="shocktbl"></table></div>
+  <p class="note">An upper bound and not an estimate. The strike is at the water's outer face with vacuum behind it, so most of the energy leaves the way it came; the shield is in cells; and a bumper turns the particle to a cloud that arrives over a wide patch of wall. A strike carries a great deal of energy and almost no momentum (a 6 g particle at 17 km/s carries 100 N s), so what reaches the hull depends on how the energy is coupled to the water, and the spaced wall is what uncouples it. That is its second job here and possibly the larger one. * past the flux model's fitted range. † below the shock similitude's fitted range.</p>
+
+  <h2 id="open">6. What follows, and what is open</h2>
+  <div class="forks">
+    <div class="fork"><h3>The outer skin as a bumper</h3><p>Split the containing wall's mass into a thin outer skin and the wall proper. On a 50 m tube the gap costs nothing. Cells opened by meteoroids fall from some sixteen a year to one in decades. Past about 0.3 m the slow ejecta is the larger count and more standoff buys little.</p><p class="rec">Default: spaced, 30 % of the mass outboard, about 0.3 m apart.</p></div>
+    <div class="fork"><h3>Tolerance, not prevention</h3><p>Over two square kilometres and a century something of 1 to 2 cm arrives however the wall is built. The design case is a cell that can be opened, shut off, patched and refilled, and a count of how often.</p><p class="rec">Default: size the cells and their valves for a lost cell; count patches a year.</p></div>
+    <div class="fork"><h3>The balance as the leak detector</h3><p>A 10 mm hole moves 30 to 100 t a day out of one segment. The balance reads imbalance from the hub's motion and would see it grow.</p><p class="rec">Default: a breached segment as a case in the balance model. Not yet run.</p></div>
+    <div class="fork flag"><h3>Slow ejecta from the surface</h3><p>By the 1969 law carried up to 100 km, slow ejecta opens a cell about as often as meteoroids do through a well-spaced wall, and no standoff helps. The law is far outside its range here and could be wrong by orders either way.</p><p class="rec">Open: an ejecta flux in orbit. Until then, a higher orbit and a thicker rear wall are the two levers.</p></div>
+    <div class="fork flag"><h3>A wall with water behind it</h3><p>The equations here are fitted to walls with nothing behind them. Water supports a wall against bulging and also carries the shock on. A 1970 SRI report for NASA (Gough) treated a water-backed wall behind a bumper and is the place to start.</p><p class="rec">Open: the rear wall's limit when backed by water.</p></div>
+    <div class="fork flag"><h3>What lies outside the bumper</h3><p>The rim's tension members carry the spin load of everything in the ring. Anything of theirs left outboard of the bumper meets the whole flux, and strikes at a tenth of a millimetre come in millions a year.</p><p class="rec">Open: what is inboard of the bumper and what is not.</p></div>
+  </div>
+  <h3>Not in the model</h3>
+  <ul>
+    <li>Where on the Moon ejecta is thrown from, at what angles, and how large its largest particles are.</li>
+    <li>Where meteoroids come from. The flux is taken as even over the sky the Moon leaves; in truth it is strongest from the direction of the Earth's travel round the Sun and from toward and away from the Sun. NASA's Meteoroid Engineering Model gives this for lunar orbit.</li>
+    <li>The particle's density as a spread, and showers.</li>
+    <li>The hub's wall, the spokes, windows, radiators, docks and the water cartridges in transit.</li>
+    <li>Ice forming in a hole, which may close small ones.</li>
+  </ul>
+
+  <h2 id="status">7. What changed, and what this is</h2>
+  <p><strong>What changed.</strong> The spaced-wall equations first written into the model were an older set. Checked against NASA's 2003 report they were replaced with its own; the single-plate equation was already the report's. The newer set counts standoff for more and takes the bumper's thickness into account, and the model now gives the two ends of a curve in the report's own figure. The report prints one test, for a thin bumper, with two different powers of the standoff; the one that leaves the test without units is used.</p>
+  <p><strong>What exists.</strong> A model in plain code: the meteoroid flux and its speeds at 100 km, the ejecta carried up from the surface, the two wall equations, the count of cells opened over every speed and angle of arrival, the leak, and the shock as an upper bound. 58 checks, among them that this page computes what the model computes.</p>
+  <p><strong>What is a model.</strong> Everything. Nothing is tested, the wall's material properties are placeholders, and the results are conditions (if the wall is this, then this), not verdicts. The flux model, the speed distribution and the shock similitude have not yet been checked against their own sources as the wall equations have.</p>
+  <p><strong>Sources.</strong> Christiansen, <a href="https://ntrs.nasa.gov/citations/20030068423">Meteoroid/Debris Shielding</a>, NASA TP-2003-210788. Grün and others, Collisional balance of the meteoritic complex, Icarus 62 (1985). Cour-Palais, <a href="https://ntrs.nasa.gov/citations/19690030941">Meteoroid Environment Model 1969, near Earth to lunar surface</a>, NASA SP-8013. DeStefano and Martin, <a href="https://www.hou.usra.edu/meetings/lpsc2025/pdf/1501.pdf">The Lunar Meteoroid Ejecta Environment and Potential Hazards to Lunar Landers</a>, LPSC 2025.</p>
+  <p><strong>If something here is wrong.</strong> The model is proprietary to Aegis Station and is shared for evaluation with qualified organizations under agreement. A correction is welcome from anyone: <a href="mailto:contact@aegisstation.com">contact@aegisstation.com</a>.</p>
+
+  <hr class="rule"/>
+  <a class="back" href="aegis_station.html">&#8592; Aegis Station</a>
+</div>
+
+<script id="model">
+/* The model. Lengths cm, densities g/cm3, speeds km/s, yield ksi in the wall equations. */
+const MODEL = (() => {
+  const YEAR = 3.15576e7, TNT = 4.184e6, RM = 1737.4, GM = 4902.8, ALT = 100;
+  const P = { rho: 2.5, rhoW: 2.84, sigma: 40, bhn: 95, cT: 5.1, R: 350, a: 50, rings: 3, hubL: 650, hubD: 20,
+              depth: 3, hullMm: 23.8, hullY: 250e6, segments: 40, water: 2.0104e9, trim: 0.01 };
+  const CAP = 65 * Math.PI / 180;
+  const grun = m => Math.pow(2.2e3 * Math.pow(m, 0.306) + 15, -4.38)
+    + 1.3e-9 * Math.pow(m + 1e11 * m * m + 1e27 * Math.pow(m, 4), -0.36)
+    + 1.3e-16 * Math.pow(m + 1e6 * m * m, -0.85);
+  const halfAngle = () => Math.asin(RM / (RM + ALT));
+  const shielding = () => (1 + Math.cos(halfAngle())) / 2;
+  const pdf = v => v >= 11.1 && v < 16.3 ? 0.112 : v >= 16.3 && v < 55 ? 3.328e5 * Math.pow(v, -5.34) : v >= 55 && v <= 72.2 ? 1.695e-4 : 0;
+  function speeds(n = 600) {
+    const r = RM + ALT, vesc2 = 2 * GM / r, vorb2 = GM / r, lo = 11.1, dv = (72.2 - lo) / n; let far = 0, tot = 0; const rows = [];
+    for (let i = 0; i < n; i++) {
+      const ve = lo + (i + 0.5) * dv, vinf2 = ve * ve - lo * lo, wf = pdf(ve) * vinf2 / (ve * ve) * dv, w = wf * (vinf2 + vesc2) / vinf2;
+      far += wf; tot += w; rows.push([Math.sqrt(vinf2 + vesc2 + vorb2), w]);
+    }
+    return { rows: rows.map(([s, w]) => [s, w / tot]), focus: tot / far };
+  }
+  function incidence(n = 45) {
+    const da = Math.PI / 2 / n, rows = []; let tot = 0;
+    for (let i = 0; i < n; i++) { const a = (i + 0.5) * da, w = Math.sin(2 * a) * da; tot += w; rows.push([a, w]); }
+    return rows.map(([a, w]) => [a, w / tot]);
+  }
+  const sp = speeds(), ENV = { speeds: sp.rows, angles: incidence(), focus: sp.focus, factor: shielding() * sp.focus,
+    mean: sp.rows.reduce((s, [v, w]) => s + v * w, 0), rms: Math.sqrt(sp.rows.reduce((s, [v, w]) => s + v * v * w, 0)) };
+  const ring = 4 * Math.PI ** 2 * P.R * P.a, hub = Math.PI * P.hubD * P.hubL + 2 * Math.PI * (P.hubD / 2) ** 2;
+  const AREA = { ring, rings: ring * P.rings, hub, station: ring * P.rings + hub };
+  const massOf = d => P.rho * Math.PI / 6 * d ** 3, diamOf = m => Math.cbrt(6 * m / Math.PI / P.rho);
+  function singleDc(v, ang, t) {
+    const vn = v * Math.cos(Math.min(ang, CAP));
+    return Math.pow(t / (1.8 * 5.24 * Math.pow(P.bhn, -0.25) * Math.sqrt(P.rho / P.rhoW) * Math.pow(vn / P.cT, 2 / 3)), 18 / 19);
+  }
+  function whippleDc(v, ang, tb, tw, S) {
+    const c = Math.cos(Math.min(ang, CAP));
+    const q = tb / (Math.pow(tw, 2 / 3) * Math.cbrt(S)), kh = q >= 0.126 ? 1.35 : 7.451 * q + 0.411;
+    const low = u => 1.9 * (tw * Math.sqrt(P.sigma / 40) + 0.37 * tb * P.rhoW) * Math.pow(c, -11 / 6) / Math.sqrt(P.rho) * Math.pow(u, -2 / 3);
+    const high = u => kh * Math.pow(P.rho, -1 / 3) * Math.pow(u * c, -2 / 3) * Math.pow(P.rhoW, -1 / 9) * Math.sqrt(S) * Math.pow(tw * P.rhoW, 2 / 3) * Math.cbrt(P.sigma / 70);
+    const ul = 3 / Math.pow(c, 1.5), uh = 7 / c;
+    return v <= ul ? low(v) : v >= uh ? high(v) : low(ul) + (high(uh) - low(ul)) * (v - ul) / (uh - ul);
+  }
+  /* a wall: kg/m2, the bumper's share, standoff cm; share 0 is one plate */
+  function wall(kgm2, share, S) {
+    const t = kgm2 / (P.rhoW * 1e3) * 100;
+    return share > 0 ? { tb: share * t, tw: (1 - share) * t, S } : { t };
+  }
+  const dcOf = (w, v, ang) => w.t !== undefined ? singleDc(v, ang, w.t) : whippleDc(v, ang, w.tb, w.tw, w.S);
+  function perforations(w) {   /* per m2 per year */
+    let tot = 0;
+    for (const [s, ws] of ENV.speeds) for (const [a, wa] of ENV.angles) tot += ws * wa * grun(massOf(dcOf(w, s, a)));
+    return tot * ENV.factor * YEAR;
+  }
+  const hits = m => grun(m) * ENV.factor * YEAR;   /* per m2 per year */
+  function massFor(count, area, years) {
+    let lo = -18, hi = 9;
+    for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; if (hits(10 ** mid) * area * years > count) lo = mid; else hi = mid; }
+    return 10 ** ((lo + hi) / 2);
+  }
+  /* ejecta from the surface: NASA SP-8013's flux at the surface, each particle followed up to the station's height */
+  const EJ_LOG = [-10.79, -11.88, -13.41], EJ_SLOPE = -1.2;
+  const ejExp = Math.log((10 ** EJ_LOG[1] + 10 ** EJ_LOG[2]) / 10 ** EJ_LOG[2]) / Math.log(2.5);
+  function ejectaAt(deg = 45, n = 160, naz = 8) {
+    const r = RM + ALT, psi = deg * Math.PI / 180, u2 = 2 * GM * (1 / RM - 1 / r), s = Math.sin(psi) * RM / r, vesc = Math.sqrt(2 * GM / RM), vo = Math.sqrt(GM / r);
+    const vc = Math.sqrt(u2 / (1 - s * s)), s0 = 10 ** EJ_LOG[2], dt = Math.acosh(vesc / vc) / n, rows = []; let dens = 0, tot = 0;
+    for (let i = 0; i < n; i++) {
+      const vl = vc * Math.cosh((i + 0.5) * dt), launch = s0 * ejExp / 0.25 * Math.pow(vl / 0.25, -ejExp - 1);
+      const dn = (RM / r) ** 2 * 2 * launch * dt / Math.sqrt(1 - s * s) / 1e3, vr2 = Math.max(vl * vl * (1 - s * s) - u2, 0), vt = vl * s;
+      dens += dn;
+      for (let k = 0; k < naz; k++) { const w = Math.sqrt(vr2 + vt * vt + vo * vo - 2 * vt * vo * Math.cos((k + 0.5) * Math.PI / naz)), f = dn / naz * w * 1e3 / 4; tot += f; rows.push([w, f]); }
+    }
+    return { flux1g: tot, speeds: rows.map(([w, f]) => [w, f / tot]), launchMin: vc, perM3: dens, mean: rows.reduce((a, [w, f]) => a + w * f, 0) / tot, exponent: ejExp };
+  }
+  const EJ = ejectaAt();
+  const ejectaHits = m => EJ.flux1g * Math.pow(m, EJ_SLOPE) * YEAR;   /* per m2 per year */
+  function ejectaPerforations(w) {
+    let tot = 0;
+    for (const [s, ws] of EJ.speeds) for (const [a, wa] of ENV.angles) tot += ws * wa * Math.pow(massOf(dcOf(w, s, a)), EJ_SLOPE);
+    return tot * EJ.flux1g * YEAR;
+  }
+  const leak = (d, head) => 0.6 * Math.PI / 4 * d * d * Math.sqrt(2 * 1000 * head);
+  function shock(E, range) {
+    const W = E / TNT, z = Math.cbrt(W) / range, peak = 52.4 * Math.pow(z, 1.13);
+    return { tnt: W, peak, impulse: 5.75e3 * Math.cbrt(W) * Math.pow(z, 0.89), fitted: peak >= 3.4 && peak <= 138 };
+  }
+  function hull(impulse) {
+    const m = P.hullMm / 1e3 * P.rhoW * 1e3, u = impulse / m;
+    return { kick: u, strain: 0.5 * m * u * u / (P.hullY * P.hullMm / 1e3) };
+  }
+  return { P, ENV, AREA, grun, halfAngle, shielding, massOf, diamOf, singleDc, whippleDc, wall, dcOf, perforations, hits, massFor, leak, shock, hull, EJ, ejectaAt, ejectaHits, ejectaPerforations };
+})();
+if (typeof module !== "undefined") module.exports = MODEL;
+</script>
+
+<script>
+(() => {
+const M = MODEL, $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sig = (x, n = 2) => { if (!isFinite(x)) return "–"; const p = Number(x.toPrecision(n)); return Math.abs(p) >= 1000 ? p.toLocaleString("en-US") : String(p); };
+const every = r => r >= 365.25 * 2 ? sig(r / 365.25) + " a day" : r >= 1.5 ? sig(r) + " a year" : "one in " + sig(1 / r) + " years";
+const mm = d => d >= 10 ? sig(d / 10) + " cm" : sig(d) + " mm";
+const sup = n => String(n).replace(/[-0-9]/g, c => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]);
+
+/* ---- state */
+const st = { spaced: true };
+const read = () => { st.d = 0.2 * Math.pow(200, $("sD").value / 100); st.v = +$("sV").value; st.S = +$("sS").value; st.f = $("sF").value / 100; st.kg = +$("sM").value; };
+const plate = () => M.wall(st.kg, 0, 0), spacedWall = () => M.wall(st.kg, st.f, st.S), current = () => st.spaced ? spacedWall() : plate();
+
+/* ---- 1. flux */
+function drawFlux() {
+  const W = 880, H = 380, L = 62, R = 130, T = 30, B = 46, x0 = -2, x1 = 2, y0 = -6, y1 = 10;
+  const X = l => L + (l - x0) / (x1 - x0) * (W - L - R), Y = l => H - B - (l - y0) / (y1 - y0) * (H - T - B);
+  const val = l => Math.log10(M.hits(M.massOf(10 ** l / 10)) * M.AREA.station);
+  let s = "";
+  for (let e = y0; e <= y1; e += 2) s += `<line x1="${L}" x2="${W - R}" y1="${Y(e)}" y2="${Y(e)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L - 8}" y="${Y(e) + 3.5}" text-anchor="end">${e === 0 ? "1" : "10" + sup(e)}</text>`;
+  for (let e = x0; e <= x1; e++) s += `<line x1="${X(e)}" x2="${X(e)}" y1="${H - B}" y2="${H - B + 5}" stroke="var(--muted)" stroke-width="1"/><text class="tk" x="${X(e)}" y="${H - B + 18}" text-anchor="middle">${10 ** e >= 10 ? 10 ** e / 10 + " cm" : +(10 ** e).toFixed(2) + " mm"}</text>`;
+  s += `<text class="lab" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">particle diameter, this size or larger</text><text class="lab" x="${L - 46}" y="12">strikes a year</text>`;
+  for (const [r, t] of [[365.25, "one a day"], [1, "one a year"], [0.01, "one a century"]]) { const y = Y(Math.log10(r)); s += `<line x1="${L}" x2="${W - R + 6}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/><text class="lab" x="${W - R + 10}" y="${y + 3.5}">${t}</text>`; }
+  let p = ""; for (let l = x0; l <= x1 + 1e-9; l += 0.02) p += (p ? "L" : "M") + X(l).toFixed(1) + " " + Y(val(l)).toFixed(1);
+  const valE = l => Math.log10(M.ejectaHits(M.massOf(10 ** l / 10)) * M.AREA.station);
+  s += `<path d="M${X(x0)} ${Y(valE(x0))}L${X(x1)} ${Y(valE(x1))}" fill="none" stroke="var(--ejecta)" stroke-width="2"/>`;
+  s += `<path d="${p}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<text x="${X(-1.2)}" y="${Y(val(-1.2)) - 12}">meteoroids, ${M.ENV.mean.toFixed(0)} km/s</text><text x="${X(1.3)}" y="${Y(valE(1.3)) - 14}">ejecta, ${M.EJ.mean.toFixed(1)} km/s</text>`;
+  s += `<g id="fluxh" hidden><line id="fluxl" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1"/><circle id="fluxe" r="4.5" fill="var(--ejecta)" stroke="var(--surface)" stroke-width="2"/><circle id="fluxc" r="4.5" fill="var(--acc)" stroke="var(--surface)" stroke-width="2"/></g><rect id="fluxr" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  const svg = $("fluxfig"); svg.innerHTML = s;
+  hover(svg, $("fluxr"), $("fluxtip"), W, x => {
+    const l = Math.max(x0, Math.min(x1, x0 + (x - L) / (W - L - R) * (x1 - x0))), y = val(l);
+    $("fluxh").removeAttribute("hidden"); $("fluxl").setAttribute("x1", X(l)); $("fluxl").setAttribute("x2", X(l)); $("fluxc").setAttribute("cx", X(l)); $("fluxc").setAttribute("cy", Y(y)); $("fluxe").setAttribute("cx", X(l)); $("fluxe").setAttribute("cy", Y(valE(l)));
+    return { x: X(l), y: Math.min(Y(y), Y(valE(l))), html: `<b>${mm(10 ** l)}</b> or larger<br><i style="background:var(--acc)"></i>meteoroids, ${every(10 ** y)}<br><i style="background:var(--ejecta)"></i>ejecta, ${every(10 ** valE(l))}` };
+  }, () => $("fluxh").setAttribute("hidden", ""));
+}
+function hover(svg, target, tip, W, move, leave) {
+  const on = e => {
+    const b = svg.getBoundingClientRect(), k = b.width / W, r = move((e.clientX - b.left) / k);
+    tip.innerHTML = r.html; tip.hidden = false;
+    const box = svg.parentElement, left = r.x * k + svg.offsetLeft, flip = left + tip.offsetWidth + 16 > box.scrollLeft + box.clientWidth;
+    tip.style.left = (flip ? left - tip.offsetWidth - 12 : left + 12) + "px"; tip.style.top = Math.max(0, r.y * k - tip.offsetHeight - 8) + "px";
+  };
+  target.addEventListener("pointermove", on); target.addEventListener("pointerdown", on);
+  target.addEventListener("pointerleave", () => { tip.hidden = true; leave(); });
+}
+
+/* ---- the sky */
+function drawSky() {
+  const k = 0.12, cx = 440, sy = 44, h = 100 * k, rm = 1737.4 * k, cy = sy + h + rm, a = M.halfAngle(), far = 420;
+  const tx = Math.sin(a), ty = Math.cos(a);
+  let s = `<circle cx="${cx}" cy="${cy}" r="${rm}" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.5"/>`;
+  s += `<path d="M${cx - far * tx} ${sy + far * ty} L${cx} ${sy} L${cx + far * tx} ${sy + far * ty}" fill="none" stroke="var(--acc)" stroke-width="1.5"/>`;
+  s += `<line x1="${cx - 400}" x2="${cx + 400}" y1="${sy}" y2="${sy}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="6 5"/>`;
+  s += `<circle cx="${cx}" cy="${sy}" r="4.5" fill="var(--acc)" stroke="var(--surface)" stroke-width="2"/>`;
+  s += `<text class="hd" x="${cx}" y="${sy - 18}" text-anchor="middle">OPEN SKY · ${Math.round(M.shielding() * 100)} % OF THE FLUX</text>`;
+  s += `<text class="lab" x="${cx + 12}" y="${sy - 5}">the station, 100 km up</text><text class="lab" x="${cx - 396}" y="${sy - 6}">the station's horizon</text>`;
+  s += `<text class="lab" x="${cx + 250}" y="${sy + 62}">edge of the Moon's</text><text class="lab" x="${cx + 250}" y="${sy + 76}">shadow on the sky</text>`;
+  s += `<text class="hd" x="${cx}" y="${sy + 110}" text-anchor="middle">THE MOON</text><text class="lab" x="${cx}" y="${sy + 126}" text-anchor="middle">hides a cone of ${Math.round(a * 180 / Math.PI)}° half-angle</text>`;
+  s += `<text class="lab" x="14" y="240">to scale · 1 px ≈ 8.3 km</text>`;
+  $("skyfig").innerHTML = s;
+}
+
+/* ---- 2. ballistic limit curves */
+function drawBle() {
+  const W = 880, H = 360, L = 56, R = 26, T = 14, B = 44, v0 = 1, v1 = 40, a = plate(), b = spacedWall();
+  let top = st.d; for (let v = v0; v <= v1; v += 0.25) top = Math.max(top, M.dcOf(a, v, 0) * 10, M.dcOf(b, v, 0) * 10);
+  const step = top > 60 ? 20 : top > 30 ? 10 : top > 12 ? 5 : 2, ymax = Math.ceil(top * 1.05 / step) * step;
+  const X = v => L + (v - v0) / (v1 - v0) * (W - L - R), Y = d => H - B - d / ymax * (H - T - B);
+  let s = "";
+  for (let d = 0; d <= ymax + 1e-9; d += step) s += `<line x1="${L}" x2="${W - R}" y1="${Y(d)}" y2="${Y(d)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L - 8}" y="${Y(d) + 3.5}" text-anchor="end">${d}</text>`;
+  for (const v of [1, 5, 10, 15, 20, 25, 30, 35, 40]) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${H - B}" y2="${H - B + 5}" stroke="var(--muted)" stroke-width="1"/><text class="tk" x="${X(v)}" y="${H - B + 18}" text-anchor="middle">${v}</text>`;
+  s += `<text class="lab" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">speed, km/s, head on</text><text class="lab" x="${L - 44}" y="${T + 2}">mm</text>`;
+  for (const [x, t] of [[3, "whole"], [7, "melt and vapour"]]) s += `<line x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/><text class="lab" x="${X(x) + (x === 3 ? -6 : 6)}" y="${T + 10}" text-anchor="${x === 3 ? "end" : "start"}">${t}</text>`;
+  s += `<text class="lab" x="${X(5)}" y="${T + 10}" text-anchor="middle">broken</text>`;
+  const line = (w, c) => { let p = ""; for (let v = v0; v <= v1 + 1e-9; v += 0.25) p += (p ? "L" : "M") + X(v).toFixed(1) + " " + Y(M.dcOf(w, v, 0) * 10).toFixed(1); return `<path d="${p}" fill="none" stroke="var(${c})" stroke-width="2" stroke-linejoin="round"/>`; };
+  s += line(a, "--plate") + line(b, "--spaced");
+  const ya = Y(M.dcOf(a, 30, 0) * 10), yb = Y(M.dcOf(b, 30, 0) * 10), gap = Math.abs(ya - yb) < 16;
+  s += `<text x="${X(30)}" y="${ya - 9}" text-anchor="middle">one plate</text><text x="${X(30)}" y="${(gap ? ya - 16 : yb) - 12}" text-anchor="middle">bumper and rear wall</text>`;
+  s += `<circle cx="${X(st.v)}" cy="${Y(Math.min(st.d, ymax))}" r="5.5" fill="var(--fg)" stroke="var(--surface)" stroke-width="2"/>`;
+  s += `<g id="bleh" hidden><line id="blel" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1"/></g><rect id="bler" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  const svg = $("blefig"); svg.innerHTML = s;
+  hover(svg, $("bler"), $("bletip"), W, x => {
+    const v = Math.max(v0, Math.min(v1, v0 + (x - L) / (W - L - R) * (v1 - v0)));
+    $("bleh").removeAttribute("hidden"); $("blel").setAttribute("x1", X(v)); $("blel").setAttribute("x2", X(v));
+    return { x: X(v), y: T + 60, html: `<b>${v.toFixed(1)} km/s</b><br><i style="background:var(--plate)"></i>one plate stops ${mm(M.dcOf(a, v, 0) * 10)}<br><i style="background:var(--spaced)"></i>spaced wall stops ${mm(M.dcOf(b, v, 0) * 10)}` };
+  }, () => $("bleh").setAttribute("hidden", ""));
+}
+
+/* ---- 2. the section and the shot */
+const cv = $("demo"), g = cv.getContext("2d"); let shot = null, raf = 0, DPR = 1;
+function sizeCanvas() { const dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = 880 * dpr; cv.height = 300 * dpr; DPR = dpr; }
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function newShot() {
+  const w = current(), vn = st.v, dc = M.dcOf(w, st.v, 0) * 10, through = st.d > dc;
+  const regime = !st.spaced ? "plate" : vn <= 3 ? "whole" : vn < 7 ? "broken" : "cloud";
+  const r = rng(7 + Math.round(st.v * 10)), n = regime === "cloud" ? 150 : regime === "broken" ? 26 : 5, half = regime === "cloud" ? 0.5 : regime === "broken" ? 0.24 : 0.07, bits = [];
+  for (let i = 0; i < n; i++) bits.push({ a: (r() + r() - 1) * half, u: 0.55 + 0.45 * r(), s: regime === "cloud" ? 0.8 + r() : 1.2 + 2 * r() });
+  return { w, dc, through, regime, half, bits, t0: performance.now() };
+}
+function frame(now) {
+  const T = reduce ? 1e9 : now - shot.t0, c = { bg: css("--bg"), fg: css("--fg"), mu: css("--muted"), me: css("--metal"), wa: css("--water"), wl: css("--water-line"), hot: css("--hot"), wn: css("--warn"), ac: css("--acc"), li: css("--line") };
+  const yc = 150, sp = st.spaced, xb = 150, gap = sp ? Math.max(14, st.S * 1.1) : 0, xw = sp ? xb + 4 + gap : 240, tw = 6, xwat = xw + tw, wlen = 210, xh = xwat + wlen, pr = Math.max(2, Math.min(13, st.d * 0.7));
+  const shift = Math.round((850 - (xh + 117)) / 2);   /* the section sits in the middle of the picture whatever the standoff */
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, 880, 300); g.translate(shift, 0); g.font = "10px 'Open Sans',system-ui,sans-serif"; g.textAlign = "center";
+  g.fillStyle = c.li; g.globalAlpha = 0.4; g.fillRect(xh + 7, 24, 110, 252); g.globalAlpha = 1;
+  g.fillStyle = c.wa; g.fillRect(xwat, 24, wlen, 252);
+  g.strokeStyle = c.bg; g.lineWidth = 5; g.beginPath(); for (let y = 24; y <= 276; y += 12) g.lineTo(xwat + wlen * 0.72 + (y / 12 % 2 ? 5 : -5), y); g.stroke();
+  g.fillStyle = c.me; g.fillRect(xw, 24, tw, 252); g.fillRect(xh, 24, 7, 252); if (sp) g.fillRect(xb, 24, 4, 252);
+  g.fillStyle = c.mu; g.fillText("space", 70, 292); g.fillText("water, 3 m, drawn short", xwat + wlen / 2, 292); g.fillText("cabin", xh + 62, 292);
+  g.fillText("pressure hull", xh + 3, 16); g.fillText(sp ? "rear wall" : "the wall", xw + 3, 16); if (sp) { g.fillText("bumper", xb, 16); if (gap > 70) g.fillText("standoff " + st.S + " cm", xb + gap / 2, 292); }
+  const tFly = 450, tGap = sp ? 550 : 0, tHit = tFly + tGap, xFirst = sp ? xb : xw;
+  /* the particle on its way in */
+  if (T < tFly) { const x0 = 16 - shift, x = x0 + (xFirst - x0 - pr) * (T / tFly); g.fillStyle = c.fg; g.beginPath(); g.arc(x, yc, pr, 0, 7); g.fill(); g.strokeStyle = c.mu; g.lineWidth = 1; g.beginPath(); g.moveTo(x - pr - 40, yc); g.lineTo(x - pr - 4, yc); g.stroke(); }
+  if (T >= tFly && sp) {   /* through the bumper */
+    g.fillStyle = c.bg; g.fillRect(xb - 1, yc - pr - 2, 6, 2 * pr + 4);
+    const k = Math.min(1, (T - tFly) / tGap);
+    if (shot.regime === "cloud") { g.globalAlpha = 0.16; g.fillStyle = c.hot; g.beginPath(); g.moveTo(xb + 4, yc); g.lineTo(xb + 4 + gap * k, yc - gap * k * Math.tan(shot.half)); g.lineTo(xb + 4 + gap * k, yc + gap * k * Math.tan(shot.half)); g.fill(); g.globalAlpha = 1; }
+    if (shot.regime === "whole") { g.fillStyle = c.fg; g.beginPath(); g.arc(xb + 4 + (gap - pr) * k, yc, pr, 0, 7); g.fill(); }
+    g.fillStyle = shot.regime === "cloud" ? c.hot : c.fg;
+    for (const b of shot.bits) { const d = gap * Math.min(1, k * (T < tHit ? b.u * 1.25 : 1.25)), y = yc + d * Math.tan(b.a); if (d < gap - 1 || T < tHit + 200) { g.beginPath(); g.arc(xb + 4 + Math.min(d, gap - 1), y, b.s, 0, 7); g.fill(); } }
+  }
+  if (T >= tHit) {   /* at the wall that holds the water */
+    const k = Math.min(1, (T - tHit) / 900), foot = sp ? Math.max(pr + 2, gap * Math.tan(shot.half)) : pr + 2;
+    if (shot.through) {
+      const hole = sp && shot.regime !== "whole" ? Math.max(pr, foot * 0.35) : pr + 1;
+      g.fillStyle = c.wa; g.fillRect(xw - 1, yc - hole, tw + 2, 2 * hole);
+      g.strokeStyle = c.wl; g.lineWidth = 1.5; for (let i = 1; i <= 3; i++) { const rr = (k * 1.15 - i * 0.14) * wlen; if (rr > 4 && rr < wlen) { g.globalAlpha = 1 - rr / wlen; g.beginPath(); g.arc(xwat, yc, rr, -1.25, 1.25); g.stroke(); } } g.globalAlpha = 1;
+      const r = rng(11), reach = (sp ? gap + 30 : 90) * k; g.fillStyle = c.wl;
+      for (let i = 0; i < 40; i++) { const d = r() * reach, a = (r() - 0.5) * 0.9; g.globalAlpha = 0.8 * (1 - d / (reach + 1)); g.beginPath(); g.arc(xw - d, yc + d * Math.tan(a) + (r() - 0.5) * hole, 1.4, 0, 7); g.fill(); } g.globalAlpha = 1;
+    } else {
+      g.globalAlpha = 0.85 * (reduce ? 0.6 : 1 - 0.6 * k); g.fillStyle = c.hot; g.fillRect(xw - 2, yc - foot, 3, 2 * foot); g.globalAlpha = 1;
+      if (!sp) { g.fillStyle = c.bg; g.beginPath(); g.arc(xw, yc, pr * 0.9, -1.57, 1.57); g.fill(); }
+    }
+    g.textAlign = "left"; g.font = "600 12px 'Open Sans',system-ui,sans-serif"; g.fillStyle = shot.through ? c.wn : c.ac;
+    g.fillText(shot.through ? "Cell opened to vacuum" : sp ? "Rear wall holds" : "The wall holds", 14 - shift, 20); g.textAlign = "center";
+    if (k >= 1) return;
+  }
+  if (!reduce) raf = requestAnimationFrame(frame);
+}
+function fire(animated) { cancelAnimationFrame(raf); shot = newShot(); if (!animated) shot.t0 = -1e9; frame(performance.now()); }
+
+/* ---- readouts and tables */
+function readouts() {
+  $("oD").textContent = mm(st.d); $("oV").textContent = st.v.toFixed(1) + " km/s"; $("oS").textContent = st.S + " cm"; $("oF").textContent = Math.round(st.f * 100) + " %"; $("oM").textContent = st.kg + " kg/m²";
+  for (const id of ["sS", "sF"]) $(id).disabled = !st.spaced;
+  const w = current(), dc = M.dcOf(w, st.v, 0) * 10, thr = st.d > dc;
+  $("rRegime").textContent = !st.spaced ? "no bumper: whole" : st.v <= 3 ? "whole" : st.v < 7 ? "broken up" : "melt and vapour";
+  $("rDc").textContent = mm(dc); $("rOut").textContent = thr ? "Cell opened" : "Holds"; $("rOut").className = "v " + (thr ? "bad" : "good");
+  $("rHits").textContent = every(M.hits(M.massOf(st.d / 10)) * M.AREA.rings); $("rPerf").textContent = every(M.perforations(w) * M.AREA.rings); $("rPerfE").textContent = every(M.ejectaPerforations(w) * M.AREA.rings);
+}
+function caseTable() {
+  const rows = [["One plate", M.wall(36, 0, 0)], ["Bumper and rear wall, 0.1 m apart", M.wall(36, 0.3, 10)], ["Bumper and rear wall, 0.3 m apart", M.wall(36, 0.3, 30)], ["Bumper and rear wall, 1 m apart", M.wall(36, 0.3, 100)]];
+  let s = `<tr><th>Wall, 36 kg/m²</th><th class="n">Stops, head on at ${M.ENV.mean.toFixed(0)} km/s</th><th class="n">Bumper ÷ that</th><th class="n">Standoff ÷ that</th><th class="n">Cells opened by meteoroids, three rings</th><th class="n">By slow ejecta</th></tr>`;
+  const row = (name, w, cls) => { const d = M.dcOf(w, M.ENV.mean, 0); return `<tr${cls ? ` class="${cls}"` : ""}><td>${name}</td><td class="n">${mm(d * 10)}</td><td class="n">${w.tb ? (w.tb / d).toFixed(2) : "–"}</td><td class="n">${w.tb ? Math.round(w.S / d) : "–"}</td><td class="n">${every(M.perforations(w) * M.AREA.rings)}</td><td class="n">${every(M.ejectaPerforations(w) * M.AREA.rings)}</td></tr>`; };
+  for (const [n, w] of rows) s += row(n, w);
+  s += row(`The wall above: ${st.kg} kg/m², ` + (st.spaced ? `${Math.round(st.f * 100)} % outboard, ${st.S} cm apart` : "one plate"), current(), "you");
+  $("casetbl").innerHTML = s;
+}
+function staticTables() {
+  let s = `<tr><th>This size or larger</th><th class="n">Mass</th><th class="n">Meteoroids on the station</th><th class="n">Energy at ${M.ENV.rms.toFixed(0)} km/s</th><th>About as much as</th><th class="n">Ejecta on the station</th></tr>`;
+  for (const [d, like] of [[0.1, "a grain of sand dropped from a table"], [1, "a pistol bullet at the muzzle, a third of one"], [10, "40 g of TNT"], [100, "45 kg of TNT"]]) {
+    const m = M.massOf(d / 10), E = 0.5 * m / 1e3 * (M.ENV.rms * 1e3) ** 2;
+    s += `<tr><td>${mm(d)}</td><td class="n">${m < 1e-3 ? sig(m * 1e6) + " µg" : m < 1 ? sig(m * 1e3) + " mg" : m < 1e3 ? sig(m) + " g" : sig(m / 1e3) + " kg"}</td><td class="n">${every(M.hits(m) * M.AREA.station)}</td><td class="n">${E < 1e3 ? sig(E) + " J" : E < 1e6 ? sig(E / 1e3) + " kJ" : sig(E / 1e6) + " MJ"}</td><td>${like}</td><td class="n">${every(M.ejectaHits(m) * M.AREA.station)}</td></tr>`;
+  }
+  $("ejexp").textContent = M.EJ.exponent.toFixed(1); $("ejmin").textContent = M.EJ.launchMin.toFixed(2); $("ejw").textContent = M.EJ.mean.toFixed(1);
+  $("ejup").textContent = sig(M.ejectaAt(0).flux1g / M.EJ.flux1g); $("ej60").textContent = sig(M.ejectaAt(60).flux1g / M.EJ.flux1g);
+  $("hitstbl").innerHTML = s;
+  const seg = M.P.water / M.P.segments, trim = seg * M.P.trim;
+  s = `<tr><th>Hole</th><th class="n">Head</th><th class="n">Water lost</th><th class="n">A segment's trim range (${sig(trim / 1e3, 3)} t) gone in</th></tr>`;
+  for (const d of [1, 10, 100]) for (const h of [30e3, 343e3]) { const q = M.leak(d / 1e3, h), days = trim / q / 86400; s += `<tr><td>${mm(d)}</td><td class="n">${h / 1e3} kPa</td><td class="n">${sig(q * 86.4)} t a day</td><td class="n">${days >= 2 ? sig(days) + " days" : sig(days * 24) + " hours"}</td></tr>`; }
+  $("leaktbl").innerHTML = s;
+  s = `<tr><th>Largest strike in</th><th class="n">Particle</th><th class="n">Energy</th><th class="n">As TNT</th><th class="n">Peak at the hull</th><th class="n">Hull plate kicked to</th><th class="n">Stretch to absorb it</th></tr>`;
+  for (const yrs of [1, 10, 100, 1e4]) {
+    const m = M.massFor(1, M.AREA.rings, yrs), E = 0.5 * m / 1e3 * (M.ENV.rms * 1e3) ** 2, k = M.shock(E, M.P.depth), h = M.hull(k.impulse);
+    s += `<tr><td>${yrs.toLocaleString("en-US")} year${yrs > 1 ? "s" : ""}${m > 100 ? " *" : ""}</td><td class="n">${mm(M.diamOf(m) * 10)}, ${m < 1 ? sig(m * 1e3) + " mg" : sig(m) + " g"}</td><td class="n">${E < 1e6 ? sig(E / 1e3) + " kJ" : sig(E / 1e6) + " MJ"}</td><td class="n">${k.tnt < 1 ? sig(k.tnt * 1e3) + " g" : sig(k.tnt) + " kg"}</td><td class="n">${sig(k.peak)} MPa${k.fitted ? "" : " †"}</td><td class="n">${sig(h.kick)} m/s</td><td class="n">${sig(h.strain * 100)} %</td></tr>`;
+  }
+  $("shocktbl").innerHTML = s;
+}
+function update(animated) { read(); readouts(); drawBle(); caseTable(); fire(animated); }
+function setWall(spaced) { st.spaced = spaced; $("bSpaced").setAttribute("aria-pressed", spaced); $("bSingle").setAttribute("aria-pressed", !spaced); update(true); }
+for (const id of ["sD", "sV", "sS", "sF", "sM"]) $(id).addEventListener("input", () => update(false));
+$("bSingle").addEventListener("click", () => setWall(false)); $("bSpaced").addEventListener("click", () => setWall(true)); $("bFire").addEventListener("click", () => update(true));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => fire(false));
+new MutationObserver(() => fire(false)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+sizeCanvas(); drawFlux(); drawSky(); staticTables(); update(false);
+})();
+</script>
+</body>
+</html>
