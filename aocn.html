@@ -400,6 +400,10 @@
         shade. Nothing moves. For 276 days nothing cycles; for 89 the battery does, and because it carries the full
         load, nothing else does.
       </p>
+      <p>
+        The height itself can be moved: <a href="#interactive">an interactive section below</a> resizes the node for
+        each of fourteen heights from 400 to 1,600 km and shows what a year flown there delivered.
+      </p>
       <ul>
         <li><strong>Shadow season.</strong> Centred on the June solstice for an 18:00 ascending node, on December for 06:00. The battery section sizes it.</li>
         <li><strong>Fixed geometry.</strong> The array is a flat sheet in the orbit plane facing the sun; it needs no gimbal. Radiators lie in the plane containing the sun vector and nadir, so their faces look along the velocity vector, never at the sun and only obliquely at Earth. The array shades them as well.</li>
@@ -422,6 +426,397 @@
       </p>
     </div>
   </section>
+
+  <!-- ORBIT-INTERACTIVE-BEGIN (docs/build_orbit_widget.py --site in the aocn repository writes this block; edit it there) -->
+  <style>
+.ot{--bg:#0a0b10;--surface:#11131a;--line:#1f2430;--fg:#e9eefb;--muted:#a9b3c9;--acc:#3b82f6;--acc-dim:#1e3a6e;--warn:#e0796b;
+  --earth:#141c2b;--night:#000000;--ref:#8a93a8;--hot:#f59e0b;--display:inherit;--body:inherit;font-size:14px;color-scheme:dark}
+.ot [hidden]{display:none!important}
+#interactive{scroll-margin-top:1rem}
+.ot figure{margin:1.2rem 0 .4rem}
+.ot figcaption{margin:.6rem 0 0}
+.ot h4{margin:28px 0 0}
+.ot details{margin-top:1rem}
+.ot summary{cursor:pointer;color:var(--muted);font-size:.95rem}
+.ot summary:hover{color:var(--fg)}
+.ot p.note{color:var(--muted);font-size:.88rem;margin:.6rem 0 0}
+.ot figure{margin:1.2rem 0 .4rem;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.8rem .8rem .6rem}
+.ot figure svg,.ot figure canvas{display:block;width:100%;height:auto;max-width:100%;color:var(--fg)}
+.ot .plot{position:relative;overflow-x:auto}
+.ot .plot svg,.ot .plot canvas{min-width:560px}
+.ot th:first-child,.ot td:first-child{min-width:5rem}
+.ot .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;font-size:.8rem;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+.ot .tip b{font-weight:600}
+.ot .tip i{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.35rem}
+.ot figcaption{margin:.6rem 0 0;font-size:.86rem;color:var(--muted);line-height:1.5}
+.ot svg text{font-family:var(--body);font-size:11px;fill:var(--fg)}
+.ot svg .lab{fill:var(--muted);font-size:10px}
+.ot svg .hd{font-family:var(--display);font-size:10px;letter-spacing:.8px;fill:var(--fg)}
+.ot svg .tk{fill:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+.ot table{width:100%;border-collapse:collapse;margin:.8rem 0 0;font-size:.9rem;font-variant-numeric:tabular-nums}
+.ot th,.ot td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.ot th{font-family:var(--display);font-size:.72rem;letter-spacing:.6px;color:var(--fg)}
+.ot td.n,.ot th.n{text-align:right;white-space:nowrap}
+.ot td.bad{color:var(--warn)}
+.ot tr.you td{color:var(--acc)}
+.ot tr.you td.bad{color:var(--warn)}
+.ot tbody tr[data-i]{cursor:pointer}
+.ot .tbl{overflow-x:auto}
+.ot .ctl{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;margin:.6rem 0 .2rem;font-size:.85rem;color:var(--muted)}
+.ot .ctl .grp{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.ot .ctl button{font:inherit;font-family:var(--display);font-size:.72rem;letter-spacing:.6px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.45rem .75rem;cursor:pointer}
+.ot .ctl button:hover{border-color:var(--acc)}
+.ot .ctl button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.ot .ctl button:focus-visible,.ot .sl input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ot .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem 1.2rem;margin:.6rem 0 .2rem}
+.ot .sl{min-width:0;font-size:.85rem}
+.ot .sl label{display:flex;justify-content:space-between;gap:.5rem;color:var(--muted)}
+.ot .sl output{color:var(--fg);font-variant-numeric:tabular-nums}
+.ot .sl input{width:100%;accent-color:var(--acc);margin:0}
+.ot .ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem .9rem;margin:.8rem 0 .2rem}
+.ot .ro div{min-width:0}
+.ot .ro .k{display:block;font-size:.72rem;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.ot .ro .v{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--fg)}
+.ot .ro .s{display:block;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ot .ro .v.bad{color:var(--warn)}
+.ot .ro .v.good{color:var(--acc)}
+.ot .legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.82rem;color:var(--fg);margin:0 0 .3rem}
+.ot .legend i{display:inline-block;width:1.1rem;height:3px;border-radius:2px;vertical-align:middle;margin-right:.4rem}
+.ot .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.4rem 1rem;position:relative}
+.ot .panels .pan{position:relative;min-width:0}
+  </style>
+  <!-- 4a. THE ORBIT, INTERACTIVE -->
+  <section id="interactive">
+    <div class="container">
+      <h3>Choose a Height</h3>
+      <p>
+        A dawn-dusk orbit leaves one thing to choose: its height. Lower, the Earth's shadow is longer and the air
+        thicker. Higher, the shadow closes and the inner belt's protons take over. A year has been flown on the node's
+        flight software at each of fourteen heights from 400 to 1,600 km, with the node resized for each by the rules
+        that made Rev C: a pack for the year's longest shadow, an array for the load and the recharge on its worst
+        day. Move the height and change the pack, the vault wall and the launch price.
+      </p>
+      <div class="ot">
+        <figure>
+        <div class="ctl">
+        <div class="grp" role="group" aria-label="Node time"><span>Node</span>
+        <button id="bL18" type="button" aria-pressed="true">18:00</button>
+        <button id="bL6" type="button" aria-pressed="false">06:00</button></div>
+        <div class="grp" role="group" aria-label="Air"><span>Air</span>
+        <button id="bAirS" type="button" aria-pressed="true">The standard's</button>
+        <button id="bAirA" type="button" aria-pressed="false">Active sun</button></div>
+        <div class="grp" role="group" aria-label="Trays end at"><span>Trays end at</span>
+        <button id="bOn" type="button" aria-pressed="true">First errors</button>
+        <button id="bHard" type="button" aria-pressed="false">Hard failure</button></div>
+        <button id="bRun" type="button">Fly an orbit</button>
+        </div>
+        <div class="plot"><canvas id="orb" width="880" height="440" role="img" aria-label="The orbit seen face on, to scale, on the day of the year's longest shadow: the Earth, its shadow where it crosses the orbit's plane, the node, and the battery pack's state of charge"></canvas></div>
+        <div class="sliders">
+        <div class="sl"><label for="sH">Height <output id="oH"></output></label><input id="sH" type="range" min="0" max="13" step="1" value="3"></div>
+        <div class="sl"><label for="sD">Pack's depth of discharge <output id="oD"></output></label><input id="sD" type="range" min="20" max="80" step="5" value="35"></div>
+        <div class="sl"><label for="sW">Pack <output id="oW"></output></label><input id="sW" type="range" min="100" max="300" step="10" value="150"></div>
+        <div class="sl"><label for="sV">Vault wall, aluminium <output id="oV"></output></label><input id="sV" type="range" min="0" max="6" step="1" value="2"></div>
+        <div class="sl"><label for="sP">Launch price <output id="oP"></output></label><input id="sP" type="range" min="0" max="100" step="1" value="32"></div>
+        </div>
+        <div class="ro">
+        <div><span class="k">Longest shadow</span><span class="v" id="rShadow"></span><span class="s" id="rShadowS"></span></div>
+        <div><span class="k">Battery pack</span><span class="v" id="rPack"></span><span class="s" id="rPackS"></span></div>
+        <div><span class="k">Array</span><span class="v" id="rArray"></span><span class="s" id="rArrayS"></span></div>
+        <div><span class="k">Node launched</span><span class="v" id="rNode"></span><span class="s" id="rNodeS"></span></div>
+        <div><span class="k">Dose behind the wall</span><span class="v" id="rDose"></span><span class="s" id="rDoseS"></span></div>
+        <div><span class="k">Trays last</span><span class="v" id="rLife"></span><span class="s" id="rLifeS"></span></div>
+        <div><span class="k">Work delivered, flown</span><span class="v" id="rDel"></span><span class="s" id="rDelS"></span></div>
+        <div><span class="k">Xenon in ten years</span><span class="v" id="rXe"></span><span class="s" id="rXeS"></span></div>
+        <div><span class="k">A megawatt-year delivered</span><span class="v" id="rCost"></span><span class="s" id="rCostS"></span></div>
+        <div><span class="k">Parity launch price</span><span class="v" id="rPar"></span><span class="s" id="rParS"></span></div>
+        </div>
+        <figcaption>The orbit's plane seen face on and to scale, on the day of the year's longest shadow. The dark half-ellipse is where the Earth's shadow crosses the plane. It reaches past the limb because the sun stands off the plane's normal. The height moves between the fourteen heights the protons were mapped at and a year was flown at. Nothing is taken between them. <span id="capNote"></span></figcaption>
+        </figure>
+        <h4>The shadow through the year</h4>
+        <figure>
+        <div class="legend"><span><i style="background:var(--acc)"></i>This height</span><span><i style="background:var(--ref)"></i>Rev C, 650 km, node at 18:00</span></div>
+        <div class="plot"><svg id="seasfig" viewBox="0 0 880 300" role="img" aria-label="Minutes of shadow in each orbit against the day of the year"></svg><div class="tip" id="seastip" hidden></div></div>
+        <figcaption>Minutes of shadow in each orbit, by day. The plane is inclined past the pole, more so the higher it is, and that tilt adds to the tilt of the Earth's axis at one solstice and takes from it at the other. A node at 18:00 puts the season in June, at 06:00 in December. The pack is sized on the longest day of it.</figcaption>
+        </figure>
+        <h4>Across the heights</h4>
+        <figure>
+        <div class="legend"><span><i style="background:var(--acc)"></i>With the settings above</span><span class="note">● the height chosen · click a point to go there</span></div>
+        <div class="panels" id="panels"></div>
+        <figcaption>Each panel is one figure against height with the settings above. Dose, xenon and price are on logarithmic scales. The dashed lines are the trays' limit, the xenon loaded and Rev C's price.</figcaption>
+        </figure>
+        <details>
+          <summary>The fourteen heights as a table</summary>
+          <div class="tbl"><table id="htbl"></table></div>
+          <p class="note" id="tblNote"></p>
+        </details>
+      </div>
+      <p style="margin-top:18px;">
+        650 km sits on a flat floor. From 500 to 800 km the price of a megawatt-year delivered moves by a few percent:
+        going up, the pack shrinks and the protons take about as much back in lost work. Above about 900 km the trays'
+        dose decides it, and below 650 km an active sun does.
+      </p>
+    </div>
+  </section>
+  <script id="orbit-data">
+const DATA = /*DATA-BEGIN*/{"generated":"2026-11-20","settings":{"ltan_h":18,"age_y":10.0,"upsets_per_zone_day_as_at_650_km":3.0,"active_air_times_standard":5.0},"walls":["5","10","12.5","15","25","40","60"],"rows":[{"h":400.0,"air":2.8e-12,"flux":6.09,"frac":0.04,"el":888.0,"dmin":{"5":27.2,"10":21.2,"12.5":19.5,"15":18.0,"25":13.4,"40":9.33,"60":6.07},"dmax":{"5":13.3,"10":11.0,"12.5":10.3,"15":9.69,"25":7.76,"40":5.83,"60":4.0},"fl":{"del":0.99065,"ups":581,"dose":19.74,"xe":496.75,"low":-124471.3,"fall":809.21,"tb":19.8,"contact":146.7},"ac":{"xe":497.11,"low":-1305742.7,"fall":4045.93},"rc":{"del":0.98347,"lim_h":396.8,"soc":0.2003}},{"h":500.0,"air":5.2e-13,"flux":16.2,"frac":0.056,"el":1300.0,"dmin":{"5":71.3,"10":55.6,"12.5":51.1,"15":47.0,"25":35.2,"40":24.6,"60":16.6},"dmax":{"5":43.9,"10":35.3,"12.5":32.9,"15":30.7,"25":24.0,"40":17.7,"60":12.3},"fl":{"del":0.98575,"ups":1511,"dose":52.21,"xe":155.69,"low":-1001.0,"fall":153.53,"tb":19.7,"contact":180.4},"ac":{"xe":504.22,"low":-98732.8,"fall":767.6},"rc":{"del":0.98447,"lim_h":177.3,"soc":0.2003}},{"h":600.0,"air":1.1e-13,"flux":34.6,"frac":0.073,"el":1810.0,"dmin":{"5":151.0,"10":117.0,"12.5":108.0,"15":99.1,"25":74.2,"40":52.5,"60":35.9},"dmax":{"5":104.0,"10":81.9,"12.5":76.0,"15":70.7,"25":54.6,"40":40.1,"60":28.1},"fl":{"del":0.97848,"ups":3260,"dose":110.78,"xe":31.72,"low":-251.1,"fall":33.15,"tb":19.6,"contact":214.2},"ac":{"xe":160.91,"low":-1000.7,"fall":165.84},"rc":{"del":0.97848,"lim_h":0.0,"soc":0.6466}},{"h":650.0,"air":6e-14,"flux":47.9,"frac":0.082,"el":2100.0,"dmin":{"5":207.0,"10":161.0,"12.5":148.0,"15":136.0,"25":103.0,"40":73.1,"60":50.5},"dmax":{"5":149.0,"10":117.0,"12.5":108.0,"15":101.0,"25":77.6,"40":57.0,"60":40.1},"fl":{"del":0.97464,"ups":4526,"dose":151.81,"xe":16.85,"low":-251.1,"fall":18.25,"tb":19.5,"contact":232.0},"ac":{"xe":86.74,"low":-1000.0,"fall":91.26},"rc":{"del":0.97464,"lim_h":0.0,"soc":0.6631}},{"h":700.0,"air":3.1e-14,"flux":65.0,"frac":0.094,"el":2450.0,"dmin":{"5":278.0,"10":217.0,"12.5":200.0,"15":184.0,"25":139.0,"40":99.8,"60":69.4},"dmax":{"5":208.0,"10":162.0,"12.5":150.0,"15":139.0,"25":107.0,"40":78.5,"60":55.4},"fl":{"del":0.96887,"ups":6085,"dose":204.14,"xe":8.59,"low":-250.5,"fall":9.53,"tb":19.4,"contact":247.3},"ac":{"xe":44.03,"low":-251.1,"fall":47.64},"rc":{"del":0.96887,"lim_h":0.0,"soc":0.6794}},{"h":800.0,"air":1.1e-14,"flux":109.0,"frac":0.118,"el":3200.0,"dmin":{"5":460.0,"10":361.0,"12.5":333.0,"15":308.0,"25":234.0,"40":170.0,"60":119.0},"dmax":{"5":363.0,"10":280.0,"12.5":258.0,"15":240.0,"25":184.0,"40":135.0,"60":96.1},"fl":{"del":0.95596,"ups":10415,"dose":344.22,"xe":2.47,"low":-250.1,"fall":3.45,"tb":19.1,"contact":275.0},"ac":{"xe":14.94,"low":-250.9,"fall":17.25},"rc":{"del":0.95596,"lim_h":0.0,"soc":0.7119}},{"h":900.0,"air":5.8e-15,"flux":173.0,"frac":0.15,"el":4150.0,"dmin":{"5":726.0,"10":568.0,"12.5":525.0,"15":487.0,"25":372.0,"40":271.0,"60":192.0},"dmax":{"5":590.0,"10":453.0,"12.5":416.0,"15":386.0,"25":295.0,"40":217.0,"60":155.0},"fl":{"del":0.94084,"ups":16409,"dose":536.87,"xe":1.18,"low":-250.0,"fall":1.86,"tb":18.8,"contact":300.3},"ac":{"xe":7.86,"low":-250.4,"fall":9.28},"rc":{"del":0.94084,"lim_h":0.0,"soc":0.7448}},{"h":1000.0,"air":3.6e-15,"flux":257.0,"frac":0.192,"el":5310.0,"dmin":{"5":1080.0,"10":840.0,"12.5":776.0,"15":720.0,"25":551.0,"40":402.0,"60":285.0},"dmax":{"5":890.0,"10":678.0,"12.5":623.0,"15":576.0,"25":440.0,"40":323.0,"60":231.0},"fl":{"del":0.9223,"ups":24404,"dose":799.91,"xe":0.57,"low":-250.0,"fall":1.18,"tb":18.4,"contact":323.8},"ac":{"xe":4.61,"low":-250.4,"fall":5.88},"rc":{"del":0.9223,"lim_h":0.0,"soc":0.7786}},{"h":1100.0,"air":2.23448275862069e-15,"flux":380.0,"frac":0.259,"el":6870.0,"dmin":{"5":1600.0,"10":1240.0,"12.5":1140.0,"15":1060.0,"25":810.0,"40":592.0,"60":420.0},"dmax":{"5":1320.0,"10":1000.0,"12.5":920.0,"15":850.0,"25":647.0,"40":474.0,"60":339.0},"fl":{"del":0.89763,"ups":35471,"dose":1165.63,"xe":0.54,"low":-250.1,"fall":0.75,"tb":18.0,"contact":346.0},"ac":{"xe":2.73,"low":-250.1,"fall":3.73},"rc":{"del":0.89763,"lim_h":0.0,"soc":0.8147}},{"h":1200.0,"air":1.3869203329369798e-15,"flux":544.0,"frac":0.318,"el":8860.0,"dmin":{"5":2300.0,"10":1770.0,"12.5":1630.0,"15":1510.0,"25":1160.0,"40":843.0,"60":599.0},"dmax":{"5":1900.0,"10":1440.0,"12.5":1320.0,"15":1220.0,"25":924.0,"40":676.0,"60":483.0},"fl":{"del":0.86545,"ups":51266,"dose":1680.29,"xe":0.0,"low":-173.1,"fall":0.47,"tb":17.3,"contact":367.3},"ac":{"xe":1.57,"low":-250.1,"fall":2.37},"rc":{"del":0.86545,"lim_h":0.0,"soc":0.8551}},{"h":1300.0,"air":8.608471032022634e-16,"flux":772.0,"frac":0.379,"el":11500.0,"dmin":{"5":3280.0,"10":2520.0,"12.5":2320.0,"15":2150.0,"25":1640.0,"40":1190.0,"60":846.0},"dmax":{"5":2750.0,"10":2070.0,"12.5":1890.0,"15":1740.0,"25":1320.0,"40":964.0,"60":688.0},"fl":{"del":0.82888,"ups":72482,"dose":2379.87,"xe":0.0,"low":-110.6,"fall":0.3,"tb":16.6,"contact":389.0},"ac":{"xe":1.0,"low":-250.1,"fall":1.52},"rc":{"del":0.82888,"lim_h":0.0,"soc":0.9055}},{"h":1400.0,"air":5.343188916427843e-16,"flux":1060.0,"frac":0.432,"el":15100.0,"dmin":{"5":4550.0,"10":3460.0,"12.5":3180.0,"15":2950.0,"25":2240.0,"40":1620.0,"60":1150.0},"dmax":{"5":3880.0,"10":2900.0,"12.5":2640.0,"15":2440.0,"25":1840.0,"40":1330.0,"60":948.0},"fl":{"del":0.78961,"ups":99190,"dose":3246.83,"xe":0.0,"low":-71.7,"fall":0.2,"tb":15.8,"contact":407.5},"ac":{"xe":0.46,"low":-250.1,"fall":0.98},"rc":{"del":0.78961,"lim_h":0.0,"soc":1.0}},{"h":1500.0,"air":3.3164620860586606e-16,"flux":1410.0,"frac":0.483,"el":19800.0,"dmin":{"5":6130.0,"10":4620.0,"12.5":4240.0,"15":3920.0,"25":2960.0,"40":2130.0,"60":1500.0},"dmax":{"5":5310.0,"10":3930.0,"12.5":3580.0,"15":3290.0,"25":2470.0,"40":1780.0,"60":1260.0},"fl":{"del":0.75244,"ups":130808,"dose":4294.92,"xe":0.0,"low":-44.8,"fall":0.12,"tb":15.0,"contact":424.2},"ac":{"xe":0.0,"low":-223.9,"fall":0.61},"rc":{"del":0.75244,"lim_h":0.0,"soc":1.0}},{"h":1600.0,"air":2.0584937085881341e-16,"flux":1800.0,"frac":0.515,"el":25700.0,"dmin":{"5":7930.0,"10":5920.0,"12.5":5410.0,"15":4990.0,"25":3750.0,"40":2680.0,"60":1890.0},"dmax":{"5":6960.0,"10":5110.0,"12.5":4640.0,"15":4260.0,"25":3180.0,"40":2280.0,"60":1610.0},"fl":{"del":0.71589,"ups":167019,"dose":5491.13,"xe":0.0,"low":-28.0,"fall":0.08,"tb":14.3,"contact":439.5},"ac":{"xe":0.0,"low":-139.8,"fall":0.38},"rc":{"del":0.71589,"lim_h":0.0,"soc":1.0}}]}/*DATA-END*/;
+if (typeof module !== "undefined") module.exports.DATA = DATA;
+</script>
+  <script id="orbit-model">
+/* The node at a height. */
+const MODEL = (() => {
+  const RE = 6371e3, RE_EQ = 6378.137e3, MU = 3.986e14, J2 = 1.08263e-3, NODE_RATE = 2 * Math.PI / (365.2422 * 86400), rad = Math.PI / 180;
+  const P_EL = 1200, ETA_DIS = 0.95, ETA_RT = 0.92, PACK = 1.15, GROWTH = 0.20, ARRAY_KG = 2.5, RAD_KG = 6.1, SAFE_KWH = 50, RAD_M2 = 2000;
+  const FIXED = { trays: 12, vault: 5, power_conversion_etc: 5, truss_attitude_propulsion: 7 };
+  const CELL = 0.29 * 0.85 * 0.85 * 0.85;                              /* cell, packing, ten years, temperature */
+  const VAULT_T_MM = (Math.PI * 4 * 10 + 2 * Math.PI * 4) * 2700 / 1e6; /* a millimetre of aluminium on the vault, t */
+  const MASS_KG = 85800, WINGS_CD = 2.2, SHEAR = 0.075, BODY_M2 = 40;
+  const DEF = { dod: 0.35, whkg: 150, wall: 12.5 };
+  const ONSET = 2000, HARD = 15000, ECON_LIFE = 5, TRAYS_M = 45, TRAY_T = 12 * (1 + GROWTH), YEARS = 10, TERR_M = 20;
+  function orbit(h) { const a = RE + h * 1e3, n = Math.sqrt(MU / a ** 3), c = -NODE_RATE / (1.5 * J2 * n * (RE_EQ / a) ** 2); return { a, n, inc: Math.acos(c) }; }
+  const sun = d => [23.44 * rad * Math.sin(2 * Math.PI * (d - 80) / 365.25), 1361 * (1 + 0.033 * Math.cos(2 * Math.PI * (d - 3) / 365.25))];
+  const eot = d => { const b = 2 * Math.PI * (d - 81) / 364; return (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) / 4; };
+  function sunAngle(d, inc, ltan = 18) {
+    const dn = ltan === 18 ? -(inc - Math.PI / 2) : inc - Math.PI / 2, de = sun(d)[0];
+    return Math.acos(Math.max(-1, Math.min(1, Math.sin(de) * Math.sin(dn) + Math.cos(de) * Math.cos(dn) * Math.cos(eot(d) * rad))));
+  }
+  function shadowHalf(th, a) { if (th <= 0) return 0; const x = Math.sqrt(1 - (RE / a) ** 2) / Math.sin(th); return x < 1 ? Math.acos(x) : 0; }
+  /* hours of shadow an orbit on each day of the year */
+  function season(h, ltan = 18) { const o = orbit(h), out = []; for (let d = 0; d < 365; d++) out.push(2 * shadowHalf(sunAngle(d, o.inc, ltan), o.a) / o.n / 3600); return out; }
+  function size(h, ltan = 18, opt = {}) {
+    const q = Object.assign({}, DEF, opt), o = orbit(h), per = 2 * Math.PI / o.n / 3600, days = season(h, ltan);
+    let dW = 0; for (let d = 1; d < 365; d++) if (days[d] > days[dW]) dW = d;
+    const tEcl = days[dW];
+    const wm2 = d => sun(d)[1] * CELL * Math.cos(sunAngle(d, o.inc, ltan));
+    let dA = 0, arr = 0;
+    for (let d = 0; d < 365; d++) { const need = (P_EL + P_EL * days[d] / ETA_RT / (per - days[d])) * 1e3 / wm2(d); if (need > arr) { arr = need; dA = d; } }
+    const eEcl = P_EL * tEcl, recharge = eEcl / ETA_RT / (per - tEcl);
+    const kwh = Math.round(Math.max(SAFE_KWH, eEcl / q.dod / ETA_DIS));
+    const radM2 = Math.round(RAD_M2 * (1 + eEcl * (1 / ETA_RT - 1) / per / P_EL)), arrayM2 = Math.round(arr / 10) * 10;
+    const lines = { array: arrayM2 * ARRAY_KG / 1e3, radiators: radM2 * RAD_KG / 1e3, trays: FIXED.trays, vault: FIXED.vault + (q.wall - DEF.wall) * VAULT_T_MM,
+                    power_conversion_etc: FIXED.power_conversion_etc, truss_attitude_propulsion: FIXED.truss_attitude_propulsion, battery: kwh / q.whkg * PACK };
+    const nodeT = Object.values(lines).reduce((s, v) => s + v, 0) * (1 + GROWTH);
+    let thMax = 0; for (let d = 0; d < 365; d++) thMax = Math.max(thMax, sunAngle(d, o.inc, ltan));
+    return { h, ltan, inc: o.inc / rad, a: o.a, n: o.n, periodMin: per * 60, shadowMin: tEcl * 60, shadowDays: days.filter(t => t > 0).length, worstDay: dW, theta: sunAngle(dW, o.inc, ltan),
+             sunOff: thMax / rad, wm2: wm2(dA), arrayDay: dA, eEcl, recharge, chg: Math.max(25, Math.ceil(recharge * 1.1 / 10) * 10), kwh, depth: kwh > 0 ? eEcl / ETA_DIS / kwh : 0,
+             arrayM2, radM2, lines, nodeT, cda: WINGS_CD * radM2 + 2 * SHEAR * arrayM2 + WINGS_CD * BODY_M2 };
+  }
+  const REV_C = size(650, 18);
+  const r1 = x => Math.round(x * 10) / 10;
+  const plantMass = s => MASS_KG + (s.nodeT - r1(REV_C.nodeT)) * 1e3;
+  const launchedT = s => r1(r1(s.nodeT) + MASS_KG / 1e3 - r1(REV_C.nodeT));   /* the budget and Rev C's second loop, which the budget does not carry: 85.8 t at 650 km */
+  /* the trays' life, and $M for a megawatt-year delivered */
+  function price(massT, doseY, delivered, usdKg, limit) {
+    const life = doseY > 0 ? Math.min(ECON_LIFE, limit / doseY) : ECON_LIFE, sets = YEARS / life;
+    return [life, (massT * 1e3 * usdKg / 1e6 + sets * TRAYS_M + (sets - 1) * TRAY_T * 1e3 * usdKg / 1e6) / (YEARS * delivered)];
+  }
+  const parity = nodeT => TERR_M * 1e6 / (nodeT * 1e3);
+  return { RE, P_EL, ETA_DIS, ETA_RT, DEF, ONSET, HARD, ECON_LIFE, VAULT_T_MM, XENON_KG: 1000, orbit, sun, sunAngle, shadowHalf, season, size, REV_C, plantMass, launchedT, price, parity };
+})();
+if (typeof module !== "undefined") module.exports.MODEL = MODEL;
+</script>
+  <script>
+(() => {
+const M = MODEL, D = DATA, $ = id => document.getElementById(id);
+const ROOT = document.querySelector(".ot") || document.documentElement;   /* on the site the widget's colours are its own block's */
+const css = n => getComputedStyle(ROOT).getPropertyValue(n).trim();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const num = (x, d = 0) => x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const sig = (x, n = 2) => { if (!isFinite(x)) return "–"; const p = Number(x.toPrecision(n)); return Math.abs(p) >= 1000 ? p.toLocaleString("en-US") : String(p); };
+const WALLS = D.walls.map(Number), HEIGHTS = D.rows.map(r => r.h);
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], MLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const dateOf = d => { let n = Math.max(1, Math.round(d)), m = 0; while (n > MLEN[m]) n -= MLEN[m++]; return n + " " + MONTHS[m]; };
+
+/* ---- state */
+const st = { ltan: 18, active: false, hard: false };
+function read() { st.i = +$("sH").value; st.h = HEIGHTS[st.i]; st.dod = $("sD").value / 100; st.whkg = +$("sW").value; st.wall = WALLS[+$("sV").value]; st.usd = Math.round(100 * Math.pow(30, $("sP").value / 100) / 10) * 10; }
+const opts = () => ({ dod: st.dod, whkg: st.whkg, wall: st.wall });
+const isDefault = () => st.dod === M.DEF.dod && st.whkg === M.DEF.whkg && st.wall === M.DEF.wall && st.ltan === 18;
+/* everything at one height: the node sized, the dose behind this wall, what was flown there, the price */
+function at(i) {
+  const r = D.rows[i], s = M.size(r.h, st.ltan, opts()), wk = String(st.wall);
+  const dose = r.fl.dose * r.dmin[wk] / r.dmin["12.5"], limit = st.hard ? M.HARD : M.ONSET, nodeT = M.launchedT(s);
+  const [life, cost] = M.price(nodeT, dose, r.fl.del, st.usd, limit), air = st.active ? r.ac : r.fl;
+  return { r, s, nodeT, dose, doseMax: r.fl.dose * r.dmax[wk] / r.dmin["12.5"], life, cost, xe10: Math.round(10 * air.xe), held: air.low > -1100, low: air.low, fall: air.fall, parity: M.parity(nodeT) };
+}
+let rows = [], cur = null;
+
+/* ---- the orbit, face on */
+const cv = $("orb"), g = cv.getContext("2d"); let raf = 0, DPR = 1, t0 = 0, running = false;
+function sizeCanvas() { DPR = Math.min(window.devicePixelRatio || 1, 2); cv.width = 880 * DPR; cv.height = 440 * DPR; }
+function drawOrbit(f) {   /* f: the part of an orbit flown since leaving the shadow, 0 to 1 */
+  const s = cur.s, c = { bg: css("--bg"), fg: css("--fg"), mu: css("--muted"), ac: css("--acc"), ad: css("--acc-dim"), wn: css("--warn"), ea: css("--earth"), ni: css("--night"), li: css("--line"), hot: css("--hot") };
+  const sg = st.ltan === 18 ? 1 : -1, Rp = 160, k = Rp / M.RE, cx = 270, cy = 220, ra = s.a * k, phi = M.shadowHalf(s.theta, s.a);
+  const pt = (r, u) => [cx + r * Math.sin(u), cy + sg * r * Math.cos(u)];
+  g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, 880, 440);
+  g.save(); g.beginPath(); g.rect(0, 0, 540, 440); g.clip();
+  /* the shadow in the orbit's plane: half an ellipse, the Earth's radius across and that over cos(theta) long */
+  g.fillStyle = c.ni; g.globalAlpha = 0.85; g.beginPath();
+  for (let t = 0; t <= Math.PI + 1e-9; t += Math.PI / 90) { const x = cx + Rp * Math.cos(t), y = cy + sg * Rp / Math.cos(s.theta) * Math.sin(t); t ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.closePath(); g.fill(); g.globalAlpha = 1;
+  g.fillStyle = c.ea; g.strokeStyle = c.mu; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, Rp, 0, 7); g.fill(); g.stroke();
+  g.strokeStyle = c.ad; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, ra, 0, 7); g.stroke();
+  if (phi > 0) { g.strokeStyle = c.wn; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); for (let u = -phi; u <= phi + 1e-9; u += phi / 30) { const [x, y] = pt(ra, u); u === -phi ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); g.lineCap = "butt"; }
+  const u = phi + f * 2 * Math.PI, [nx, ny] = pt(ra, u);
+  g.fillStyle = c.fg; g.strokeStyle = c.bg; g.lineWidth = 2; g.beginPath(); g.arc(nx, ny, 5.5, 0, 7); g.fill(); g.stroke();
+  g.restore();
+  g.font = "10px 'Open Sans',system-ui,sans-serif"; g.textAlign = "center"; g.fillStyle = c.mu;
+  g.fillText("the Earth", cx, cy + 4); g.fillText(st.ltan === 18 ? "over the far south" : "over the far north", cx, cy + sg * (ra + 14) + 4);
+  if (phi > 0) { const [sx, sy] = pt(ra + 14, -phi - 0.1); g.textAlign = "right"; g.fillStyle = c.wn; g.fillText("in shadow", sx, sy + 3); }
+  g.fillStyle = c.mu; g.textAlign = "left"; g.fillText("To scale: the orbit at " + num(s.h) + " km. The sun is behind you.", 568, 380);
+  /* the pack */
+  const lit = 1 - phi / Math.PI, dark = phi > 0 && f > lit + 1e-9;
+  let soc = 1;
+  if (phi > 0) soc = dark ? 1 - s.depth * (f - lit) / (1 - lit) : Math.min(1, 1 - s.depth + s.depth * (f * s.periodMin / 60) / (s.eEcl / M.ETA_RT / s.chg));
+  if (f === 0 && phi > 0) soc = 1 - s.depth;
+  const X = 568, Wg = 280;
+  g.font = "600 13px 'Open Sans',system-ui,sans-serif"; g.fillStyle = c.fg; g.fillText(phi > 0 ? "Day " + s.worstDay + " · " + dateOf(s.worstDay) + " · the longest shadow" : "No shadow on any day", X, 56);
+  g.font = "12px 'Open Sans',system-ui,sans-serif"; g.fillStyle = c.mu;
+  g.fillText("Sun " + (s.theta * 180 / Math.PI).toFixed(1) + "° off the sheet's normal" + (phi > 0 ? "" : " at most"), X, 80);
+  g.fillText(phi > 0 ? "Shadow " + s.shadowMin.toFixed(1) + " min of a " + s.periodMin.toFixed(1) + " min orbit" : "The orbit clears the shadow, a " + s.periodMin.toFixed(1) + " min orbit", X, 100);
+  g.fillText("Pack, " + num(s.kwh) + " kWh", X, 150); g.textAlign = "right"; g.fillStyle = c.fg; g.fillText(Math.round(soc * 100) + " % full", X + Wg, 150); g.textAlign = "left";
+  g.fillStyle = c.bg; g.strokeStyle = c.li; g.lineWidth = 1; g.fillRect(X, 160, Wg, 22); g.strokeRect(X + 0.5, 160.5, Wg - 1, 21);
+  g.fillStyle = dark ? c.wn : c.ac; g.fillRect(X + 2, 162, (Wg - 4) * soc, 18);
+  if (phi > 0) { const xf = X + 2 + (Wg - 4) * (1 - s.depth); g.strokeStyle = c.fg; g.lineWidth = 1.5; g.beginPath(); g.moveTo(xf, 156); g.lineTo(xf, 186); g.stroke(); g.fillStyle = c.mu; g.font = "10px 'Open Sans',system-ui,sans-serif"; g.textAlign = "center"; g.fillText("lowest, " + Math.round((1 - s.depth) * 100) + " %", Math.max(X + 40, Math.min(X + Wg - 40, xf)), 200); g.textAlign = "left"; }
+  g.font = "12px 'Open Sans',system-ui,sans-serif"; g.fillStyle = dark ? c.wn : c.fg;
+  g.fillText(phi === 0 ? "The array carries the load all year." : dark ? "In shadow: the pack carries 1,200 kW." : soc < 1 ? "In the sun: the array carries the load" : "In the sun: the pack is full.", X, 232);
+  if (phi > 0 && !dark && soc < 1) g.fillText("and refills the pack at " + num(s.chg) + " kW.", X, 250);
+  g.fillStyle = c.mu; g.fillText("Array " + num(s.arrayM2) + " m², " + Math.round(s.wm2) + " W/m² on its worst day", X, 290);
+  g.fillText("Inclination " + s.inc.toFixed(2) + "°", X, 310);
+}
+function tick(now) { const f = Math.min(1, (now - t0) / 9000); drawOrbit(f >= 1 ? 0 : f); if (f < 1) raf = requestAnimationFrame(tick); else running = false; }
+function fly() { cancelAnimationFrame(raf); if (reduce) { drawOrbit(0); return; } running = true; t0 = performance.now(); raf = requestAnimationFrame(tick); }
+function rest() { cancelAnimationFrame(raf); running = false; drawOrbit(0); }
+
+/* ---- hover */
+function hover(svg, target, tip, W, move, leave) {
+  const on = e => {
+    const b = svg.getBoundingClientRect(), k = b.width / W, r = move((e.clientX - b.left) / k);
+    tip.innerHTML = r.html; tip.hidden = false;
+    const box = tip.parentElement, left = r.x * k + svg.offsetLeft, flip = left + tip.offsetWidth + 16 > box.scrollLeft + box.clientWidth;
+    tip.style.left = Math.max(0, flip ? left - tip.offsetWidth - 12 : left + 12) + "px"; tip.style.top = Math.max(0, r.y * k + svg.offsetTop - tip.offsetHeight - 8) + "px";
+  };
+  target.addEventListener("pointermove", on); target.addEventListener("pointerdown", on);
+  target.addEventListener("pointerleave", () => { tip.hidden = true; leave(); });
+}
+
+/* ---- 2. the season */
+const REF_SEASON = M.season(650, 18).map(t => t * 60);
+function drawSeason() {
+  const W = 880, H = 300, L = 46, R = 20, T = 18, B = 40, ymax = 30, me = M.season(st.h, st.ltan).map(t => t * 60);
+  const X = d => L + d / 364 * (W - L - R), Y = v => H - B - v / ymax * (H - T - B);
+  let s = "";
+  for (let v = 0; v <= ymax; v += 10) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L - 8}" y="${Y(v) + 3.5}" text-anchor="end">${v}</text>`;
+  let d0 = 0; MONTHS.forEach((m, i) => { s += `<line x1="${X(d0)}" x2="${X(d0)}" y1="${H - B}" y2="${H - B + 5}" stroke="var(--muted)" stroke-width="1"/><text class="tk" x="${X(d0 + MLEN[i] / 2)}" y="${H - B + 18}" text-anchor="middle">${m}</text>`; d0 += MLEN[i]; });
+  s += `<text class="lab" x="${L - 38}" y="${T - 6}">minutes of shadow an orbit</text>`;
+  const path = a => a.map((v, d) => (d ? "L" : "M") + X(d).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+  s += `<path d="${path(REF_SEASON)}" fill="none" stroke="var(--ref)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  s += `<path d="${path(me)}L${X(364)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="var(--acc)" fill-opacity=".12" stroke="none"/><path d="${path(me)}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
+  const dw = cur.s.worstDay, top = me[dw];
+  if (top > 0) s += `<circle cx="${X(dw)}" cy="${Y(top)}" r="4.5" fill="var(--acc)" stroke="var(--surface)" stroke-width="2"/><text x="${X(dw)}" y="${Y(top) - 10}" text-anchor="middle">${top.toFixed(1)} min, ${dateOf(dw)} · ${cur.s.shadowDays} days of shadow</text>`;
+  else s += `<text x="${X(182)}" y="${Y(4)}" text-anchor="middle">no shadow on any day at ${num(st.h)} km</text>`;
+  s += `<g id="seash" hidden><line id="seasl" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1"/><circle id="seasr" r="4" fill="var(--ref)" stroke="var(--surface)" stroke-width="2"/><circle id="seasc" r="4.5" fill="var(--acc)" stroke="var(--surface)" stroke-width="2"/></g><rect id="seasx" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  const svg = $("seasfig"); svg.innerHTML = s;
+  hover(svg, $("seasx"), $("seastip"), W, x => {
+    const d = Math.max(0, Math.min(364, Math.round((x - L) / (W - L - R) * 364)));
+    $("seash").removeAttribute("hidden"); for (const id of ["seasl"]) { $(id).setAttribute("x1", X(d)); $(id).setAttribute("x2", X(d)); }
+    $("seasc").setAttribute("cx", X(d)); $("seasc").setAttribute("cy", Y(me[d])); $("seasr").setAttribute("cx", X(d)); $("seasr").setAttribute("cy", Y(REF_SEASON[d]));
+    return { x: X(d), y: Math.min(Y(me[d]), Y(REF_SEASON[d])), html: `<b>${dateOf(d)}</b><br><i style="background:var(--acc)"></i>${num(st.h)} km, ${me[d].toFixed(1)} min<br><i style="background:var(--ref)"></i>Rev C, ${REF_SEASON[d].toFixed(1)} min` };
+  }, () => $("seash").setAttribute("hidden", ""));
+}
+
+/* ---- 3. across the heights */
+const PANELS = [
+  { id: "shadow", title: "LONGEST SHADOW", unit: "min", get: a => a.s.shadowMin, fmt: v => v.toFixed(1) + " min" },
+  { id: "node", title: "NODE LAUNCHED", unit: "t", get: a => a.nodeT, fmt: v => v.toFixed(1) + " t" },
+  { id: "dose", title: "DOSE BEHIND THE WALL", unit: "rad a year", log: true, get: a => a.dose, fmt: v => sig(v, 3) + " rad a year", ref: () => [(st.hard ? M.HARD : M.ONSET) / M.ECON_LIFE, "trays last five years"] },
+  { id: "del", title: "WORK DELIVERED, FLOWN", unit: "%", get: a => a.r.fl.del * 100, fmt: v => v.toFixed(1) + " %" },
+  { id: "xe", title: "XENON IN TEN YEARS", unit: "kg", log: true, floor: 1, get: a => a.xe10, fmt: v => v < 1 ? "under 1 kg" : num(v) + " kg", ref: () => [M.XENON_KG, "loaded"] },
+  { id: "cost", title: "A MEGAWATT-YEAR DELIVERED", unit: "$M", log: true, get: a => a.cost, fmt: v => "$" + sig(v, 3) + " M", ref: () => [rows[3] ? at650Cost() : null, "Rev C"] },
+];
+const at650Cost = () => { const r = D.rows[3], sz = M.launchedT(M.REV_C); return M.price(sz, r.fl.dose, r.fl.del, st.usd, st.hard ? M.HARD : M.ONSET)[1]; };
+function buildPanels() { $("panels").innerHTML = PANELS.map(p => `<div class="pan"><svg id="pn_${p.id}" viewBox="0 0 300 176" role="img" aria-label="${p.title.toLowerCase()} against height"></svg></div>`).join("") + `<div class="tip" id="pantip" hidden></div>`; }
+function niceStep(span) { const raw = span / 3, m = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / m; return (f > 5 ? 10 : f > 2 ? 5 : f > 1 ? 2 : 1) * m; }
+function drawPanel(p) {
+  const W = 300, H = 176, L = 42, R = 12, T = 30, B = 26, vals = rows.map(a => Math.max(p.floor || -Infinity, p.get(a))), ref = p.ref ? p.ref() : null;
+  const all = ref && ref[0] ? vals.concat([ref[0]]) : vals;
+  let y0, y1, ticks = [], Y;
+  if (p.log) { y0 = Math.floor(Math.log10(Math.min(...all)) + 1e-9); y1 = Math.ceil(Math.log10(Math.max(...all)) - 1e-9); if (y1 === y0) y1++; for (let e = y0; e <= y1; e++) ticks.push([e, sig(10 ** e, 1)]); Y = v => H - B - (Math.log10(v) - y0) / (y1 - y0) * (H - T - B); }
+  else { const lo = Math.min(...all), hi = Math.max(...all), st_ = niceStep(Math.max(hi - lo, 1e-6)); y0 = Math.floor(lo / st_) * st_; y1 = Math.ceil(hi / st_) * st_; if (y1 === y0) y1 += st_; for (let v = y0; v <= y1 + 1e-9; v += st_) ticks.push([v, String(Number(v.toPrecision(6)))]); const yy = v => H - B - (v - y0) / (y1 - y0) * (H - T - B); Y = yy; }
+  const tickY = t => p.log ? H - B - (t - y0) / (y1 - y0) * (H - T - B) : Y(t);
+  const X = h => L + (h - 400) / 1200 * (W - L - R);
+  let s = `<text class="hd" x="${L}" y="12">${p.title}</text><text class="lab" x="${W - R}" y="12" text-anchor="end">${p.unit}</text>`;
+  for (const [t, lab] of ticks) s += `<line x1="${L}" x2="${W - R}" y1="${tickY(t)}" y2="${tickY(t)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L - 6}" y="${tickY(t) + 3.5}" text-anchor="end">${lab}</text>`;
+  for (const h of [400, 800, 1200, 1600]) s += `<text class="tk" x="${X(h)}" y="${H - 8}" text-anchor="${h === 400 ? "start" : h === 1600 ? "end" : "middle"}">${num(h)}${h === 1600 ? " km" : ""}</text>`;
+  if (ref && ref[0]) s += `<line x1="${L}" x2="${W - R}" y1="${Y(ref[0])}" y2="${Y(ref[0])}" stroke="var(--ref)" stroke-width="1" stroke-dasharray="4 4"/><text class="lab" x="${W - R - 2}" y="${Y(ref[0]) + 11}" text-anchor="end">${ref[1]}</text>`;
+  s += `<path d="${vals.map((v, i) => (i ? "L" : "M") + X(HEIGHTS[i]).toFixed(1) + " " + Y(v).toFixed(1)).join("")}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
+  vals.forEach((v, i) => { if (i !== st.i) s += `<circle cx="${X(HEIGHTS[i])}" cy="${Y(v)}" r="2.5" fill="var(--acc)"/>`; });
+  const yv = Y(vals[st.i]), xv = X(st.h), right = xv > W - 110;
+  s += `<circle cx="${xv}" cy="${yv}" r="5" fill="var(--fg)" stroke="var(--surface)" stroke-width="2"/><text x="${xv + (right ? -9 : 9)}" y="${yv < T + 14 ? yv + 16 : yv - 8}" text-anchor="${right ? "end" : "start"}">${p.fmt(p.get(rows[st.i]))}</text>`;
+  s += `<circle id="ph_${p.id}" r="4" fill="var(--acc)" stroke="var(--surface)" stroke-width="2" hidden/><rect id="pr_${p.id}" x="${L - 6}" y="${T - 6}" width="${W - L - R + 12}" height="${H - T - B + 12}" fill="transparent" style="cursor:pointer"/>`;
+  const svg = $("pn_" + p.id); svg.innerHTML = s;
+  const near = x => { const h = 400 + (x - L) / (W - L - R) * 1200; let b = 0; HEIGHTS.forEach((v, i) => { if (Math.abs(v - h) < Math.abs(HEIGHTS[b] - h)) b = i; }); return b; };
+  const tip = $("pantip"), rect = $("pr_" + p.id), dot = $("ph_" + p.id);
+  const on = e => {
+    const b = svg.getBoundingClientRect(), k = b.width / W, i = near((e.clientX - b.left) / k), box = $("panels").getBoundingClientRect();
+    dot.removeAttribute("hidden"); dot.setAttribute("cx", X(HEIGHTS[i])); dot.setAttribute("cy", Y(vals[i]));
+    tip.innerHTML = `<b>${num(HEIGHTS[i])} km</b><br>${p.fmt(p.get(rows[i]))}`; tip.hidden = false;
+    const left = b.left - box.left + X(HEIGHTS[i]) * k, flip = left + tip.offsetWidth + 16 > box.width;
+    tip.style.left = Math.max(0, flip ? left - tip.offsetWidth - 10 : left + 10) + "px"; tip.style.top = Math.max(0, b.top - box.top + Y(vals[i]) * k - tip.offsetHeight - 8) + "px";
+    return i;
+  };
+  rect.addEventListener("pointermove", on);
+  rect.addEventListener("pointerleave", () => { tip.hidden = true; dot.setAttribute("hidden", ""); });
+  rect.addEventListener("click", e => { $("sH").value = on(e); update(); });
+}
+
+/* ---- readouts and tables */
+const lifeText = y => y >= M.ECON_LIFE ? "5 years" : y >= 1 ? y.toFixed(1) + " years" : Math.round(y * 12) + " months";
+function readouts() {
+  const a = cur, s = a.s, rc = M.REV_C, d = (v, u, n = 1) => { const x = v; return Math.abs(x) < 0.05 ? "as Rev C" : (x > 0 ? "+" : "−") + Math.abs(x).toFixed(n) + u + " on Rev C"; };
+  $("oH").textContent = num(st.h) + " km"; $("oD").textContent = Math.round(st.dod * 100) + " %"; $("oW").textContent = st.whkg + " Wh/kg"; $("oV").textContent = st.wall + " mm"; $("oP").textContent = "$" + num(st.usd) + "/kg";
+  $("rShadow").textContent = s.shadowMin > 0 ? s.shadowMin.toFixed(1) + " min" : "None"; $("rShadowS").textContent = s.shadowMin > 0 ? s.shadowDays + " days a year, " + (st.ltan === 18 ? "about June" : "about December") : "the sun never sets on it";
+  $("rPack").textContent = num(s.kwh) + " kWh"; $("rPackS").textContent = s.shadowMin > 0 ? s.lines.battery.toFixed(1) + " t, drawn " + Math.round(s.depth * 100) + " % deep" : "the safe-mode pack, " + s.lines.battery.toFixed(1) + " t";
+  $("rArray").textContent = num(s.arrayM2) + " m²"; $("rArrayS").textContent = s.lines.array.toFixed(1) + " t; wings " + num(s.radM2) + " m²";
+  $("rNode").textContent = a.nodeT.toFixed(1) + " t"; $("rNodeS").textContent = d(a.nodeT - M.launchedT(rc), " t");
+  $("rDose").textContent = sig(a.dose, 3) + " rad a year"; $("rDoseS").textContent = "in the protons " + Math.round(a.r.frac * 100) + " % of the time";
+  $("rLife").textContent = lifeText(a.life); $("rLife").className = "v " + (a.life < M.ECON_LIFE ? "bad" : "good"); $("rLifeS").textContent = a.life < M.ECON_LIFE ? "to " + (st.hard ? "15" : "2") + " krad" : "their useful life, not the dose";
+  $("rDel").textContent = (a.r.fl.del * 100).toFixed(1) + " %"; $("rDelS").textContent = num(a.r.fl.ups) + " upsets a year";
+  $("rXe").textContent = a.xe10 < 1 ? "Under 1 kg" : num(a.xe10) + " kg"; const xbad = !a.held || a.xe10 > M.XENON_KG; $("rXe").className = "v " + (xbad ? "bad" : "good");
+  $("rXeS").textContent = !a.held ? "height not held: " + sig(-a.low / 1e3, 2) + " km lost in the year" : "of 1,000 loaded; falls " + sig(a.fall, 2) + " m a day unthrusted";
+  $("rCost").textContent = "$" + sig(a.cost, 3) + " M"; const c0 = at650Cost(); $("rCostS").textContent = "Rev C at this price, $" + sig(c0, 3) + " M";
+  $("rPar").textContent = "$" + num(Math.round(a.parity)) + "/kg"; $("rParS").textContent = "launch only, against $20 M on the ground";
+  $("capNote").textContent = isDefault() ? "" : "The work delivered, the upsets and the xenon are from the year flown with the node at 18:00, a 35 % depth, 150 Wh/kg and a 12.5 mm wall; they are not flown again for the settings here.";
+}
+function tables() {
+  let s = `<thead><tr><th>Height</th><th class="n">Inclination</th><th class="n">Longest shadow</th><th class="n">Pack</th><th class="n">Array</th><th class="n">Node</th><th class="n">Dose a year</th><th class="n">Trays last</th><th class="n">Delivered</th><th class="n">Xenon, ten years</th><th class="n">Sent a day</th><th class="n">$M a MW-year</th></tr></thead><tbody>`;
+  rows.forEach((a, i) => { const x = a.s;
+    s += `<tr data-i="${i}"${i === st.i ? ' class="you"' : ""}><td>${num(a.r.h)} km${a.r.h === 650 ? " · Rev C's" : ""}</td><td class="n">${x.inc.toFixed(2)}°</td><td class="n">${x.shadowMin > 0 ? x.shadowMin.toFixed(1) + " min" : "none"}</td><td class="n">${num(x.kwh)} kWh</td><td class="n">${num(x.arrayM2)} m²</td><td class="n">${a.nodeT.toFixed(1)} t</td><td class="n">${sig(a.dose, 3)} rad</td><td class="n${a.life < M.ECON_LIFE ? " bad" : ""}">${lifeText(a.life)}</td><td class="n">${(a.r.fl.del * 100).toFixed(1)} %</td><td class="n${!a.held || a.xe10 > M.XENON_KG ? " bad" : ""}">${!a.held ? "not held" : a.xe10 < 1 ? "under 1 kg" : num(a.xe10) + " kg"}</td><td class="n">${a.r.fl.tb.toFixed(1)} TB</td><td class="n">${sig(a.cost, 3)}</td></tr>`; });
+  $("htbl").innerHTML = s + "</tbody>";
+  $("tblNote").textContent = `Node at ${st.ltan === 18 ? "18:00" : "06:00"}, the pack drawn ${Math.round(st.dod * 100)} % deep at ${st.whkg} Wh/kg, a ${st.wall} mm wall, launch at $${num(st.usd)} a kilogram, ${st.active ? "the air of an active sun" : "the standard's air"}, trays changed at ${st.hard ? "hard failure (15 krad)" : "the first memory errors (2 krad)"} or five years. The node's mass carries Rev C's second coolant loop. Dose at solar minimum, which is the worse; delivered and sent are the flown year's. Click a row to go to its height.`;
+  for (const tr of $("htbl").querySelectorAll("tr[data-i]")) tr.addEventListener("click", () => { $("sH").value = tr.dataset.i; update(); });
+  s = `<thead><tr><th>Height</th><th class="n">Delivered</th><th class="n">Trays held back</th><th class="n">Pack's lowest</th><th>What happens</th></tr></thead><tbody>`;
+  D.rows.forEach((r, i) => { const c = r.rc, short = c.lim_h > 0, spare = c.soc >= 0.999;
+    s += `<tr data-i="${i}"${i === st.i ? ' class="you"' : ""}><td>${num(r.h)} km</td><td class="n">${(c.del * 100).toFixed(1)} %</td><td class="n${short ? " bad" : ""}">${short ? num(c.lim_h, 0) + " h a year" : "never"}</td><td class="n${short ? " bad" : ""}">${Math.round(c.soc * 100)} %</td><td>${short ? "The pack is too small for the shadow here" : r.h === 650 ? "As designed" : spare ? "No shadow: the pack is never drawn" : "Holds, with pack to spare"}</td></tr>`; });
+  if (!$("rctbl")) return;
+  $("rctbl").innerHTML = s + "</tbody>";
+  for (const tr of $("rctbl").querySelectorAll("tr[data-i]")) tr.addEventListener("click", () => { $("sH").value = tr.dataset.i; update(); });
+}
+function update(animate) { read(); rows = HEIGHTS.map((h, i) => at(i)); cur = rows[st.i]; readouts(); drawSeason(); PANELS.forEach(drawPanel); tables(); animate ? fly() : rest(); }
+function press(pairs, key, val) { st[key] = val; for (const [id, v] of pairs) $(id).setAttribute("aria-pressed", v === val); update(); }
+const B1 = [["bL18", 18], ["bL6", 6]], B2 = [["bAirS", false], ["bAirA", true]], B3 = [["bOn", false], ["bHard", true]];
+for (const [id, v] of B1) $(id).addEventListener("click", () => press(B1, "ltan", v));
+for (const [id, v] of B2) $(id).addEventListener("click", () => press(B2, "active", v));
+for (const [id, v] of B3) $(id).addEventListener("click", () => press(B3, "hard", v));
+for (const id of ["sH", "sD", "sW", "sV", "sP"]) $(id).addEventListener("input", () => update());
+$("bRun").addEventListener("click", () => update(true));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => rest());
+new MutationObserver(() => { if (!running) rest(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+if ($("pFlown")) $("pFlown").textContent = "year flown " + D.generated + ", " + D.settings.upsets_per_zone_day_as_at_650_km + " upsets a zone-day as at 650 km";
+sizeCanvas(); buildPanels(); update();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!running) rest(); });
+})();
+  </script>
+  <!-- ORBIT-INTERACTIVE-END -->
 
   <!-- 5. THERMAL -->
   <section>
@@ -744,7 +1139,7 @@
           <tr><td>End of life</td><td>Not stated</td><td>"The same drag removes a dead node"</td><td>Open: 86 t does not all burn; a controlled end adds 1.5 to 7 t and is traded, not decided</td></tr>
           <tr><td>Model and software</td><td>None</td><td>None</td><td>A model of power, heat, payload and links; flight software on a cFS image with a console, a fault library and a telemetry alphabet; a year flown in simulation</td></tr>
           <tr><td>Economics</td><td>Not stated</td><td>Break-even near $300/kg to SSO, shown as a table</td><td>Break-even near $230/kg to SSO</td></tr>
-          <tr><td>Alternatives</td><td>Not stated</td><td>Not stated</td><td>Throttle, 1,600 km and 28.5° priced and shown</td></tr>
+          <tr><td>Alternatives</td><td>Not stated</td><td>Not stated</td><td>Throttle, 1,600 km and 28.5° priced and shown; fourteen heights from 400 to 1,600 km flown for a year each and <a href="#interactive">shown to be moved</a></td></tr>
         </tbody>
       </table>
     </div>
