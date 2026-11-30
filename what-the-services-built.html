@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What the Services Built — Aegis Station</title>
+<meta name="description" content="Armies and navies have always built as well as fought, and what they built has outlasted every war they were raised for. The next thing of that kind lies beyond Earth orbit. A strategic note from Aegis Station.">
+<meta property="og:title" content="What the Services Built — Aegis Station">
+<meta property="og:description" content="Why the infrastructure between Earth orbit and the Moon belongs on the list of things a defense budget builds, and why the services should build it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aegisstation.com/what-the-services-built.html">
+<meta property="og:image" content="https://aegisstation.com/images/moon-is-for-hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e15;
+    --bg-panel:  #0e141d;
+    --ink:       #d9e1ea;
+    --ink-dim:   #8a94a3;
+    --water:     #6fb6d8;
+    --water-deep:#3f7f9e;
+    --hair:      rgba(217, 225, 234, 0.12);
+    --hair-soft: rgba(217, 225, 234, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 1.14rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--water); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---- Masthead strip ---- */
+  .masthead {
+    border-bottom: 1px solid var(--hair);
+    background: rgba(10, 14, 21, 0.9);
+  }
+  .masthead .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 3.4rem;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand a { color: var(--ink); }
+  .brand a:hover { color: var(--water); }
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Hero ---- */
+  header.hero {
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(63, 127, 158, 0.16), transparent 60%),
+      var(--bg);
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  header.hero .wrap { padding-top: 5rem; padding-bottom: 3.2rem; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--water); margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: #eef3f8;
+  }
+  .dek {
+    margin-top: 1.6rem;
+    font-size: 1.2rem; line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 34rem;
+  }
+  .dek strong { color: var(--ink); font-weight: 500; }
+
+  /* ---- Body ---- */
+  main .wrap { padding-top: 3.5rem; padding-bottom: 2rem; }
+
+  main p { margin-bottom: 1.5rem; }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em;
+    color: #eef3f8;
+    margin: 3.2rem 0 1.3rem;
+    padding-top: 0.4rem;
+  }
+  h2 .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; font-weight: 400;
+    color: var(--water-deep);
+    letter-spacing: 0.1em;
+    margin-right: 0.8rem;
+    vertical-align: 0.28em;
+  }
+
+  em { color: var(--ink); font-style: italic; }
+
+  .pull {
+    margin: 3rem 0;
+    padding: 1.6rem 0 1.6rem 1.6rem;
+    border-left: 2px solid var(--water);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: 1.55rem; line-height: 1.35; letter-spacing: -0.01em;
+    color: #eef3f8;
+  }
+
+  ol.recs {
+    margin: 0 0 1.8rem 1.4rem;
+    padding: 0;
+  }
+  ol.recs li {
+    margin-bottom: 0.9rem;
+    padding-left: 0.3rem;
+  }
+  ol.recs li strong { color: #eef3f8; font-weight: 500; }
+
+  .note {
+    margin-top: 2.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--hair-soft);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem; line-height: 1.7; letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    margin-top: 3rem;
+    border-top: 1px solid var(--hair);
+    background: var(--bg-panel);
+  }
+  footer .wrap { padding-top: 2.4rem; padding-bottom: 4rem; }
+  .sig {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink); font-size: 0.98rem; font-weight: 500;
+  }
+  .sig span { color: var(--ink-dim); font-weight: 400; }
+  .backrow {
+    margin-top: 1.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; gap: 1.4rem; flex-wrap: wrap;
+  }
+  .backrow a { color: var(--ink-dim); }
+  .backrow a:hover { color: var(--water); }
+
+  @media (max-width: 600px) {
+    body { font-size: 1.06rem; }
+    header.hero .wrap { padding-top: 3.5rem; padding-bottom: 2.4rem; }
+    .pull { font-size: 1.3rem; }
+    h2 .num { display: block; margin: 0 0 0.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Aegis Station</a></div>
+    <div class="kicker">Strategic Note</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Defense &amp; Infrastructure</div>
+    <h1>What the Services Built</h1>
+    <p class="dek">Armies and navies have always built as well as fought, and what they built has outlasted every war they were raised for. <strong>The next thing of that kind lies beyond Earth orbit, and it is theirs to build.</strong></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p>Armies and navies are raised to fight, and what they are owed for that is not in question here. This note is about the other thing they have always done. They have surveyed, charted, dug, bridged, flown first and gone first, and what they built in that work has outlasted every war they were raised for.</p>
+
+    <p>The next thing of that kind lies between Earth orbit and the surface of the Moon. This note argues that it is the services&rsquo; to build, that the budgets they already hold are where it belongs, and that the rules for doing it in the open were written sixty years ago.</p>
+
+    <h2><span class="num">01</span>The second tradition</h2>
+
+    <p>The Lewis and Clark expedition was an Army unit. The surveys for the first railroad across the American continent were Army surveys. The Panama Canal was finished under an Army engineer, Colonel George Goethals, after a private company had failed at it. The interstate highways, the network that became the internet, and GPS were all paid for in the name of defense, and American military aircraft and ships have carried the country&rsquo;s Antarctic program to the ice every season since 1955.</p>
+
+    <p>None of this belongs to one country. James Cook sailed as an officer of the Royal Navy, and the <em>Beagle</em>, which carried Darwin, was a Royal Navy survey ship. An expedition of the Imperial Russian Navy made one of the first sightings of Antarctica in 1820. The first American in space, the first Russian, and the first Chinese were all serving military pilots.</p>
+
+    <p>Every service has this second tradition. It is usually the one that is remembered longest.</p>
+
+    <h2><span class="num">02</span>Why it was theirs to do</h2>
+
+    <p>These jobs went to the services for reasons. They plan across decades. They can move anything anywhere and keep it supplied once it is there. They accept risk, and they know how to honor the people who bear it. They hold the public&rsquo;s trust to spend at a scale nothing else in government is allowed. And they keep an industrial base alive between the times it is needed.</p>
+
+    <p>William James, who was no admirer of war, wrote in 1910 that the martial virtues, &ldquo;intrepidity, contempt of softness, surrender of private interest, obedience to command, must still remain the rock upon which states are built.&rdquo; He thought those virtues deserved work equal to them. Work beyond Earth orbit is of that kind. It is far from help and it does not forgive mistakes, and some of the people who do it will not come home. It should be understood as service, and honored as service.</p>
+
+    <div class="pull">Every service has a second tradition. It is usually the one that is remembered longest.</div>
+
+    <h2><span class="num">03</span>The next one</h2>
+
+    <p>Between Earth orbit and the Moon there is, as yet, almost nothing. No navigation service, no picture of the traffic, no rescue, no fuel, no power, no port. Every mission brings all it needs and leaves nothing behind for the next.</p>
+
+    <p>What is missing is the familiar layer: navigation and timing, tracking of what is out there, communications, search and rescue, depots, power on the surface, water from the polar ice, and the means to move cargo by the thousand tonnes. Later, places where people can live for years. And beside these, the one mission in space that is defense in the plainest sense: finding an object on course for Earth, and turning it aside.</p>
+
+    <p>None of that is a weapon. All of it is what services have built before, on the frontier of their day.</p>
+
+    <h2><span class="num">04</span>Count it, do not cut it</h2>
+
+    <p>An <a href="rebalancing-national-priorities.html">earlier note</a> here argued for moving a share of one country&rsquo;s defense budget into civil space. There is a second way to the same end, and it takes nothing from anyone&rsquo;s readiness: leave the money where it is, and widen what it buys.</p>
+
+    <p>World military spending was $2.89 trillion in 2025 and has risen for eleven years running. The argument is about a share of that growth, and there is a precedent for the accounting. In 2025 the members of NATO pledged 5 percent of GDP by 2035: at least 3.5 percent for core defense, and up to 1.5 percent for what stands around it, which the declaration lists as critical infrastructure, networks, civil preparedness and resilience, innovation, and the defense industrial base. The alliance has already agreed that infrastructure counts. What is left for each nation to decide is whether infrastructure beyond Earth orbit is on the list.</p>
+
+    <p>Then let the services build it. An engineer corps, a logistics command, a navy&rsquo;s rescue and salvage arm, each carrying out its share under its own flag. The money does not leave the budget, and the credit does not leave the service.</p>
+
+    <h2><span class="num">05</span>The rules already exist</h2>
+
+    <p>A service building beyond Earth orbit raises a fair worry: that what one nation calls a depot, another will call a base. The answer is not new.</p>
+
+    <p>The Antarctic Treaty of 1959 forbids bases, fortifications, maneuvers, and weapons tests on the continent, and in the same article says that military personnel and equipment may be used there for science or any other peaceful purpose. It gives the parties the right to inspect any station at any time. The Outer Space Treaty of 1967 took the same line for the Moon: no military bases, no weapons tests, no maneuvers, military personnel welcome for peaceful work, and every station open to the other parties&rsquo; representatives.</p>
+
+    <p>So the form is this: built by the services, governed by civilians, open to inspection by anyone else working there. Sixty years of Antarctic practice say it holds, including between powers that agree on little else.</p>
+
+    <h2><span class="num">06</span>What the services get</h2>
+
+    <ol class="recs">
+      <li><strong>Capacity that exists.</strong> Lift and transport at a scale no single mission would justify, there on the day it is needed for any purpose.</li>
+      <li><strong>An industrial base with a second customer.</strong> The same yards, plants, and trades, kept working and kept current between the times a nation calls on them.</li>
+      <li><strong>Sight.</strong> A standing picture of what moves beyond geostationary orbit, which nobody has today.</li>
+      <li><strong>A mission that recruits.</strong> Engineers, pilots, and logisticians join for work like this, and stay for it.</li>
+      <li><strong>Steadier relations.</strong> The partnership that flies the International Space Station held through 2014 and through 2022. Nations that keep crews alive together have one more channel open, and one more reason to use it.</li>
+    </ol>
+
+    <p>Aegis Station is a design for one of the places people would live at the far end of this work. It is not what this note asks for. It asks for what comes first, from the people who have always gone first: that the layer beyond Earth orbit be put on the list of things a defense budget builds, and that the services be given it to build.</p>
+
+    <p>They have done this before. It is the part of their work the rest of us still use.</p>
+
+    <p class="note">World military expenditure: SIPRI, April 2026. NATO pledge: The Hague Summit Declaration, 25 June 2025. William James, &ldquo;The Moral Equivalent of War,&rdquo; 1910. Treaties: Antarctic Treaty, Articles I and VII; Outer Space Treaty, Articles IV and XII.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">A.S. <span>&mdash; Principal Architect, Aegis Station</span></div>
+    <div class="backrow">
+      <a href="rebalancing-national-priorities.html">Rebalancing National Priorities</a>
+      <a href="industrial-policy-in-orbit.html">Industrial Policy in Orbit</a>
+      <a href="what-the-moon-is-for.html">What the Moon Is For</a>
+      <a href="index.html">&larr; Home</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
