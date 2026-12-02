@@ -181,6 +181,7 @@
   .delivery { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
   .order { display: inline-block; margin-top: 20px; padding: 13px 22px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
   .order:hover, .order:focus-visible { background: var(--mark); }
+  .sample { display: inline-block; margin: 20px 0 0 18px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 
   /* ── schedules (tables) ──────────────────────────────── */
   .schedule { margin-top: clamp(32px, 5vw, 64px); }
@@ -216,6 +217,7 @@
     nav.top { gap: 14px; }
     .proof li + li { border-top: 1px solid var(--rule); }
     .order { display: block; text-align: center; }
+    .sample { display: block; margin: 14px 0 0; text-align: center; }
   }
 </style>
 </head>
@@ -346,6 +348,7 @@
           <p class="job-price"><span class="price" data-field="price"></span><span class="delivery" data-field="delivery"></span></p>
           <p>A read-only audit of a repository before it is published or shared with a partner. Nothing in the repository is changed.</p>
           <a class="order" data-field="order" href="mailto:contact@aegisstation.com?subject=Order%3A%20Repository%20release%20audit">Order this job</a>
+          <a class="sample" href="services-sample-audit.html">See a sample report</a>
         </div>
         <dl class="job-terms">
           <div><dt>Price covers</dt><dd data-field="scope"></dd></div>

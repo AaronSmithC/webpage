@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample report: repository release audit — Aegis Station Infrastructure</title>
+<meta name="description" content="A sample of the report delivered by the repository release audit: ten findings from an audit Aegis ran on its own repositories, with locations, reasons and fixes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f3ee;
+    --sheet: #fbfaf7;
+    --ink: #17191b;
+    --text: #3a3e41;
+    --muted: #7b7f82;
+    --rule: #d8d4cb;
+    --rule-strong: #17191b;
+    --line: #17191b;        /* drawing line */
+    --faint: #b9b5ab;       /* drawing construction line */
+    --mark: #c5442d;        /* the one accent: a redline */
+    --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --gutter: clamp(20px, 5vw, 72px);
+    --measure: 1240px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--mark); }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── top bar ─────────────────────────────────────────── */
+  header.bar { border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 10; }
+  .bar-in { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+  .firm { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; text-decoration: none; }
+  .firm span { color: var(--muted); font-weight: 400; }
+  nav.top { display: flex; gap: 22px; flex-wrap: wrap; }
+  nav.top a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  nav.top a:hover { color: var(--ink); }
+
+  /* ── hero ────────────────────────────────────────────── */
+  .hero { padding-top: clamp(48px, 9vw, 120px); padding-bottom: clamp(32px, 5vw, 64px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
+  h1 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(34px, 5.4vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .lede { margin: 28px 0 0; max-width: 58ch; font-size: clamp(16px, 1.3vw, 18px); color: var(--text); }
+  .titleblock { border-top: 1px solid var(--rule-strong); }
+  .titleblock div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .titleblock dt { color: var(--muted); }
+  .titleblock dd { margin: 0; color: var(--ink); text-align: right; }
+  dl.titleblock { margin: 0; }
+
+  /* ── drawings ────────────────────────────────────────── */
+  figure { margin: 0; }
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); }
+  .sheet svg { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .dw { fill: none; stroke: var(--line); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .dw-thin { fill: none; stroke: var(--line); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+  .dw-faint { fill: none; stroke: var(--faint); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+  .dw-dash { fill: none; stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+  .dw-mark { fill: none; stroke: var(--mark); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .fill-ink { fill: var(--line); }
+  .fill-mark { fill: var(--mark); }
+  .fill-sheet { fill: var(--sheet); }
+  .t { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; fill: var(--muted); text-transform: uppercase; }
+  .t-ink { fill: var(--ink); }
+  .t-mark { fill: var(--mark); }
+  .photo { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+
+  /* ── sections ────────────────────────────────────────── */
+  section.part { border-top: 1px solid var(--rule-strong); padding: clamp(40px, 6vw, 88px) 0; }
+  .part-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 96px); }
+  .part-head { position: sticky; top: 84px; align-self: start; }
+  .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mark); }
+  h2 { margin: 6px 0 14px; font-weight: 300; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); }
+  .part-head p { margin: 0 0 28px; max-width: 44ch; }
+  .items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .items li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 0 12px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .items .n { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 5px; }
+  h3 { margin: 0 0 6px; font-weight: 500; font-size: 18px; line-height: 1.3; color: var(--ink); }
+  .items p { margin: 0; max-width: 62ch; }
+
+  /* ── jobs ────────────────────────────────────────────── */
+  .section-lede { margin: 0; max-width: 64ch; font-size: clamp(16px, 1.3vw, 18px); }
+  .jobs { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 5vw, 80px); padding: clamp(24px, 3.5vw, 44px) 0; border-bottom: 1px solid var(--rule); }
+  .job h3 { margin: 6px 0 10px; font-weight: 300; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.01em; }
+  .job-head p { margin: 0; max-width: 48ch; }
+  .job-terms { margin: 0; border-top: 1px solid var(--rule); }
+  .job-terms > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 0 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .job-terms dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+  .job-terms dd { margin: 0; font-size: 15px; }
+  .job-terms > div:has(dd:empty) { display: none; }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); margin-top: clamp(28px, 4vw, 48px); align-items: start; }
+
+  /* ── offer: subhead, proof strip, prices, order buttons ─ */
+  .subhead { margin: 24px 0 0; max-width: 34ch; font-weight: 300; font-size: clamp(20px, 2.3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+  .proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 56px); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+  .proof li { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; font-size: 15px; }
+  .proof a { white-space: nowrap; }
+  .proof b { font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .reference { margin-top: clamp(24px, 4vw, 48px); }
+  .terms { margin: 18px 0 0; max-width: 64ch; font-size: 15px; color: var(--ink); }
+  .job { scroll-margin-top: 84px; }
+  .job-head .job-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin: 0 0 14px; padding: 10px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+  .price { font-weight: 500; font-size: clamp(19px, 1.8vw, 22px); color: var(--ink); }
+  .delivery { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+  .order { display: inline-block; margin-top: 20px; padding: 13px 22px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .order:hover, .order:focus-visible { background: var(--mark); }
+
+  /* ── schedules (tables) ──────────────────────────────── */
+  .schedule { margin-top: clamp(32px, 5vw, 64px); }
+  .schedule-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); }
+  td { vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  td:first-child { color: var(--ink); font-weight: 500; }
+  td:last-child, th:last-child { padding-right: 0; }
+  td.pg { font-family: var(--mono); font-size: 12px; line-height: 1.9; }
+  th:first-child { width: 24%; }
+  th:last-child { width: 31%; }
+  .note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* ── limits and contact ──────────────────────────────── */
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: 28px; }
+  .cols > div { border-top: 1px solid var(--rule); padding-top: 16px; }
+  .cols p { margin: 0; }
+  .contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: clamp(28px, 6vw, 96px); align-items: end; }
+  .mail { font-weight: 300; font-size: clamp(24px, 3.6vw, 48px); letter-spacing: -0.015em; color: var(--ink); text-decoration-color: var(--mark); overflow-wrap: anywhere; }
+  .refs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .refs li { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .part-grid, .contact, .job, .figs, .proof { grid-template-columns: minmax(0, 1fr); }
+    .job-terms > div { grid-template-columns: minmax(0, 1fr); }
+    .part-head { position: static; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    header.bar { position: static; }
+    nav.top { gap: 14px; }
+    .proof li + li { border-top: 1px solid var(--rule); }
+    .order { display: block; text-align: center; }
+  }
+
+  /* ── sample report ───────────────────────────────────── */
+  .banner { border: 1px solid var(--mark); padding: 14px 18px; margin-top: 28px; max-width: 70ch; font-size: 15px; color: var(--ink); }
+  .finding { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 5vw, 80px); padding: clamp(22px, 3vw, 36px) 0; border-bottom: 1px solid var(--rule); }
+  .finding h3 { margin: 6px 0 10px; font-weight: 300; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; letter-spacing: -0.01em; }
+  .sev { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--rule-strong); color: var(--ink); }
+  .sev.block { border-color: var(--mark); color: var(--mark); }
+  .where { display: block; margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); overflow-wrap: anywhere; }
+  .red { background: var(--ink); color: var(--ink); font-family: var(--mono); font-size: 0.86em; padding: 0 2px; user-select: none; }
+  .plain { margin: 18px 0 0; padding-left: 1.2em; max-width: 70ch; }
+  .plain li { margin: 6px 0; }
+  @media (max-width: 860px) { .finding { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="firm" href="services.html">Aegis Station Infrastructure <span>/ Services / Sample report</span></a>
+    <nav class="top">
+      <a href="#result">Result</a>
+      <a href="#findings">Findings</a>
+      <a href="#clean">Clean</a>
+      <a href="#method">Method</a>
+      <a href="services.html#job-audit">Order</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Repository release audit: a sample report.</h1>
+      <p class="subhead">Ten findings from a real audit, each with its location, the reason it matters and the fix.</p>
+      <p class="banner">This is a sample. It is an excerpt of an audit Aegis ran on sixteen of its own repositories on 12 October 2026, ahead of a public release. It is not customer work. Names, addresses and one file name are blacked out, and the repositories are lettered.</p>
+    </div>
+    <dl class="titleblock">
+      <div><dt>Sheet</dt><dd>S-02 Sample</dd></div>
+      <div><dt>Job</dt><dd>2, release audit</dd></div>
+      <div><dt>Audit dated</dt><dd>12 October 2026</dd></div>
+      <div><dt>Repositories examined</dt><dd>16</dd></div>
+      <div><dt>Findings shown</dt><dd>10</dd></div>
+      <div><dt>Repositories changed</dt><dd>None</dd></div>
+    </dl>
+  </div>
+</div>
+
+<!-- ═══ 01 RESULT ═══ -->
+<section class="part" id="result">
+  <div class="wrap">
+    <div class="num">01</div>
+    <h2>Result</h2>
+    <p class="section-lede">No keys, tokens, passwords or credential files were found in any working tree or any history. The blockers were elsewhere: two repositories that could not be built by anyone else, another company's name through one repository's history, and missing licence files.</p>
+    <div class="schedule">
+      <div class="schedule-title"><span class="label">Schedule A — Result by repository</span><span class="label">5 of 16 shown</span></div>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Repository</th><th>Blockers</th><th>Findings</th></tr></thead>
+        <tbody>
+          <tr><td>A · instrument flight software, 54 commits</td><td>No licence file or headers; another company's name in tree and history; a home path</td><td class="pg"><a href="#f-03">F-03</a> · <a href="#f-04">F-04</a> · <a href="#f-05">F-05</a> · <a href="#f-06">F-06</a> · <a href="#f-08">F-08</a></td></tr>
+          <tr><td>B · rover flight software, 25 commits</td><td>No licence file or headers; required build files ignored by git</td><td class="pg"><a href="#f-02">F-02</a> · <a href="#f-08">F-08</a> · <a href="#f-10">F-10</a></td></tr>
+          <tr><td>C · tanker flight software, 32 commits</td><td>No licence file; submodules that cannot be fetched</td><td class="pg"><a href="#f-01">F-01</a> · <a href="#f-08">F-08</a> · <a href="#f-10">F-10</a></td></tr>
+          <tr><td>D · prospecting rover flight software, 54 commits</td><td>Proprietary licence file; forbidden commit trailers</td><td class="pg"><a href="#f-07">F-07</a> · <a href="#f-09">F-09</a></td></tr>
+          <tr><td>Public snapshot of D, 2 commits</td><td>None. Two files lack an SPDX line, which is cosmetic</td><td class="pg">Clean</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">This audit covered sixteen repositories. A report on one repository has the same sections.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 FINDINGS ═══ -->
+<section class="part" id="findings">
+  <div class="wrap">
+    <div class="num">02</div>
+    <h2>Findings</h2>
+    <p class="section-lede">Each finding gives the place to look, what is there, why it stops a release, and the smallest fix. “Blocks release” means do not publish until fixed. “Fix before release” means it will not break anything but a reader will notice.</p>
+    <ol class="jobs">
+      <li class="finding" id="f-01">
+        <div>
+          <div class="num">F-01 · Build</div>
+          <h3>Cannot be cloned as published</h3>
+          <span class="sev block">Blocks release</span>
+          <span class="where">Repository C · tanker flight software</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd><code>.gitmodules</code>; submodule <code>cfs</code> at <code>80383dc</code>; nested <code>apps/to_lab</code> at <code>7337501</code> and <code>apps/ci_lab</code> at <code>896645b</code></dd></div>
+          <div><dt>Found</dt><dd>Three submodule pointers name commits that exist only on the development machine. No remote branch contains them, while <code>.gitmodules</code> points at the upstream NASA repository.</dd></div>
+          <div><dt>Why it blocks</dt><dd><code>git submodule update</code> fails on a fresh clone, so nobody outside can build it.</dd></div>
+          <div><dt>Fix</dt><dd>Move the roughly fifteen patched lines into <code>cfs_defs/patches/</code>, where one such patch already lives, and repoint the submodules at upstream commits. The alternative is to push forks.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-02">
+        <div>
+          <div class="num">F-02 · Build</div>
+          <h3>Does not build from a clean clone</h3>
+          <span class="sev block">Blocks release</span>
+          <span class="where">Repository B · rover flight software</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd><code>.gitignore:12</code>; six files under <code>cfs_defs/*.cmake</code></dd></div>
+          <div><dt>Found</dt><dd>Line 12 ignores <code>*.cmake</code>. The six CMake files the integration guide lists as required are therefore untracked. Only <code>cmake/*.cmake</code> is whitelisted, and that directory is empty.</dd></div>
+          <div><dt>Why it blocks</dt><dd>The build works on the author's machine and nowhere else.</dd></div>
+          <div><dt>Fix</dt><dd>Narrow the ignore rule or whitelist <code>cfs_defs/*.cmake</code>, then commit the six files.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-03">
+        <div>
+          <div class="num">F-03 · Third-party name</div>
+          <h3>Another company's name in the tree and the history</h3>
+          <span class="sev block">Blocks release</span>
+          <span class="where">Repository A · instrument flight software</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd>17 tracked files (a hardware backend, the status file, two decision records, <code>targets.cmake</code>, one message header, a ground README, eight documents) and 5 commit bodies. First commits <code>ca12f10</code> and <code>308767e</code>. About 705 hits across the history.</dd></div>
+          <div><dt>Found</dt><dd>The company <span class="red" aria-label="redacted">xxxxxxxx</span> is named throughout, including 18 <code>TODO(<span class="red" aria-label="redacted">xxxxxxxx</span>)</code> markers in one directory.</dd></div>
+          <div><dt>Why it blocks</dt><dd>The company has not agreed to be named. Deleting the name from the current files leaves it in every earlier commit.</dd></div>
+          <div><dt>Fix</dt><dd>Publish as a new repository with fresh history, cut from a scrubbed tree. Rename the 18 markers.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-04">
+        <div>
+          <div class="num">F-04 · Third-party name</div>
+          <h3>A named individual, in a file marked not for distribution</h3>
+          <span class="sev block">Blocks release</span>
+          <span class="where">Repository A · instrument flight software</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd><code>docs/handoff/src/10_<span class="red" aria-label="redacted">xxxxxxxx</span>.md:3</code>; commit body <code>ca12f10</code></dd></div>
+          <div><dt>Found</dt><dd>Line 3 names an employee of the same company. The file is marked “Private — Not for Distribution”. The commit body carries a dollar estimate for a subcontract.</dd></div>
+          <div><dt>Why it blocks</dt><dd>A private individual and a commercial figure would be published.</dd></div>
+          <div><dt>Fix</dt><dd>Leave <code>docs/handoff/</code> out of the release. The fresh history in F-03 removes the commit body.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-05">
+        <div>
+          <div class="num">F-05 · Address</div>
+          <h3>Private network addresses</h3>
+          <span class="sev">Fix before release</span>
+          <span class="where">Repository A · instrument flight software</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd><code>docs/00-overview/continuation-notes.md:1986</code> and <code>:2307</code>; <code>ground/README.md</code>; <code>scripts/hal_bench_test.py:31</code></dd></div>
+          <div><dt>Found</dt><dd>The development workstation's address <span class="red" aria-label="redacted">xxxxxxxx</span> (110 hits in history) and a bench host's address <span class="red" aria-label="redacted">xxxxxxxx</span> (25 hits).</dd></div>
+          <div><dt>Why it matters</dt><dd>Not a secret, but it describes the internal network and reads as carelessness.</dd></div>
+          <div><dt>Fix</dt><dd>Replace with <code>127.0.0.1</code> or a documented placeholder. The fresh history in F-03 covers the earlier commits.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-06">
+        <div>
+          <div class="num">F-06 · Local path</div>
+          <h3>Home directory and username hard-coded</h3>
+          <span class="sev">Fix before release</span>
+          <span class="where">Repository A · instrument flight software</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd><code>scripts/<span class="red" aria-label="redacted">xxxxxxxx</span>_integrate.sh:322-323</code></dd></div>
+          <div><dt>Found</dt><dd>Two lines use an absolute path under the author's home directory, which includes the operating-system username.</dd></div>
+          <div><dt>Why it matters</dt><dd>The script fails for anyone else, and it publishes the username.</dd></div>
+          <div><dt>Fix</dt><dd>Derive the path from the script's own location.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-07">
+        <div>
+          <div class="num">F-07 · Commit history</div>
+          <h3>Trailers added by a tool, against the owner's commit policy</h3>
+          <span class="sev block">Blocks release</span>
+          <span class="where">Repositories D and E</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd>Commits <code>c066ef9</code> and <code>748a6a2</code> in D; <code>934576c</code> and <code>fe2285f</code> in E</dd></div>
+          <div><dt>Found</dt><dd>Four commit messages carry trailers the owner's policy forbids. Two of them also carry a session link.</dd></div>
+          <div><dt>Why it blocks</dt><dd>Commit messages are published with the code and cannot be edited afterwards without rewriting history.</dd></div>
+          <div><dt>Fix</dt><dd>Publish D as a fresh-history snapshot. Rewrite the two commits in E before it has a remote.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-08">
+        <div>
+          <div class="num">F-08 · Licence</div>
+          <h3>No licence file</h3>
+          <span class="sev block">Blocks release</span>
+          <span class="where">Ten repositories</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd>Repository root, in ten of the repositories examined</dd></div>
+          <div><dt>Found</dt><dd>No <code>LICENSE</code> and no <code>NOTICE</code>. Two READMEs say “License — TBD”. One README and its console footer say “Apache 2.0” with no licence file behind the claim.</dd></div>
+          <div><dt>Why it blocks</dt><dd>Without a licence file the code is all rights reserved, whatever the README says. Nobody may lawfully use it.</dd></div>
+          <div><dt>Fix</dt><dd>Add the full Apache 2.0 text and a <code>NOTICE</code> naming the copyright holder and the files derived from NASA sources.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-09">
+        <div>
+          <div class="num">F-09 · Licence</div>
+          <h3>Licence file contradicts the intended licence</h3>
+          <span class="sev block">Blocks release</span>
+          <span class="where">Repository D · prospecting rover flight software</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd><code>LICENSE:3</code>, from commit <code>5843dc4</code></dd></div>
+          <div><dt>Found</dt><dd>The file is a proprietary notice: “authorized collaborators only”, all rights reserved. The intended licence is Apache 2.0.</dd></div>
+          <div><dt>Why it blocks</dt><dd>A reader is told they may not use the code.</dd></div>
+          <div><dt>Fix</dt><dd>Replace with the full Apache 2.0 text. The public snapshot of this code already does so.</dd></div>
+        </dl>
+      </li>
+      <li class="finding" id="f-10">
+        <div>
+          <div class="num">F-10 · Notice</div>
+          <h3>Modified NASA files with no statement of change</h3>
+          <span class="sev">Fix before release</span>
+          <span class="where">Repositories B and C</span>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Location</dt><dd><code>cfs_defs/cpu1_platform_cfg.h</code> and <code>cfs_defs/cfe_perfids.h</code> in each</dd></div>
+          <div><dt>Found</dt><dd>Both are modified copies of NASA sample files. The NASA header is kept, which is right, but nothing says the file was changed. Separately, about 56 source files in B and 60 in C have no licence or copyright header.</dd></div>
+          <div><dt>Why it matters</dt><dd>Apache 2.0 section 4(b) requires modified files to carry a notice that they were changed.</dd></div>
+          <div><dt>Fix</dt><dd>Add a “modified by” line under the NASA header. Add a copyright and SPDX line to each of the owner's own files.</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ 03 CLEAN ═══ -->
+<section class="part" id="clean">
+  <div class="wrap">
+    <div class="num">03</div>
+    <h2>Checked and found clean</h2>
+    <p class="section-lede">A report also says what was looked for and not found, so a clean result can be relied on.</p>
+    <ul class="plain">
+      <li><b>Secrets.</b> No private keys, cloud or API tokens, JWTs, URLs with embedded credentials, password literals, or <code>.env</code>, <code>.netrc</code>, <code>.pem</code> or <code>.key</code> files, in any tree or any history object.</li>
+      <li><b>Matches dismissed as noise.</b> Upstream cFS macros whose names contain SECRET, TOKEN or AUTH; a “sequence token” that is an ordering field; network addresses inside unmodified NASA submodules; NASA authors' email addresses in upstream files.</li>
+      <li><b>Dependency licences.</b> Every dependency is compatible with Apache 2.0. Nothing is GPL, LGPL or AGPL, and nothing is unlicensed. One transitive package is CC-BY-4.0; it is used only at development time and is not shipped.</li>
+      <li><b>Large files.</b> Nothing over 500 KB in the history of any of the owner's repositories. Build output, virtual environments and package directories are all untracked.</li>
+    </ul>
+    <h3 style="margin-top:36px">Also noted</h3>
+    <p style="max-width:70ch;margin:6px 0 0">These do not block a release, but a sceptical reader finds them in minutes.</p>
+    <ul class="plain">
+      <li>One README advertises five directories that are empty, and gives a clone address for a repository that no longer exists.</li>
+      <li>One README describes simulated vehicle instances as “real”.</li>
+      <li>Two READMEs claim a clean strict type-check; a decision record in a third repository admits about thirty findings carried over unchanged.</li>
+      <li>A decision record assigns a block of message identifiers to one vehicle class; two adapters use the same block for another.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 04 METHOD ═══ -->
+<section class="part" id="method">
+  <div class="wrap">
+    <div class="num">04</div>
+    <h2>Method and limits</h2>
+    <p class="section-lede">The audit is read-only. Nothing was modified, created, committed or pushed in any repository or repository setting.</p>
+    <ul class="plain">
+      <li>The search covered every working tree, every ref, commit messages and bodies, and object names.</li>
+      <li>The secrets pass was a pattern search. No automated secret scanner was run.</li>
+      <li>For clones of the NASA cFS bundle, only local commits and custom application directories were examined. Upstream NASA history was not re-audited.</li>
+      <li>The four findings with the largest consequences were verified independently after the first pass: F-01, F-02, F-03 and F-07.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 05 ORDER ═══ -->
+<section class="part" id="order">
+  <div class="wrap">
+    <div class="num">05</div>
+    <h2>Order this audit</h2>
+    <div class="contact" style="margin-top:24px">
+      <div>
+        <a class="order" href="services.html#job-audit">See price and order</a>
+        <p style="max-width:52ch; margin:18px 0 0">The price, delivery time and what you supply are on the services page.</p>
+      </div>
+      <ul class="refs">
+        <li><a href="services.html">Services</a> — the five jobs</li>
+        <li><a href="services.html#limits">Limits</a> — what has and has not been done</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="label">Aegis Station Infrastructure LLC</span>
+    <span class="label">Sample report · December 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
