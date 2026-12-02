@@ -3,6 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ════════════════════════════════════════════════════════════════════
+     PRICES, DELIVERY TIMES AND ORDER FORMS — EDIT HERE, NOWHERE ELSE.
+
+     price     shown under the job title
+     delivery  shown beside the price; job "model" also feeds the headline
+     scope     what the price covers, shown as the "Price covers" row
+     supply    the blanks listed in that job's "Order this job" email
+     The script at the foot of the page writes these into the page.
+     ════════════════════════════════════════════════════════════════════ -->
+<script>
+  const SERVICES = {
+    email: "contact@aegisstation.com",
+    jobs: {
+      model: {
+        price: "$6,500",
+        delivery: "10 business days",
+        scope: "One site, up to three vehicle types, and one round of revisions after the first results.",
+        supply: ["Vehicle types and counts", "Cycle times", "The site's stations or pads", "Any rate the fleet has to meet"]
+      },
+      audit: {
+        price: "$2,000",
+        delivery: "5 business days",
+        scope: "One repository and its full history.",
+        supply: ["Read access to the repository and its history", "Intended audience", "Intended licence"]
+      },
+      faults: {
+        price: "From $7,500",
+        delivery: "3 weeks",
+        scope: "The starting price covers up to ten scenarios, against an image that already runs with its simulator on Linux.",
+        supply: ["Flight software image and simulator, or an operations concept to build the scenarios from"]
+      },
+      fleet: {
+        price: "From $5,000",
+        delivery: "2 weeks",
+        scope: "The starting price covers up to four instances of a build that already runs with its simulator on Linux.",
+        supply: ["cFS build that runs on Linux, with its simulator", "Commands and telemetry needed to start a mission and see its state"]
+      },
+      second: {
+        price: "Quoted per interface set",
+        delivery: "Typically 8 to 12 weeks",
+        scope: "Set out in the quote.",
+        supply: ["Interface definitions and requirements for the vehicle or instrument", "Hardware interface it must port to"]
+      }
+    }
+  };
+</script>
 <title>Services — Aegis Station Infrastructure</title>
 <meta name="description" content="Flight software, verification and simulation services for lunar surface and orbital projects: cFS flight software, fleet coordination, independent testing, and physics simulation with known ground truth.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +164,23 @@
   .job-terms > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 0 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .job-terms dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
   .job-terms dd { margin: 0; font-size: 15px; }
+  .job-terms > div:has(dd:empty) { display: none; }
   .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); margin-top: clamp(28px, 4vw, 48px); align-items: start; }
+
+  /* ── offer: subhead, proof strip, prices, order buttons ─ */
+  .subhead { margin: 24px 0 0; max-width: 34ch; font-weight: 300; font-size: clamp(20px, 2.3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+  .proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 56px); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+  .proof li { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; font-size: 15px; }
+  .proof a { white-space: nowrap; }
+  .proof b { font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .reference { margin-top: clamp(24px, 4vw, 48px); }
+  .terms { margin: 18px 0 0; max-width: 64ch; font-size: 15px; color: var(--ink); }
+  .job { scroll-margin-top: 84px; }
+  .job-head .job-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin: 0 0 14px; padding: 10px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+  .price { font-weight: 500; font-size: clamp(19px, 1.8vw, 22px); color: var(--ink); }
+  .delivery { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+  .order { display: inline-block; margin-top: 20px; padding: 13px 22px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .order:hover, .order:focus-visible { background: var(--mark); }
 
   /* ── schedules (tables) ──────────────────────────────── */
   .schedule { margin-top: clamp(32px, 5vw, 64px); }
@@ -146,12 +208,14 @@
   .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   @media (max-width: 860px) {
-    .hero-grid, .part-grid, .contact, .job, .figs { grid-template-columns: minmax(0, 1fr); }
+    .hero-grid, .part-grid, .contact, .job, .figs, .proof { grid-template-columns: minmax(0, 1fr); }
     .job-terms > div { grid-template-columns: minmax(0, 1fr); }
     .part-head { position: static; }
     .cols { grid-template-columns: minmax(0, 1fr); }
     header.bar { position: static; }
     nav.top { gap: 14px; }
+    .proof li + li { border-top: 1px solid var(--rule); }
+    .order { display: block; text-align: center; }
   }
 </style>
 </head>
@@ -165,7 +229,7 @@
       <a href="#basis">Basis</a>
       <a href="#runs">Runs</a>
       <a href="#limits">Limits</a>
-      <a href="#contact">Quote</a>
+      <a href="#contact">Ask</a>
     </nav>
   </div>
 </header>
@@ -176,21 +240,35 @@
 <div class="wrap hero">
   <div class="hero-grid">
     <div>
-      <h1>Flight software, verification and simulation for lunar and orbital projects.</h1>
-      <p class="lede">Services offered by Aegis Station Infrastructure, separate from the station program. Five defined jobs are listed below, each with what you supply, what you receive, and the work of ours it is based on.</p>
+      <h1>Proposal due? Throughput figures from a simulated run. Fixed price<span data-job="model" data-field="delivery" data-lead=", " data-lower></span>.</h1>
+      <p class="subhead">Flight software, verification and simulation for lunar and orbital projects.</p>
+      <p class="lede">Services offered by Aegis Station Infrastructure, separate from the station program. Five defined jobs are listed below, each with its price and delivery time, what you supply, what you receive, and the work of ours it is based on.</p>
     </div>
     <dl class="titleblock">
       <div><dt>Sheet</dt><dd>S-00 Services</dd></div>
       <div><dt>Issued</dt><dd>November 2026</dd></div>
       <div><dt>Jobs offered</dt><dd>5</dd></div>
-      <div><dt>Flight software stacks</dt><dd>9, on cFS</dd></div>
-      <div><dt>Largest fleet run</dt><dd>84 vehicles</dd></div>
       <div><dt>Flown on hardware</dt><dd>None</dd></div>
     </dl>
   </div>
 </div>
 
+<!-- ═══ PROOF STRIP ═══ -->
 <div class="wrap">
+  <ul class="proof">
+    <li><b>9</b><span>flight software stacks on cFS</span></li>
+    <li><b>84</b><span>vehicles in the largest <a href="fleet_commander.html">fleet run</a>, on one host</span></li>
+    <li><b>2</b><span>public repositories under Apache 2.0: <a href="https://github.com/Aegis-Station-Infrastructure/lrmh-cfs">lrmh-cfs</a> · <a href="https://github.com/Aegis-Station-Infrastructure/wok-cfs">wok-cfs</a></span></li>
+  </ul>
+</div>
+
+<!-- ═══ REFERENCE ═══
+     Reserved for a named client quote, once there is one to publish.
+     Empty and hidden: it renders nothing. To use it, put the quote and the
+     client's name inside the div and delete the word "hidden". -->
+<div class="wrap reference" id="reference" hidden></div>
+
+<div class="wrap" style="margin-top:clamp(28px,4vw,56px)">
   <figure>
     <!-- Optional photograph or rendered image: add images/services-hero.jpg and it is shown above the drawing. -->
     <img class="photo" src="images/services-hero.jpg" alt="" onerror="this.remove()" style="margin-bottom:16px">
@@ -242,66 +320,83 @@
   <div class="wrap">
     <div class="num">01</div>
     <h2>Five jobs</h2>
-    <p class="section-lede">Each job is defined by what you supply and what you receive. Jobs 1 to 3 end in a report and need no integration with your team. Write for a quote.</p>
+    <p class="section-lede">Each job is defined by what you supply and what you receive. Jobs 2 to 4 end in a report and need no integration with your team. Each has its own order button.</p>
+    <p class="terms">Terms: fixed price. Jobs of $5,000 or more: 50% deposit, balance on delivery. Jobs under $5,000: payment on delivery. Delivery times run from receipt of your complete inputs, and the deposit where there is one. NDA available on request. Replies come from the engineer who does the work.</p>
+    <noscript><p class="terms">Prices, delivery times and what each price covers are written in by a script. With scripts off, write to contact@aegisstation.com for them.</p></noscript>
     <ol class="jobs">
-      <li class="job">
+      <li class="job" id="job-model" data-job="model">
         <div class="job-head">
           <div class="num">Job 1</div>
-          <h3>Run your flight software as a fleet</h3>
-          <p>Your flight software is run as several instances on one host under a coordinator, each with its own number, link and data store. The purpose is to find faults that a single-vehicle test does not.</p>
+          <h3>Fleet operations model for a proposal</h3>
+          <p class="job-price"><span class="price" data-field="price"></span><span class="delivery" data-field="delivery"></span></p>
+          <p>Your fleet and site are run as a schedule in simulation, so the vehicle counts and throughput in a proposal come from a run.</p>
+          <a class="order" data-field="order" href="mailto:contact@aegisstation.com?subject=Order%3A%20Fleet%20operations%20model%20for%20a%20proposal">Order this job</a>
         </div>
         <dl class="job-terms">
-          <div><dt>You supply</dt><dd>A cFS build that runs on Linux, with its simulator, and the commands and telemetry needed to start a mission and see its state.</dd></div>
-          <div><dt>You receive</dt><dd>The build running as a numbered fleet, and a written report of what failed: commands sent before telemetry had updated, instances writing the same files, work assigned twice, and anything else found.</dd></div>
-          <div><dt>Basis</dt><dd>Done on our prospecting rover and tanker stacks. The rover run found two faults, described on the <a href="foreman.html#simulation">Foreman page</a>.</dd></div>
+          <div><dt>Price covers</dt><dd data-field="scope"></dd></div>
+          <div><dt>You supply</dt><dd>Vehicle types and counts, cycle times, the site's stations or pads, and any rate the fleet has to meet.</dd></div>
+          <div><dt>You receive</dt><dd>The fleet run over one or more operating days: throughput, where vehicles wait, what a breakdown costs, and the model itself.</dd></div>
+          <div><dt>Basis</dt><dd>The <a href="fleet_commander.html">tanker fleet</a> on a launch schedule, and an excavator and dumper pit on the <a href="foreman.html">Foreman page</a>.</dd></div>
         </dl>
       </li>
-      <li class="job">
+      <li class="job" id="job-audit" data-job="audit">
         <div class="job-head">
           <div class="num">Job 2</div>
-          <h3>Fault scenario campaign</h3>
-          <p>A set of fault scenarios is written for your system, run against the flight software image in simulation, and recorded.</p>
-        </div>
-        <dl class="job-terms">
-          <div><dt>You supply</dt><dd>A running flight software image with a simulator, or an operations concept detailed enough to build the scenarios from.</dd></div>
-          <div><dt>You receive</dt><dd>The scenario scripts, a pass or fail result for each, and the recorded runs.</dd></div>
-          <div><dt>Basis</dt><dd>Scripted fault libraries on four of our stacks: the <a href="ahid.html">inspection drone</a>, the <a href="hub_ring_boundary.html">crossing</a>, the <a href="gradientone.html">rotating platform</a> and the <a href="aocn.html">compute node</a>.</dd></div>
-        </dl>
-      </li>
-      <li class="job">
-        <div class="job-head">
-          <div class="num">Job 3</div>
           <h3>Repository release audit</h3>
+          <p class="job-price"><span class="price" data-field="price"></span><span class="delivery" data-field="delivery"></span></p>
           <p>A read-only audit of a repository before it is published or shared with a partner. Nothing in the repository is changed.</p>
+          <a class="order" data-field="order" href="mailto:contact@aegisstation.com?subject=Order%3A%20Repository%20release%20audit">Order this job</a>
         </div>
         <dl class="job-terms">
+          <div><dt>Price covers</dt><dd data-field="scope"></dd></div>
           <div><dt>You supply</dt><dd>Read access to the repository and its history, and the intended audience and licence.</dd></div>
           <div><dt>You receive</dt><dd>A list of blockers with their locations: build failures from a clean clone, secrets or third-party names in the tree or the history, and licence and notice gaps.</dd></div>
           <div><dt>Basis</dt><dd>Three audits of our own repositories, the largest covering sixteen.</dd></div>
         </dl>
       </li>
-      <li class="job">
+      <li class="job" id="job-faults" data-job="faults">
         <div class="job-head">
-          <div class="num">Job 4</div>
-          <h3>Flight software for a second vehicle or an instrument</h3>
-          <p>A flight software image on NASA's core Flight System for a vehicle or instrument your team is not staffed for, built against your interfaces.</p>
+          <div class="num">Job 3</div>
+          <h3>Fault scenario campaign</h3>
+          <p class="job-price"><span class="price" data-field="price"></span><span class="delivery" data-field="delivery"></span></p>
+          <p>A set of fault scenarios is written for your system, run against the flight software image in simulation, and recorded.</p>
+          <a class="order" data-field="order" href="mailto:contact@aegisstation.com?subject=Order%3A%20Fault%20scenario%20campaign">Order this job</a>
         </div>
         <dl class="job-terms">
+          <div><dt>Price covers</dt><dd data-field="scope"></dd></div>
+          <div><dt>You supply</dt><dd>A running flight software image with a simulator, or an operations concept detailed enough to build the scenarios from.</dd></div>
+          <div><dt>You receive</dt><dd>The scenario scripts, a pass or fail result for each, and the recorded runs.</dd></div>
+          <div><dt>Basis</dt><dd>Scripted fault libraries on four of our stacks: the <a href="ahid.html">inspection drone</a>, the <a href="hub_ring_boundary.html">crossing</a>, the <a href="gradientone.html">rotating platform</a> and the <a href="aocn.html">compute node</a>.</dd></div>
+        </dl>
+      </li>
+      <li class="job" id="job-fleet" data-job="fleet">
+        <div class="job-head">
+          <div class="num">Job 4</div>
+          <h3>Run your flight software as a fleet</h3>
+          <p class="job-price"><span class="price" data-field="price"></span><span class="delivery" data-field="delivery"></span></p>
+          <p>Your flight software is run as several instances on one host under a coordinator, each with its own number, link and data store. The purpose is to find faults that a single-vehicle test does not.</p>
+          <a class="order" data-field="order" href="mailto:contact@aegisstation.com?subject=Order%3A%20Run%20your%20flight%20software%20as%20a%20fleet">Order this job</a>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Price covers</dt><dd data-field="scope"></dd></div>
+          <div><dt>You supply</dt><dd>A cFS build that runs on Linux, with its simulator, and the commands and telemetry needed to start a mission and see its state.</dd></div>
+          <div><dt>You receive</dt><dd>The build running as a numbered fleet, and a written report of what failed: commands sent before telemetry had updated, instances writing the same files, work assigned twice, and anything else found.</dd></div>
+          <div><dt>Basis</dt><dd>Done on our prospecting rover and tanker stacks. The rover run found two faults, described on the <a href="foreman.html#simulation">Foreman page</a>.</dd></div>
+        </dl>
+      </li>
+      <li class="job" id="job-second" data-job="second">
+        <div class="job-head">
+          <div class="num">Job 5</div>
+          <h3>Flight software for a second vehicle or an instrument</h3>
+          <p class="job-price"><span class="price" data-field="price"></span><span class="delivery" data-field="delivery"></span></p>
+          <p>A flight software image on NASA's core Flight System for a vehicle or instrument your team is not staffed for, built against your interfaces.</p>
+          <a class="order" data-field="order" href="mailto:contact@aegisstation.com?subject=Order%3A%20Flight%20software%20for%20a%20second%20vehicle%20or%20an%20instrument">Order this job</a>
+        </div>
+        <dl class="job-terms">
+          <div><dt>Price covers</dt><dd data-field="scope"></dd></div>
           <div><dt>You supply</dt><dd>The interface definitions and requirements for the vehicle or instrument, and the hardware interface it must port to.</dd></div>
           <div><dt>You receive</dt><dd>A cFS image with its mission applications, a simulator behind the hardware abstraction layer, an operator console, and the tests.</dd></div>
           <div><dt>Basis</dt><dd>Nine stacks built this way, listed below. Two are public: <a href="https://github.com/Aegis-Station-Infrastructure/lrmh-cfs">lrmh-cfs</a> and <a href="https://github.com/Aegis-Station-Infrastructure/wok-cfs">wok-cfs</a>.</dd></div>
-        </dl>
-      </li>
-      <li class="job">
-        <div class="job-head">
-          <div class="num">Job 5</div>
-          <h3>Fleet operations model for a proposal</h3>
-          <p>Your fleet and site are run as a schedule in simulation, so the vehicle counts and throughput in a proposal come from a run.</p>
-        </div>
-        <dl class="job-terms">
-          <div><dt>You supply</dt><dd>Vehicle types and counts, cycle times, the site's stations or pads, and any rate the fleet has to meet.</dd></div>
-          <div><dt>You receive</dt><dd>The fleet run over one or more operating days: throughput, where vehicles wait, what a breakdown costs, and the model itself.</dd></div>
-          <div><dt>Basis</dt><dd>The <a href="fleet_commander.html">tanker fleet</a> on a launch schedule, and an excavator and dumper pit on the <a href="foreman.html">Foreman page</a>.</dd></div>
         </dl>
       </li>
     </ol>
@@ -433,11 +528,11 @@
 <section class="part" id="contact">
   <div class="wrap">
     <div class="num">05</div>
-    <h2>Write for a quote</h2>
+    <h2>Ask a question</h2>
     <div class="contact" style="margin-top:24px">
       <div>
-        <a class="mail" href="mailto:contact@aegisstation.com">contact@aegisstation.com</a>
-        <p style="max-width:52ch; margin:18px 0 0">Give the job number and the vehicle or system it concerns. Replies come from the engineer who would do the work.</p>
+        <a class="mail" href="mailto:contact@aegisstation.com?subject=Question%20about%20services">contact@aegisstation.com</a>
+        <p style="max-width:52ch; margin:18px 0 0">Not ready to order? Give the job number and the vehicle or system it concerns. Replies come from the engineer who would do the work.</p>
       </div>
       <ul class="refs">
         <li><a href="engagement.html">Engage</a> — who the company works with, and on what terms</li>
@@ -455,6 +550,34 @@
     <span class="label">Services · November 2026</span>
   </div>
 </footer>
+
+<!-- Writes the prices, delivery times and order emails from the SERVICES block at the top of this file. -->
+<script>
+(function () {
+  var mail = "mailto:" + SERVICES.email;
+  document.querySelectorAll("[data-job]").forEach(function (el) {
+    var job = SERVICES.jobs[el.dataset.job];
+    if (!job) return;
+    var title = el.querySelector("h3");
+    var fields = el.hasAttribute("data-field") ? [el] : el.querySelectorAll("[data-field]");
+    fields.forEach(function (f) {
+      var key = f.dataset.field;
+      if (key === "order") {
+        var name = title.textContent.trim();
+        var lines = ["Job: " + name, "", "We supply:"]
+          .concat(job.supply.map(function (item) { return "- " + item + ": "; }))
+          .concat(["", "Deadline: ", ""]);
+        f.href = mail + "?subject=" + encodeURIComponent("Order: " + name) +
+                 "&body=" + encodeURIComponent(lines.join("\r\n"));
+      } else {
+        var text = job[key];
+        if (f.hasAttribute("data-lower")) text = text.charAt(0).toLowerCase() + text.slice(1);
+        f.textContent = (f.dataset.lead || "") + text;
+      }
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
