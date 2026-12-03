@@ -174,6 +174,9 @@
   .proof a { white-space: nowrap; }
   .proof b { font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
   .reference { margin-top: clamp(24px, 4vw, 48px); }
+  .plain { margin: 18px 0 0; padding-left: 1.2em; max-width: 70ch; }
+  .plain li { margin: 6px 0; }
+  .cols .label { margin-bottom: 8px; color: var(--ink); }
   .terms { margin: 18px 0 0; max-width: 64ch; font-size: 15px; color: var(--ink); }
   .job { scroll-margin-top: 84px; }
   .job-head .job-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin: 0 0 14px; padding: 10px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
@@ -230,6 +233,7 @@
       <a href="#jobs">Jobs</a>
       <a href="#basis">Basis</a>
       <a href="#runs">Runs</a>
+      <a href="#code">Your code</a>
       <a href="#limits">Limits</a>
       <a href="#contact">Ask</a>
     </nav>
@@ -323,7 +327,7 @@
     <div class="num">01</div>
     <h2>Five jobs</h2>
     <p class="section-lede">Each job is defined by what you supply and what you receive. Jobs 2 to 4 end in a report and need no integration with your team. Each has its own order button.</p>
-    <p class="terms">Terms: fixed price. Jobs of $5,000 or more: 50% deposit, balance on delivery. Jobs under $5,000: payment on delivery. Delivery times run from receipt of your complete inputs, and the deposit where there is one. NDA available on request. Replies come from the engineer who does the work.</p>
+    <p class="terms">Terms: fixed price. Jobs of $5,000 or more: 50% deposit, balance on delivery. Jobs under $5,000: payment on delivery. Delivery times run from receipt of your complete inputs, and the deposit where there is one. NDA available on request. Replies come from the engineer who does the work. How your material is handled is set out under <a href="#code">Your code</a>.</p>
     <noscript><p class="terms">Prices, delivery times and what each price covers are written in by a script. With scripts off, write to contact@aegisstation.com for them.</p></noscript>
     <ol class="jobs">
       <li class="job" id="job-model" data-job="model">
@@ -519,19 +523,52 @@
   </div>
 </section>
 
-<!-- ═══ 04 LIMITS ═══ -->
-<section class="part" id="limits">
+<!-- ═══ 04 YOUR CODE ═══ -->
+<section class="part" id="code">
   <div class="wrap">
     <div class="num">04</div>
+    <h2>Your code</h2>
+    <p class="section-lede">Job 1 needs only numbers. Jobs 2 to 5 need your code or your interface documents. Before any access is given, you say in writing whether that material is export-controlled or otherwise restricted. There are three ways of working, and you choose.</p>
+    <div class="cols">
+      <div>
+        <div class="label">1 — Not controlled</div>
+        <p>Open-source work, and commercial code you confirm is not controlled. Done on our machine, which is encrypted. The tools used are named before you give access, and your code passes through them only with your written consent.</p>
+      </div>
+      <div>
+        <div class="label">2 — Controlled, in a US government cloud region</div>
+        <p>The same tools, run inside a US government cloud region in place of the public service. By arrangement: ask before you order.</p>
+      </div>
+      <div>
+        <div class="label">3 — Controlled, in your environment</div>
+        <p>The work is done on your systems, with the tools you approve, and no copy leaves your network. Available for the audit and the fault campaign. For the fleet run it needs a licence for the coordinator, which is quoted.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:36px">In every case</h3>
+    <ul class="plain">
+      <li>Access is read-only and the least the job needs. You revoke it on delivery.</li>
+      <li>Nothing of yours is kept. Clones, build output, logs and recorded runs are deleted at delivery, and the deletion is confirmed in writing.</li>
+      <li>We keep our copy of the report for 12 months, to answer questions about it, and delete it sooner if you ask.</li>
+      <li>The report is yours and confidential. You are not named as a customer without your written permission.</li>
+      <li>One engineer does the work, in the United States. There are no subcontractors.</li>
+      <li>If your material is lost or exposed, you are told promptly.</li>
+      <li>An NDA can be signed before any access is given.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 05 LIMITS ═══ -->
+<section class="part" id="limits">
+  <div class="wrap">
+    <div class="num">05</div>
     <h2>Limits</h2>
     <p class="section-lede">Everything here has been run in simulation; none of it has run on hardware. The work is done by one engineer, on the company's own systems, and none of these jobs has yet been done for a customer.</p>
   </div>
 </section>
 
-<!-- ═══ 05 CONTACT ═══ -->
+<!-- ═══ 06 CONTACT ═══ -->
 <section class="part" id="contact">
   <div class="wrap">
-    <div class="num">05</div>
+    <div class="num">06</div>
     <h2>Ask a question</h2>
     <div class="contact" style="margin-top:24px">
       <div>
