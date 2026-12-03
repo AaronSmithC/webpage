@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample report: fleet operations model — Aegis Station Infrastructure</title>
+<meta name="description" content="A sample of the report delivered by the fleet operations model: the smallest fleet that meets a plant's rate, where vehicles wait, and what a breakdown costs, from simulated runs of a generic pit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f3ee;
+    --sheet: #fbfaf7;
+    --ink: #17191b;
+    --text: #3a3e41;
+    --muted: #7b7f82;
+    --rule: #d8d4cb;
+    --rule-strong: #17191b;
+    --line: #17191b;        /* drawing line */
+    --faint: #b9b5ab;       /* drawing construction line */
+    --mark: #c5442d;        /* the one accent: a redline */
+    --sans: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --gutter: clamp(20px, 5vw, 72px);
+    --measure: 1240px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--mark); }
+  .wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── top bar ─────────────────────────────────────────── */
+  header.bar { border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 10; }
+  .bar-in { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+  .firm { font-size: 14px; font-weight: 500; color: var(--ink); letter-spacing: 0.01em; text-decoration: none; }
+  .firm span { color: var(--muted); font-weight: 400; }
+  nav.top { display: flex; gap: 22px; flex-wrap: wrap; }
+  nav.top a { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  nav.top a:hover { color: var(--ink); }
+
+  /* ── hero ────────────────────────────────────────────── */
+  .hero { padding-top: clamp(48px, 9vw, 120px); padding-bottom: clamp(32px, 5vw, 64px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: clamp(24px, 5vw, 80px); align-items: end; }
+  h1 {
+    margin: 0;
+    font-weight: 300;
+    font-size: clamp(34px, 5.4vw, 72px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .lede { margin: 28px 0 0; max-width: 58ch; font-size: clamp(16px, 1.3vw, 18px); color: var(--text); }
+  .titleblock { border-top: 1px solid var(--rule-strong); }
+  .titleblock div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .titleblock dt { color: var(--muted); }
+  .titleblock dd { margin: 0; color: var(--ink); text-align: right; }
+  dl.titleblock { margin: 0; }
+
+  /* ── drawings ────────────────────────────────────────── */
+  figure { margin: 0; }
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); }
+  .sheet svg { display: block; width: 100%; height: auto; }
+  figcaption { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .dw { fill: none; stroke: var(--line); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .dw-thin { fill: none; stroke: var(--line); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+  .dw-faint { fill: none; stroke: var(--faint); stroke-width: 0.7; vector-effect: non-scaling-stroke; }
+  .dw-dash { fill: none; stroke: var(--line); stroke-width: 0.8; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+  .dw-mark { fill: none; stroke: var(--mark); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .fill-ink { fill: var(--line); }
+  .fill-mark { fill: var(--mark); }
+  .fill-sheet { fill: var(--sheet); }
+  .t { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; fill: var(--muted); text-transform: uppercase; }
+  .t-ink { fill: var(--ink); }
+  .t-mark { fill: var(--mark); }
+  .photo { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+
+  /* ── sections ────────────────────────────────────────── */
+  section.part { border-top: 1px solid var(--rule-strong); padding: clamp(40px, 6vw, 88px) 0; }
+  .part-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 96px); }
+  .part-head { position: sticky; top: 84px; align-self: start; }
+  .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mark); }
+  h2 { margin: 6px 0 14px; font-weight: 300; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.015em; color: var(--ink); }
+  .part-head p { margin: 0 0 28px; max-width: 44ch; }
+  .items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .items li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 0 12px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .items .n { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 5px; }
+  h3 { margin: 0 0 6px; font-weight: 500; font-size: 18px; line-height: 1.3; color: var(--ink); }
+  .items p { margin: 0; max-width: 62ch; }
+
+  /* ── jobs ────────────────────────────────────────────── */
+  .section-lede { margin: 0; max-width: 64ch; font-size: clamp(16px, 1.3vw, 18px); }
+  .jobs { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 5vw, 80px); padding: clamp(24px, 3.5vw, 44px) 0; border-bottom: 1px solid var(--rule); }
+  .job h3 { margin: 6px 0 10px; font-weight: 300; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.01em; }
+  .job-head p { margin: 0; max-width: 48ch; }
+  .job-terms { margin: 0; border-top: 1px solid var(--rule); }
+  .job-terms > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 0 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .job-terms dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+  .job-terms dd { margin: 0; font-size: 15px; }
+  .job-terms > div:has(dd:empty) { display: none; }
+  .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); margin-top: clamp(28px, 4vw, 48px); align-items: start; }
+
+  /* ── offer: subhead, proof strip, prices, order buttons ─ */
+  .subhead { margin: 24px 0 0; max-width: 34ch; font-weight: 300; font-size: clamp(20px, 2.3vw, 30px); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+  .proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 56px); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+  .proof li { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; font-size: 15px; }
+  .proof a { white-space: nowrap; }
+  .proof b { font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+  .reference { margin-top: clamp(24px, 4vw, 48px); }
+  .terms { margin: 18px 0 0; max-width: 64ch; font-size: 15px; color: var(--ink); }
+  .job { scroll-margin-top: 84px; }
+  .job-head .job-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin: 0 0 14px; padding: 10px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+  .price { font-weight: 500; font-size: clamp(19px, 1.8vw, 22px); color: var(--ink); }
+  .delivery { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+  .order { display: inline-block; margin-top: 20px; padding: 13px 22px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .order:hover, .order:focus-visible { background: var(--mark); }
+
+  /* ── schedules (tables) ──────────────────────────────── */
+  .schedule { margin-top: clamp(32px, 5vw, 64px); }
+  .schedule-title { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--rule-strong); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); }
+  td { vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  td:first-child { color: var(--ink); font-weight: 500; }
+  td:last-child, th:last-child { padding-right: 0; }
+  td.pg { font-family: var(--mono); font-size: 12px; line-height: 1.9; }
+  th:first-child { width: 24%; }
+  th:last-child { width: 31%; }
+  .note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* ── limits and contact ──────────────────────────────── */
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: 28px; }
+  .cols > div { border-top: 1px solid var(--rule); padding-top: 16px; }
+  .cols p { margin: 0; }
+  .contact { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: clamp(28px, 6vw, 96px); align-items: end; }
+  .mail { font-weight: 300; font-size: clamp(24px, 3.6vw, 48px); letter-spacing: -0.015em; color: var(--ink); text-decoration-color: var(--mark); overflow-wrap: anywhere; }
+  .refs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .refs li { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  footer { border-top: 1px solid var(--rule); padding: 22px 0 40px; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .hero-grid, .part-grid, .contact, .job, .figs, .proof { grid-template-columns: minmax(0, 1fr); }
+    .job-terms > div { grid-template-columns: minmax(0, 1fr); }
+    .part-head { position: static; }
+    .cols { grid-template-columns: minmax(0, 1fr); }
+    header.bar { position: static; }
+    nav.top { gap: 14px; }
+    .proof li + li { border-top: 1px solid var(--rule); }
+    .order { display: block; text-align: center; }
+  }
+
+  /* ── sample report ───────────────────────────────────── */
+  .banner { border: 1px solid var(--mark); padding: 14px 18px; margin-top: 28px; max-width: 70ch; font-size: 15px; color: var(--ink); }
+  .finding { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(20px, 5vw, 80px); padding: clamp(22px, 3vw, 36px) 0; border-bottom: 1px solid var(--rule); }
+  .finding h3 { margin: 6px 0 10px; font-weight: 300; font-size: clamp(20px, 2vw, 26px); line-height: 1.2; letter-spacing: -0.01em; }
+  .sev { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--rule-strong); color: var(--ink); }
+  .sev.block { border-color: var(--mark); color: var(--mark); }
+  .where { display: block; margin-top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); overflow-wrap: anywhere; }
+  .red { background: var(--ink); color: var(--ink); font-family: var(--mono); font-size: 0.86em; padding: 0 2px; user-select: none; }
+  .plain { margin: 18px 0 0; padding-left: 1.2em; max-width: 70ch; }
+  .plain li { margin: 6px 0; }
+  @media (max-width: 860px) { .finding { grid-template-columns: minmax(0, 1fr); } }
+
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  td.hit { color: var(--mark); font-weight: 500; }
+  .bar-a { fill: var(--line); } .bar-b { fill: var(--mark); }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="firm" href="services.html">Aegis Station Infrastructure <span>/ Services / Sample report</span></a>
+    <nav class="top">
+      <a href="#inputs">Inputs</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#waiting">Waiting</a>
+      <a href="#breakdown">Breakdown</a>
+      <a href="#limits">Limits</a>
+      <a href="services.html#job-model">Order</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <h1>Fleet operations model: a sample report.</h1>
+      <p class="subhead">A pit, a plant rate to meet, the smallest fleet that meets it, and what a breakdown costs.</p>
+      <p class="banner">This is a sample. The site and the vehicles are generic stand-ins, nobody's design, run on Aegis's own model on 2 December 2026. It is not customer work. Every figure below is read from a run; none is estimated.</p>
+    </div>
+    <dl class="titleblock">
+      <div><dt>Sheet</dt><dd>S-01 Sample</dd></div>
+      <div><dt>Job</dt><dd>1, fleet model</dd></div>
+      <div><dt>Site</dt><dd>One pit</dd></div>
+      <div><dt>Vehicle types</dt><dd>2</dd></div>
+      <div><dt>Operating period</dt><dd>One 8-hour shift</dd></div>
+      <div><dt>Runs</dt><dd>20</dd></div>
+    </dl>
+  </div>
+</div>
+
+<!-- ═══ 01 INPUTS ═══ -->
+<section class="part" id="inputs">
+  <div class="wrap">
+    <div class="num">01</div>
+    <h2>The question, and what was supplied</h2>
+    <p class="section-lede">A plant takes one dumper load every 90 seconds. How few excavators and dumpers keep it fed for a shift, where do they wait, and what does it cost when one stops?</p>
+    <div class="schedule">
+      <div class="schedule-title"><span class="label">Schedule A — Inputs</span><span class="label">As a customer would supply them</span></div>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Input</th><th>Value</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Rate to meet</td><td>One 4.35 t load every 90 s: 174 t an hour, 1,392 t in 8 hours</td><td>The plant keeps slots; a load that misses its slot waits for the next</td></tr>
+          <tr><td>Excavator</td><td>1.45 t bucket, 2 m/s, 20 s to dig, 6 s to tip</td><td>Digs at a face, carries the bucket to the stockpile</td></tr>
+          <tr><td>Dumper</td><td>4.35 t bed, 4 m/s, 30 s to load after 5 s of spotting, 10 s to tip</td><td>Loads at the stockpile, hauls to the plant hopper</td></tr>
+          <tr><td>Charging, both types</td><td>Goes to a charger below 40%, leaves at 95%, 1.5% a second</td><td>Chargers are shared by both types, one line</td></tr>
+          <tr><td>Stations</td><td>3 dig faces, 2 tipping lanes, 2 loading bays, 1 hopper, 2 chargers</td><td>Placed on a site plan about 250 m across; one vehicle on a station at a time</td></tr>
+          <tr><td>Spares</td><td>None in the reference fleet. Where one is held in reserve, two rules are compared</td><td>The spare works in a stopped vehicle's place until it returns, or it takes the interrupted job only</td></tr>
+          <tr><td>Operating period</td><td>8 hours from a cold start</td><td>Stockpile empty, every vehicle in its yard</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 FLEET ═══ -->
+<section class="part" id="fleet">
+  <div class="wrap">
+    <div class="num">02</div>
+    <h2>Four excavators and two dumpers meet the rate</h2>
+    <p class="section-lede">That fleet delivers 1,383.3 t in the shift: 318 loads of a possible 320. It delivers 165.3 t in the first hour while the stockpile fills, and 174 t in every hour after. One vehicle fewer of either type falls short.</p>
+    <div class="schedule">
+      <div class="schedule-title"><span class="label">Schedule B — Nine fleets, one shift each</span><span class="label">All vehicles working, none in reserve</span></div>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Fleet</th><th class="n">t / hour, hours 2 to 8</th><th class="n">Delivered, t</th><th class="n">Stockpile at end, t</th><th>Result</th></tr></thead>
+        <tbody>
+<tr><td>3 excavators, 1 dumper</td><td class="n">121.2</td><td class="n">961.4</td><td class="n">287.1</td><td>Short: the dumper</td></tr>
+<tr><td>3 excavators, 2 dumpers</td><td class="n">158.5</td><td class="n">1,257.2</td><td class="n">2.9</td><td>Short: the excavators</td></tr>
+<tr><td>3 excavators, 3 dumpers</td><td class="n">157.2</td><td class="n">1,248.5</td><td class="n">1.4</td><td>Short: the excavators</td></tr>
+<tr><td>4 excavators, 1 dumper</td><td class="n">121.2</td><td class="n">965.7</td><td class="n">665.5</td><td>Short: the dumper</td></tr>
+<tr><td>4 excavators, 2 dumpers</td><td class="n hit">174.0</td><td class="n">1,383.3</td><td class="n">261.0</td><td>Meets the rate</td></tr>
+<tr><td>4 excavators, 3 dumpers</td><td class="n hit">174.0</td><td class="n">1,383.3</td><td class="n">245.1</td><td>Meets the rate</td></tr>
+<tr><td>5 excavators, 1 dumper</td><td class="n">120.6</td><td class="n">961.4</td><td class="n">1,031.0</td><td>Short: the dumper</td></tr>
+<tr><td>5 excavators, 2 dumpers</td><td class="n hit">174.0</td><td class="n">1,383.3</td><td class="n">607.5</td><td>Meets the rate</td></tr>
+<tr><td>5 excavators, 3 dumpers</td><td class="n hit">174.0</td><td class="n">1,383.3</td><td class="n">598.9</td><td>Meets the rate</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <ul class="plain">
+      <li><b>One dumper cannot do it</b> whatever digs for it: about 121 t an hour, with the stockpile growing behind it.</li>
+      <li><b>Three excavators cannot do it</b> whatever hauls for them: about 158 t an hour, and the stockpile ends the shift empty.</li>
+      <li><b>A third dumper or a fifth excavator adds nothing to delivery</b>, because the plant's slots are the limit. The fifth excavator leaves 607.5 t on the stockpile where four leave 261.0.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 03 WAITING ═══ -->
+<section class="part" id="waiting">
+  <div class="wrap">
+    <div class="num">03</div>
+    <h2>Where vehicles wait</h2>
+    <p class="section-lede">With four excavators and two dumpers, the waiting is at the hopper, and it is waiting for a slot, not for the hopper: it is in use 16% of the time. On average one of the two dumpers is standing in its line.</p>
+    <div class="schedule">
+      <div class="schedule-title"><span class="label">Schedule C — Stations over the shift</span><span class="label">4 excavators, 2 dumpers</span></div>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Station</th><th class="n">Count</th><th class="n">Mean hold, s</th><th class="n">Longest hold, s</th><th class="n">In use, average</th><th class="n">Waiting, average</th><th>Used by</th></tr></thead>
+        <tbody>
+<tr><td>Dig face</td><td class="n">3</td><td class="n">51.5</td><td class="n">84.0</td><td class="n">2.03</td><td class="n">0.11</td><td>Excavators</td></tr>
+<tr><td>Tipping lane</td><td class="n">2</td><td class="n">35.8</td><td class="n">50.5</td><td class="n">1.42</td><td class="n">0.17</td><td>Excavators</td></tr>
+<tr><td>Loading bay</td><td class="n">2</td><td class="n">63.3</td><td class="n">242.0</td><td class="n">0.70</td><td class="n">0.00</td><td>Dumpers</td></tr>
+<tr><td>Hopper</td><td class="n">1</td><td class="n">14.7</td><td class="n">33.5</td><td class="n">0.16</td><td class="n">1.04</td><td>Dumpers, on the plant's slots</td></tr>
+<tr><td>Charger</td><td class="n">2</td><td class="n">71.8</td><td class="n">97.0</td><td class="n">0.34</td><td class="n">0.02</td><td>Shared; holds shown are the excavators'</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">An excavator's run takes 100.9 s on average and a dumper's 180.3 s: two dumpers, one load every 90 s.</p>
+    </div>
+    <ul class="plain">
+      <li><b>No station is short.</b> Two of the three dig faces are in use on average, and almost nothing waits at a face, a tipping lane, a bay or a charger.</li>
+      <li><b>The stockpile grows.</b> The excavators dug 1,650 t against 1,383.3 t delivered, and 261.0 t of the difference is on the stockpile at the end of the shift; the rest is in beds and buckets. That surplus is what covers an excavator stopping, below.</li>
+      <li><b>A bay can be held for a long time.</b> The longest hold was 242 s against a mean of 63 s. A dumper keeps its bay while it waits for the stockpile to hold a full load.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 04 BREAKDOWN ═══ -->
+<section class="part" id="breakdown">
+  <div class="wrap">
+    <div class="num">04</div>
+    <h2>What a breakdown costs</h2>
+    <p class="section-lede">One vehicle is stopped two hours into the shift and returned to work one or four hours later. A stopped dumper costs 52 t for every hour it is out. A stopped excavator costs nothing delivered, for at least four hours.</p>
+    <figure style="margin-top:clamp(28px,4vw,48px)">
+      <div class="sheet">
+      <svg viewBox="0 0 760 300" role="img" aria-label="Bar chart of tonnes delivered in each of eight hours. The reference run delivers 165.3 tonnes in hour one and 174 in every hour after. With one dumper out from hour three to hour six, those four hours deliver 121.8 tonnes each.">
+        <path class="dw-faint" d="M70 200.0H740"/><text class="t" x="36" y="203.0">50</text><path class="dw-faint" d="M70 150.0H740"/><text class="t" x="36" y="153.0">100</text><path class="dw-faint" d="M70 100.0H740"/><text class="t" x="36" y="103.0">150</text><path class="dw-faint" d="M70 50.0H740"/><text class="t" x="36" y="53.0">200</text><path class="dw" d="M70 250H740"/><path class="dw-dash" d="M70 76.0H740"/><text class="t t-ink" x="610" y="70.0">Plant rate 174 t/h</text>
+        <rect class="bar-a" x="90" y="84.7" width="30" height="165.3"/><rect class="bar-b" x="124" y="84.7" width="30" height="165.3"/><text class="t" x="108" y="266">H1</text><rect class="bar-a" x="172" y="76.0" width="30" height="174.0"/><rect class="bar-b" x="206" y="76.0" width="30" height="174.0"/><text class="t" x="190" y="266">H2</text><rect class="bar-a" x="254" y="76.0" width="30" height="174.0"/><rect class="bar-b" x="288" y="128.2" width="30" height="121.8"/><text class="t" x="272" y="266">H3</text><rect class="bar-a" x="336" y="76.0" width="30" height="174.0"/><rect class="bar-b" x="370" y="128.2" width="30" height="121.8"/><text class="t" x="354" y="266">H4</text><rect class="bar-a" x="418" y="76.0" width="30" height="174.0"/><rect class="bar-b" x="452" y="128.2" width="30" height="121.8"/><text class="t" x="436" y="266">H5</text><rect class="bar-a" x="500" y="76.0" width="30" height="174.0"/><rect class="bar-b" x="534" y="128.2" width="30" height="121.8"/><text class="t" x="518" y="266">H6</text><rect class="bar-a" x="582" y="76.0" width="30" height="174.0"/><rect class="bar-b" x="616" y="76.0" width="30" height="174.0"/><text class="t" x="600" y="266">H7</text><rect class="bar-a" x="664" y="76.0" width="30" height="174.0"/><rect class="bar-b" x="698" y="76.0" width="30" height="174.0"/><text class="t" x="682" y="266">H8</text>
+        <text class="t" x="36" y="28">t / hour</text>
+        <rect class="bar-a" x="90" y="16" width="10" height="10"/><text class="t" x="106" y="25">No breakdown</text>
+        <rect class="bar-b" x="240" y="16" width="10" height="10"/><text class="t" x="256" y="25">One of two dumpers out, hours 3 to 6</text>
+      </svg>
+      </div>
+      <figcaption><span>Fig. 1 — Tonnes delivered in each hour of the shift</span><span>4 excavators, 2 dumpers</span></figcaption>
+    </figure>
+    <div class="schedule">
+      <div class="schedule-title"><span class="label">Schedule D — Breakdown cases</span><span class="label">Against 1,383.3 t with no breakdown</span></div>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Breakdown</th><th>Fleet</th><th class="n">Delivered, t</th><th class="n">Lost, t</th><th class="n">Loads lost</th><th class="n">Of the shift</th><th class="n">Stockpile at end, t</th></tr></thead>
+        <tbody>
+<tr><td>None (reference)</td><td>4 excavators, 2 dumpers</td><td class="n">1,383.3</td><td class="n">0.0</td><td class="n">0</td><td class="n">0.0%</td><td class="n">261.0</td></tr>
+<tr><td>One dumper out for 1 hour</td><td>4 excavators, 2 dumpers</td><td class="n">1,331.1</td><td class="n hit">−52.2</td><td class="n">12</td><td class="n">3.8%</td><td class="n">305.9</td></tr>
+<tr><td>One dumper out for 4 hours</td><td>4 excavators, 2 dumpers</td><td class="n">1,174.5</td><td class="n hit">−208.8</td><td class="n">48</td><td class="n">15.1%</td><td class="n">453.9</td></tr>
+<tr><td>One excavator out for 1 hour</td><td>4 excavators, 2 dumpers</td><td class="n">1,383.3</td><td class="n">0.0</td><td class="n">0</td><td class="n">0.0%</td><td class="n">201.6</td></tr>
+<tr><td>One excavator out for 4 hours</td><td>4 excavators, 2 dumpers</td><td class="n">1,383.3</td><td class="n">0.0</td><td class="n">0</td><td class="n">0.0%</td><td class="n">59.5</td></tr>
+<tr><td>One dumper out for 1 hour</td><td>5 and 3, one of each in reserve; the spare works in its place</td><td class="n">1,379.0</td><td class="n">−4.3</td><td class="n">1</td><td class="n">0.3%</td><td class="n">252.3</td></tr>
+<tr><td>One dumper out for 4 hours</td><td>5 and 3, one of each in reserve; the spare works in its place</td><td class="n">1,379.0</td><td class="n">−4.3</td><td class="n">1</td><td class="n">0.3%</td><td class="n">252.3</td></tr>
+<tr><td>One dumper out for 1 hour</td><td>5 and 3, one of each in reserve; the spare takes the interrupted haul only</td><td class="n">1,331.1</td><td class="n hit">−52.2</td><td class="n">12</td><td class="n">3.8%</td><td class="n">307.4</td></tr>
+<tr><td>One dumper out for 4 hours</td><td>5 and 3, one of each in reserve; the spare takes the interrupted haul only</td><td class="n">1,174.5</td><td class="n hit">−208.8</td><td class="n">48</td><td class="n">15.1%</td><td class="n">448.1</td></tr>
+<tr><td>One dumper out for 1 hour</td><td>4 excavators, 3 dumpers all working</td><td class="n">1,379.0</td><td class="n">−4.3</td><td class="n">1</td><td class="n">0.3%</td><td class="n">252.3</td></tr>
+<tr><td>One dumper out for 4 hours</td><td>4 excavators, 3 dumpers all working</td><td class="n">1,379.0</td><td class="n">−4.3</td><td class="n">1</td><td class="n">0.3%</td><td class="n">247.9</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <ul class="plain">
+      <li><b>The fleet's exposure is its dumpers.</b> With two, losing one drops the hour from 174 t to 121.8 t.</li>
+      <li><b>The stockpile covers the excavators.</b> With one of four out for four hours, delivery is unchanged and the stockpile ends the shift at 59.5 t where it would have held 261.0.</li>
+      <li><b>A spare dumper covers it, if it is put to work.</b> Held in reserve and sent to work in the stopped dumper's place until it returns, the spare cuts the cost to one load, whether the breakdown lasts one hour or four.</li>
+      <li><b>How the spare is used matters as much as having it.</b> If the site's rule is that a spare only finishes the interrupted haul and is then held back again, the loss is the same as with no spare: 52 t an hour.</li>
+      <li><b>A third dumper that works all shift</b> gives the same cover as the spare, and adds nothing to delivery on a day without a breakdown.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 05 LIMITS ═══ -->
+<section class="part" id="limits">
+  <div class="wrap">
+    <div class="num">05</div>
+    <h2>Limits of this model</h2>
+    <p class="section-lede">The figures are what this model does with these inputs. They are not a forecast of a real site.</p>
+    <ul class="plain">
+      <li>The vehicles are generic stand-ins that drive at a fixed speed and take exactly their tabled time for each step. No flight software is in these runs.</li>
+      <li>Nothing here is random. A breakdown is placed by hand, one at a time; there are no failure rates, so the report says what a breakdown costs and not how often to expect one.</li>
+      <li>The same inputs give the same result. The reference run was repeated and matched to the tonne.</li>
+      <li>The plant never stops and never changes its rate.</li>
+      <li>One shift from a cold start. A second shift would begin with the stockpile the first one left.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 06 ORDER ═══ -->
+<section class="part" id="order">
+  <div class="wrap">
+    <div class="num">06</div>
+    <h2>Order this model for your fleet</h2>
+    <div class="contact" style="margin-top:24px">
+      <div>
+        <a class="order" href="services.html#job-model">See price and order</a>
+        <p style="max-width:52ch; margin:18px 0 0">The price, delivery time and what you supply are on the services page.</p>
+        <p style="max-width:52ch; margin:12px 0 0">With the report you receive your site plan and vehicle statements as files, and the figures behind each table. The simulation software stays with us; re-runs and licences are quoted.</p>
+      </div>
+      <ul class="refs">
+        <li><a href="services.html">Services</a> — the five jobs</li>
+        <li><a href="foreman.html">Foreman</a> — the coordinator these runs use</li>
+        <li><a href="services.html#limits">Limits</a> — what has and has not been done</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="label">Aegis Station Infrastructure LLC</span>
+    <span class="label">Sample report · December 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
