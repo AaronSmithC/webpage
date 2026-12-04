@@ -402,7 +402,9 @@
       </p>
       <p>
         The height itself can be moved: <a href="#interactive">an interactive section below</a> resizes the node for
-        each of fourteen heights from 400 to 1,600 km and shows what a year flown there delivered.
+        each of fourteen heights from 400 to 1,600 km and shows what a year flown there delivered. It also tries
+        other walls for the vault, and a what-if well above all of them: 10,000 km over the poles, out of the
+        crowded heights and past the proton belt.
       </p>
       <ul>
         <li><strong>Shadow season.</strong> Centred on the June solstice for an 18:00 ascending node, on December for 06:00. The battery section sizes it.</li>
@@ -468,6 +470,10 @@
 .ot .ctl button:hover{border-color:var(--acc)}
 .ot .ctl button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
 .ot .ctl button:focus-visible,.ot .sl input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ot .ctl button:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+.ot .ctl .whatif{color:var(--hot);border:1px solid var(--hot);border-radius:999px;padding:.1rem .6rem;font-size:.72rem;letter-spacing:.6px;text-transform:uppercase}
+.ot .sl input:disabled{opacity:.35}
+.ot tr.whatif td:first-child{color:var(--hot)}
 .ot .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem 1.2rem;margin:.6rem 0 .2rem}
 .ot .sl{min-width:0;font-size:.85rem}
 .ot .sl label{display:flex;justify-content:space-between;gap:.5rem;color:var(--muted)}
@@ -496,6 +502,13 @@
         that made Rev C: a pack for the year's longest shadow, an array for the load and the recharge on its worst
         day. Move the height and change the pack, the vault wall and the launch price.
       </p>
+      <p>
+        The wall can be aluminium, polyethylene or layers, with or without a tungsten cap over the trays' memory.
+        A wall mitigates the radiation; it does not remove it. One switch leaves the dawn-dusk orbits altogether,
+        for a what-if at 10,000 km over the poles: out of the crowded heights and past the proton belt, where
+        nothing is sun-synchronous and the node is turned to the sun as a whole. A year of it was flown on the
+        same flight software.
+      </p>
       <div class="ot">
         <figure>
         <div class="ctl">
@@ -510,12 +523,25 @@
         <button id="bHard" type="button" aria-pressed="false">Hard failure</button></div>
         <button id="bRun" type="button">Fly an orbit</button>
         </div>
+        <div class="ctl">
+        <div class="grp" role="group" aria-label="Orbit" id="gOrb"><span>Orbit</span>
+        <button id="bOrbS" type="button" aria-pressed="true">Dawn-dusk</button>
+        <button id="bOrbM" type="button" aria-pressed="false">10,000 km over the poles</button></div>
+        <div class="grp" role="group" aria-label="Wall made of" id="gMat"><span>Wall made of</span>
+        <button id="bMatA" type="button" aria-pressed="true">Aluminium</button>
+        <button id="bMatP" type="button" aria-pressed="false">Polyethylene</button>
+        <button id="bMatL" type="button" aria-pressed="false">Layered</button></div>
+        <div class="grp" role="group" aria-label="Cap over the memory" id="gCap"><span>Cap over the memory</span>
+        <button id="bCapN" type="button" aria-pressed="true">None</button>
+        <button id="bCapY" type="button" aria-pressed="false">Tungsten, 5 mm</button></div>
+        <span class="whatif" id="tagWhatIf" hidden>What-if</span>
+        </div>
         <div class="plot"><canvas id="orb" width="880" height="440" role="img" aria-label="The orbit seen face on, to scale, on the day of the year's longest shadow: the Earth, its shadow where it crosses the orbit's plane, the node, and the battery pack's state of charge"></canvas></div>
         <div class="sliders">
         <div class="sl"><label for="sH">Height <output id="oH"></output></label><input id="sH" type="range" min="0" max="13" step="1" value="3"></div>
         <div class="sl"><label for="sD">Pack's depth of discharge <output id="oD"></output></label><input id="sD" type="range" min="20" max="80" step="5" value="35"></div>
         <div class="sl"><label for="sW">Pack <output id="oW"></output></label><input id="sW" type="range" min="100" max="300" step="10" value="150"></div>
-        <div class="sl"><label for="sV">Vault wall, aluminium <output id="oV"></output></label><input id="sV" type="range" min="0" max="6" step="1" value="2"></div>
+        <div class="sl"><label for="sV"><span id="lV">Vault wall, aluminium</span> <output id="oV"></output></label><input id="sV" type="range" min="0" max="6" step="1" value="2"></div>
         <div class="sl"><label for="sP">Launch price <output id="oP"></output></label><input id="sP" type="range" min="0" max="100" step="1" value="32"></div>
         </div>
         <div class="ro">
@@ -536,13 +562,13 @@
         <figure>
         <div class="legend"><span><i style="background:var(--acc)"></i>This height</span><span><i style="background:var(--ref)"></i>Rev C, 650 km, node at 18:00</span></div>
         <div class="plot"><svg id="seasfig" viewBox="0 0 880 300" role="img" aria-label="Minutes of shadow in each orbit against the day of the year"></svg><div class="tip" id="seastip" hidden></div></div>
-        <figcaption>Minutes of shadow in each orbit, by day. The plane is inclined past the pole, more so the higher it is, and that tilt adds to the tilt of the Earth's axis at one solstice and takes from it at the other. A node at 18:00 puts the season in June, at 06:00 in December. The pack is sized on the longest day of it.</figcaption>
+        <figcaption>Minutes of shadow in each orbit, by day. The plane is inclined past the pole, more so the higher it is, and that tilt adds to the tilt of the Earth's axis at one solstice and takes from it at the other. A node at 18:00 puts the season in June, at 06:00 in December. The pack is sized on the longest day of it. <span id="seasNote"></span></figcaption>
         </figure>
         <h4>Across the heights</h4>
         <figure>
         <div class="legend"><span><i style="background:var(--acc)"></i>With the settings above</span><span class="note">● the height chosen · click a point to go there</span></div>
         <div class="panels" id="panels"></div>
-        <figcaption>Each panel is one figure against height with the settings above. Dose, xenon and price are on logarithmic scales. The dashed lines are the trays' limit, the xenon loaded and Rev C's price.</figcaption>
+        <figcaption>Each panel is one figure against height with the settings above. Dose, xenon and price are on logarithmic scales. The dashed lines are the trays' limit, the xenon loaded and Rev C's price. <span id="panNote"></span></figcaption>
         </figure>
         <details>
           <summary>The fourteen heights as a table</summary>
@@ -555,10 +581,17 @@
         going up, the pack shrinks and the protons take about as much back in lost work. Above about 900 km the trays'
         dose decides it, and below 650 km an active sun does.
       </p>
+      <p>
+        A cap over the memory and twice the wall in polyethylene give the trays their five years back at 1,000 km,
+        and nothing does at 1,200. At 10,000 km the crowd and most of the protons are left behind. The dose there
+        is the X-rays of stopped electrons, which a layered wall takes to a quarter at no mass, and the megawatt was
+        never limited in the year flown. The price is a node 30 t heavier, an array the belt wears, and two and a
+        half kilograms in low orbit for each one put there.
+      </p>
     </div>
   </section>
   <script id="orbit-data">
-const DATA = /*DATA-BEGIN*/{"generated":"2026-11-20","settings":{"ltan_h":18,"age_y":10.0,"upsets_per_zone_day_as_at_650_km":3.0,"active_air_times_standard":5.0},"walls":["5","10","12.5","15","25","40","60"],"rows":[{"h":400.0,"air":2.8e-12,"flux":6.09,"frac":0.04,"el":888.0,"dmin":{"5":27.2,"10":21.2,"12.5":19.5,"15":18.0,"25":13.4,"40":9.33,"60":6.07},"dmax":{"5":13.3,"10":11.0,"12.5":10.3,"15":9.69,"25":7.76,"40":5.83,"60":4.0},"fl":{"del":0.99065,"ups":581,"dose":19.74,"xe":496.75,"low":-124471.3,"fall":809.21,"tb":19.8,"contact":146.7},"ac":{"xe":497.11,"low":-1305742.7,"fall":4045.93},"rc":{"del":0.98347,"lim_h":396.8,"soc":0.2003}},{"h":500.0,"air":5.2e-13,"flux":16.2,"frac":0.056,"el":1300.0,"dmin":{"5":71.3,"10":55.6,"12.5":51.1,"15":47.0,"25":35.2,"40":24.6,"60":16.6},"dmax":{"5":43.9,"10":35.3,"12.5":32.9,"15":30.7,"25":24.0,"40":17.7,"60":12.3},"fl":{"del":0.98575,"ups":1511,"dose":52.21,"xe":155.69,"low":-1001.0,"fall":153.53,"tb":19.7,"contact":180.4},"ac":{"xe":504.22,"low":-98732.8,"fall":767.6},"rc":{"del":0.98447,"lim_h":177.3,"soc":0.2003}},{"h":600.0,"air":1.1e-13,"flux":34.6,"frac":0.073,"el":1810.0,"dmin":{"5":151.0,"10":117.0,"12.5":108.0,"15":99.1,"25":74.2,"40":52.5,"60":35.9},"dmax":{"5":104.0,"10":81.9,"12.5":76.0,"15":70.7,"25":54.6,"40":40.1,"60":28.1},"fl":{"del":0.97848,"ups":3260,"dose":110.78,"xe":31.72,"low":-251.1,"fall":33.15,"tb":19.6,"contact":214.2},"ac":{"xe":160.91,"low":-1000.7,"fall":165.84},"rc":{"del":0.97848,"lim_h":0.0,"soc":0.6466}},{"h":650.0,"air":6e-14,"flux":47.9,"frac":0.082,"el":2100.0,"dmin":{"5":207.0,"10":161.0,"12.5":148.0,"15":136.0,"25":103.0,"40":73.1,"60":50.5},"dmax":{"5":149.0,"10":117.0,"12.5":108.0,"15":101.0,"25":77.6,"40":57.0,"60":40.1},"fl":{"del":0.97464,"ups":4526,"dose":151.81,"xe":16.85,"low":-251.1,"fall":18.25,"tb":19.5,"contact":232.0},"ac":{"xe":86.74,"low":-1000.0,"fall":91.26},"rc":{"del":0.97464,"lim_h":0.0,"soc":0.6631}},{"h":700.0,"air":3.1e-14,"flux":65.0,"frac":0.094,"el":2450.0,"dmin":{"5":278.0,"10":217.0,"12.5":200.0,"15":184.0,"25":139.0,"40":99.8,"60":69.4},"dmax":{"5":208.0,"10":162.0,"12.5":150.0,"15":139.0,"25":107.0,"40":78.5,"60":55.4},"fl":{"del":0.96887,"ups":6085,"dose":204.14,"xe":8.59,"low":-250.5,"fall":9.53,"tb":19.4,"contact":247.3},"ac":{"xe":44.03,"low":-251.1,"fall":47.64},"rc":{"del":0.96887,"lim_h":0.0,"soc":0.6794}},{"h":800.0,"air":1.1e-14,"flux":109.0,"frac":0.118,"el":3200.0,"dmin":{"5":460.0,"10":361.0,"12.5":333.0,"15":308.0,"25":234.0,"40":170.0,"60":119.0},"dmax":{"5":363.0,"10":280.0,"12.5":258.0,"15":240.0,"25":184.0,"40":135.0,"60":96.1},"fl":{"del":0.95596,"ups":10415,"dose":344.22,"xe":2.47,"low":-250.1,"fall":3.45,"tb":19.1,"contact":275.0},"ac":{"xe":14.94,"low":-250.9,"fall":17.25},"rc":{"del":0.95596,"lim_h":0.0,"soc":0.7119}},{"h":900.0,"air":5.8e-15,"flux":173.0,"frac":0.15,"el":4150.0,"dmin":{"5":726.0,"10":568.0,"12.5":525.0,"15":487.0,"25":372.0,"40":271.0,"60":192.0},"dmax":{"5":590.0,"10":453.0,"12.5":416.0,"15":386.0,"25":295.0,"40":217.0,"60":155.0},"fl":{"del":0.94084,"ups":16409,"dose":536.87,"xe":1.18,"low":-250.0,"fall":1.86,"tb":18.8,"contact":300.3},"ac":{"xe":7.86,"low":-250.4,"fall":9.28},"rc":{"del":0.94084,"lim_h":0.0,"soc":0.7448}},{"h":1000.0,"air":3.6e-15,"flux":257.0,"frac":0.192,"el":5310.0,"dmin":{"5":1080.0,"10":840.0,"12.5":776.0,"15":720.0,"25":551.0,"40":402.0,"60":285.0},"dmax":{"5":890.0,"10":678.0,"12.5":623.0,"15":576.0,"25":440.0,"40":323.0,"60":231.0},"fl":{"del":0.9223,"ups":24404,"dose":799.91,"xe":0.57,"low":-250.0,"fall":1.18,"tb":18.4,"contact":323.8},"ac":{"xe":4.61,"low":-250.4,"fall":5.88},"rc":{"del":0.9223,"lim_h":0.0,"soc":0.7786}},{"h":1100.0,"air":2.23448275862069e-15,"flux":380.0,"frac":0.259,"el":6870.0,"dmin":{"5":1600.0,"10":1240.0,"12.5":1140.0,"15":1060.0,"25":810.0,"40":592.0,"60":420.0},"dmax":{"5":1320.0,"10":1000.0,"12.5":920.0,"15":850.0,"25":647.0,"40":474.0,"60":339.0},"fl":{"del":0.89763,"ups":35471,"dose":1165.63,"xe":0.54,"low":-250.1,"fall":0.75,"tb":18.0,"contact":346.0},"ac":{"xe":2.73,"low":-250.1,"fall":3.73},"rc":{"del":0.89763,"lim_h":0.0,"soc":0.8147}},{"h":1200.0,"air":1.3869203329369798e-15,"flux":544.0,"frac":0.318,"el":8860.0,"dmin":{"5":2300.0,"10":1770.0,"12.5":1630.0,"15":1510.0,"25":1160.0,"40":843.0,"60":599.0},"dmax":{"5":1900.0,"10":1440.0,"12.5":1320.0,"15":1220.0,"25":924.0,"40":676.0,"60":483.0},"fl":{"del":0.86545,"ups":51266,"dose":1680.29,"xe":0.0,"low":-173.1,"fall":0.47,"tb":17.3,"contact":367.3},"ac":{"xe":1.57,"low":-250.1,"fall":2.37},"rc":{"del":0.86545,"lim_h":0.0,"soc":0.8551}},{"h":1300.0,"air":8.608471032022634e-16,"flux":772.0,"frac":0.379,"el":11500.0,"dmin":{"5":3280.0,"10":2520.0,"12.5":2320.0,"15":2150.0,"25":1640.0,"40":1190.0,"60":846.0},"dmax":{"5":2750.0,"10":2070.0,"12.5":1890.0,"15":1740.0,"25":1320.0,"40":964.0,"60":688.0},"fl":{"del":0.82888,"ups":72482,"dose":2379.87,"xe":0.0,"low":-110.6,"fall":0.3,"tb":16.6,"contact":389.0},"ac":{"xe":1.0,"low":-250.1,"fall":1.52},"rc":{"del":0.82888,"lim_h":0.0,"soc":0.9055}},{"h":1400.0,"air":5.343188916427843e-16,"flux":1060.0,"frac":0.432,"el":15100.0,"dmin":{"5":4550.0,"10":3460.0,"12.5":3180.0,"15":2950.0,"25":2240.0,"40":1620.0,"60":1150.0},"dmax":{"5":3880.0,"10":2900.0,"12.5":2640.0,"15":2440.0,"25":1840.0,"40":1330.0,"60":948.0},"fl":{"del":0.78961,"ups":99190,"dose":3246.83,"xe":0.0,"low":-71.7,"fall":0.2,"tb":15.8,"contact":407.5},"ac":{"xe":0.46,"low":-250.1,"fall":0.98},"rc":{"del":0.78961,"lim_h":0.0,"soc":1.0}},{"h":1500.0,"air":3.3164620860586606e-16,"flux":1410.0,"frac":0.483,"el":19800.0,"dmin":{"5":6130.0,"10":4620.0,"12.5":4240.0,"15":3920.0,"25":2960.0,"40":2130.0,"60":1500.0},"dmax":{"5":5310.0,"10":3930.0,"12.5":3580.0,"15":3290.0,"25":2470.0,"40":1780.0,"60":1260.0},"fl":{"del":0.75244,"ups":130808,"dose":4294.92,"xe":0.0,"low":-44.8,"fall":0.12,"tb":15.0,"contact":424.2},"ac":{"xe":0.0,"low":-223.9,"fall":0.61},"rc":{"del":0.75244,"lim_h":0.0,"soc":1.0}},{"h":1600.0,"air":2.0584937085881341e-16,"flux":1800.0,"frac":0.515,"el":25700.0,"dmin":{"5":7930.0,"10":5920.0,"12.5":5410.0,"15":4990.0,"25":3750.0,"40":2680.0,"60":1890.0},"dmax":{"5":6960.0,"10":5110.0,"12.5":4640.0,"15":4260.0,"25":3180.0,"40":2280.0,"60":1610.0},"fl":{"del":0.71589,"ups":167019,"dose":5491.13,"xe":0.0,"low":-28.0,"fall":0.08,"tb":14.3,"contact":439.5},"ac":{"xe":0.0,"low":-139.8,"fall":0.38},"rc":{"del":0.71589,"lim_h":0.0,"soc":1.0}}]}/*DATA-END*/;
+const DATA = /*DATA-BEGIN*/{"generated":"2026-11-20","settings":{"ltan_h":18,"age_y":10.0,"upsets_per_zone_day_as_at_650_km":3.0,"active_air_times_standard":5.0},"walls":["5","10","12.5","15","25","40","60"],"rows":[{"h":400.0,"air":2.8e-12,"flux":6.09,"frac":0.04,"el":888.0,"dmin":{"5":27.2,"10":21.2,"12.5":19.5,"15":18.0,"25":13.4,"40":9.33,"60":6.07},"dmax":{"5":13.3,"10":11.0,"12.5":10.3,"15":9.69,"25":7.76,"40":5.83,"60":4.0},"fl":{"del":0.99065,"ups":581,"dose":19.74,"xe":496.75,"low":-124471.3,"fall":809.21,"tb":19.8,"contact":146.7},"ac":{"xe":497.11,"low":-1305742.7,"fall":4045.93},"rc":{"del":0.98347,"lim_h":396.8,"soc":0.2003},"sh":{"al":{"5":[27.7,18.7],"10":[21.5,15.3],"12.5":[19.7,14.2],"15":[18.2,13.2],"25":[13.5,10.1],"40":[9.42,7.23],"60":[6.13,4.9]},"pe":{"5":[26.1,17.7],"10":[19.4,14.0],"12.5":[17.2,12.6],"15":[15.5,11.5],"25":[11.3,8.42],"40":[7.18,5.83],"60":[4.25,3.54]},"layered":{"5":[27.4,18.7],"10":[20.6,14.8],"12.5":[18.4,13.4],"15":[16.5,12.4],"25":[12.1,9.11],"40":[8.06,6.27],"60":[5.15,4.18]}}},{"h":500.0,"air":5.2e-13,"flux":16.2,"frac":0.056,"el":1300.0,"dmin":{"5":71.3,"10":55.6,"12.5":51.1,"15":47.0,"25":35.2,"40":24.6,"60":16.6},"dmax":{"5":43.9,"10":35.3,"12.5":32.9,"15":30.7,"25":24.0,"40":17.7,"60":12.3},"fl":{"del":0.98575,"ups":1511,"dose":52.21,"xe":155.69,"low":-1001.0,"fall":153.53,"tb":19.7,"contact":180.4},"ac":{"xe":504.22,"low":-98732.8,"fall":767.6},"rc":{"del":0.98447,"lim_h":177.3,"soc":0.2003},"sh":{"al":{"5":[73.1,49.5],"10":[56.8,40.6],"12.5":[52.1,37.7],"15":[47.9,35.0],"25":[35.8,27.0],"40":[25.1,19.7],"60":[16.8,13.8]},"pe":{"5":[69.2,47.1],"10":[51.6,37.2],"12.5":[45.7,33.6],"15":[41.2,30.7],"25":[29.9,22.8],"40":[19.6,16.3],"60":[12.2,10.3]},"layered":{"5":[72.7,49.7],"10":[55.0,39.6],"12.5":[49.1,35.9],"15":[44.2,33.1],"25":[32.3,24.7],"40":[21.9,17.4],"60":[14.5,12.0]}}},{"h":600.0,"air":1.1e-13,"flux":34.6,"frac":0.073,"el":1810.0,"dmin":{"5":151.0,"10":117.0,"12.5":108.0,"15":99.1,"25":74.2,"40":52.5,"60":35.9},"dmax":{"5":104.0,"10":81.9,"12.5":76.0,"15":70.7,"25":54.6,"40":40.1,"60":28.1},"fl":{"del":0.97848,"ups":3260,"dose":110.78,"xe":31.72,"low":-251.1,"fall":33.15,"tb":19.6,"contact":214.2},"ac":{"xe":160.91,"low":-1000.7,"fall":165.84},"rc":{"del":0.97848,"lim_h":0.0,"soc":0.6466},"sh":{"al":{"5":[153.0,104.0],"10":[119.0,85.7],"12.5":[110.0,79.8],"15":[101.0,74.1],"25":[75.6,57.4],"40":[53.4,42.4],"60":[36.5,30.2]},"pe":{"5":[146.0,99.6],"10":[109.0,79.0],"12.5":[96.6,71.3],"15":[87.2,65.5],"25":[63.4,48.9],"40":[42.3,35.4],"60":[26.8,22.9]},"layered":{"5":[153.0,105.0],"10":[116.0,83.9],"12.5":[104.0,76.3],"15":[93.6,70.5],"25":[68.7,52.9],"40":[47.0,37.7],"60":[31.9,26.5]}}},{"h":650.0,"air":6e-14,"flux":47.9,"frac":0.082,"el":2100.0,"dmin":{"5":207.0,"10":161.0,"12.5":148.0,"15":136.0,"25":103.0,"40":73.1,"60":50.5},"dmax":{"5":149.0,"10":117.0,"12.5":108.0,"15":101.0,"25":77.6,"40":57.0,"60":40.1},"fl":{"del":0.97464,"ups":4526,"dose":151.81,"xe":16.85,"low":-251.1,"fall":18.25,"tb":19.5,"contact":232.0},"ac":{"xe":86.74,"low":-1000.0,"fall":91.26},"rc":{"del":0.97464,"lim_h":0.0,"soc":0.6631},"sh":{"al":{"5":[211.0,143.0],"10":[164.0,118.0],"12.5":[150.0,110.0],"15":[138.0,102.0],"25":[104.0,79.4],"40":[74.0,59.0],"60":[51.0,42.4]},"pe":{"5":[200.0,137.0],"10":[149.0,109.0],"12.5":[133.0,98.3],"15":[120.0,90.4],"25":[87.5,67.9],"40":[59.0,49.6],"60":[37.8,32.5]},"layered":{"5":[210.0,144.0],"10":[160.0,116.0],"12.5":[143.0,105.0],"15":[129.0,97.3],"25":[94.8,73.3],"40":[65.4,52.7],"60":[44.8,37.4]}}},{"h":700.0,"air":3.1e-14,"flux":65.0,"frac":0.094,"el":2450.0,"dmin":{"5":278.0,"10":217.0,"12.5":200.0,"15":184.0,"25":139.0,"40":99.8,"60":69.4},"dmax":{"5":208.0,"10":162.0,"12.5":150.0,"15":139.0,"25":107.0,"40":78.5,"60":55.4},"fl":{"del":0.96887,"ups":6085,"dose":204.14,"xe":8.59,"low":-250.5,"fall":9.53,"tb":19.4,"contact":247.3},"ac":{"xe":44.03,"low":-251.1,"fall":47.64},"rc":{"del":0.96887,"lim_h":0.0,"soc":0.6794},"sh":{"al":{"5":[282.0,193.0],"10":[221.0,160.0],"12.5":[203.0,149.0],"15":[187.0,139.0],"25":[141.0,108.0],"40":[101.0,81.0],"60":[70.4,58.6]},"pe":{"5":[269.0,185.0],"10":[202.0,148.0],"12.5":[180.0,134.0],"15":[162.0,123.0],"25":[119.0,93.0],"40":[81.1,68.5],"60":[52.5,45.2]},"layered":{"5":[282.0,195.0],"10":[215.0,157.0],"12.5":[193.0,143.0],"15":[174.0,132.0],"25":[129.0,100.0],"40":[89.7,72.6],"60":[62.0,52.0]}}},{"h":800.0,"air":1.1e-14,"flux":109.0,"frac":0.118,"el":3200.0,"dmin":{"5":460.0,"10":361.0,"12.5":333.0,"15":308.0,"25":234.0,"40":170.0,"60":119.0},"dmax":{"5":363.0,"10":280.0,"12.5":258.0,"15":240.0,"25":184.0,"40":135.0,"60":96.1},"fl":{"del":0.95596,"ups":10415,"dose":344.22,"xe":2.47,"low":-250.1,"fall":3.45,"tb":19.1,"contact":275.0},"ac":{"xe":14.94,"low":-250.9,"fall":17.25},"rc":{"del":0.95596,"lim_h":0.0,"soc":0.7119},"sh":{"al":{"5":[464.0,321.0],"10":[365.0,267.0],"12.5":[336.0,249.0],"15":[311.0,233.0],"25":[237.0,183.0],"40":[172.0,138.0],"60":[121.0,101.0]},"pe":{"5":[443.0,308.0],"10":[335.0,247.0],"12.5":[299.0,225.0],"15":[272.0,208.0],"25":[201.0,158.0],"40":[138.0,118.0],"60":[90.7,78.4]},"layered":{"5":[464.0,323.0],"10":[356.0,262.0],"12.5":[321.0,240.0],"15":[291.0,223.0],"25":[217.0,170.0],"40":[153.0,124.0],"60":[107.0,89.9]}}},{"h":900.0,"air":5.8e-15,"flux":173.0,"frac":0.15,"el":4150.0,"dmin":{"5":726.0,"10":568.0,"12.5":525.0,"15":487.0,"25":372.0,"40":271.0,"60":192.0},"dmax":{"5":590.0,"10":453.0,"12.5":416.0,"15":386.0,"25":295.0,"40":217.0,"60":155.0},"fl":{"del":0.94084,"ups":16409,"dose":536.87,"xe":1.18,"low":-250.0,"fall":1.86,"tb":18.8,"contact":300.3},"ac":{"xe":7.86,"low":-250.4,"fall":9.28},"rc":{"del":0.94084,"lim_h":0.0,"soc":0.7448},"sh":{"al":{"5":[734.0,508.0],"10":[574.0,421.0],"12.5":[529.0,394.0],"15":[491.0,369.0],"25":[375.0,291.0],"40":[273.0,221.0],"60":[193.0,162.0]},"pe":{"5":[701.0,487.0],"10":[527.0,391.0],"12.5":[472.0,356.0],"15":[430.0,330.0],"25":[320.0,252.0],"40":[222.0,189.0],"60":[146.0,127.0]},"layered":{"5":[734.0,512.0],"10":[560.0,414.0],"12.5":[506.0,379.0],"15":[459.0,353.0],"25":[345.0,271.0],"40":[244.0,199.0],"60":[171.0,145.0]}}},{"h":1000.0,"air":3.6e-15,"flux":257.0,"frac":0.192,"el":5310.0,"dmin":{"5":1080.0,"10":840.0,"12.5":776.0,"15":720.0,"25":551.0,"40":402.0,"60":285.0},"dmax":{"5":890.0,"10":678.0,"12.5":623.0,"15":576.0,"25":440.0,"40":323.0,"60":231.0},"fl":{"del":0.9223,"ups":24404,"dose":799.91,"xe":0.57,"low":-250.0,"fall":1.18,"tb":18.4,"contact":323.8},"ac":{"xe":4.61,"low":-250.4,"fall":5.88},"rc":{"del":0.9223,"lim_h":0.0,"soc":0.7786},"sh":{"al":{"5":[1090.0,753.0],"10":[848.0,623.0],"12.5":[782.0,583.0],"15":[726.0,546.0],"25":[555.0,432.0],"40":[405.0,328.0],"60":[287.0,241.0]},"pe":{"5":[1040.0,722.0],"10":[780.0,579.0],"12.5":[698.0,528.0],"15":[636.0,488.0],"25":[474.0,374.0],"40":[329.0,280.0],"60":[218.0,189.0]},"layered":{"5":[1090.0,758.0],"10":[828.0,612.0],"12.5":[748.0,562.0],"15":[679.0,523.0],"25":[510.0,402.0],"40":[362.0,296.0],"60":[255.0,215.0]}}},{"h":1100.0,"air":2.23448275862069e-15,"flux":380.0,"frac":0.259,"el":6870.0,"dmin":{"5":1600.0,"10":1240.0,"12.5":1140.0,"15":1060.0,"25":810.0,"40":592.0,"60":420.0},"dmax":{"5":1320.0,"10":1000.0,"12.5":920.0,"15":850.0,"25":647.0,"40":474.0,"60":339.0},"fl":{"del":0.89763,"ups":35471,"dose":1165.63,"xe":0.54,"low":-250.1,"fall":0.75,"tb":18.0,"contact":346.0},"ac":{"xe":2.73,"low":-250.1,"fall":3.73},"rc":{"del":0.89763,"lim_h":0.0,"soc":0.8147},"sh":{"al":{"5":[1610.0,1110.0],"10":[1250.0,916.0],"12.5":[1150.0,857.0],"15":[1070.0,802.0],"25":[815.0,634.0],"40":[594.0,482.0],"60":[422.0,355.0]},"pe":{"5":[1540.0,1060.0],"10":[1150.0,851.0],"12.5":[1030.0,775.0],"15":[935.0,717.0],"25":[696.0,549.0],"40":[483.0,412.0],"60":[320.0,277.0]},"layered":{"5":[1610.0,1120.0],"10":[1220.0,900.0],"12.5":[1100.0,825.0],"15":[999.0,768.0],"25":[750.0,590.0],"40":[532.0,435.0],"60":[375.0,317.0]}}},{"h":1200.0,"air":1.3869203329369798e-15,"flux":544.0,"frac":0.318,"el":8860.0,"dmin":{"5":2300.0,"10":1770.0,"12.5":1630.0,"15":1510.0,"25":1160.0,"40":843.0,"60":599.0},"dmax":{"5":1900.0,"10":1440.0,"12.5":1320.0,"15":1220.0,"25":924.0,"40":676.0,"60":483.0},"fl":{"del":0.86545,"ups":51266,"dose":1680.29,"xe":0.0,"low":-173.1,"fall":0.47,"tb":17.3,"contact":367.3},"ac":{"xe":1.57,"low":-250.1,"fall":2.37},"rc":{"del":0.86545,"lim_h":0.0,"soc":0.8551},"sh":{"al":{"5":[2320.0,1590.0],"10":[1790.0,1310.0],"12.5":[1650.0,1230.0],"15":[1530.0,1150.0],"25":[1160.0,906.0],"40":[848.0,688.0],"60":[602.0,506.0]},"pe":{"5":[2210.0,1530.0],"10":[1640.0,1220.0],"12.5":[1470.0,1110.0],"15":[1340.0,1020.0],"25":[994.0,784.0],"40":[690.0,589.0],"60":[457.0,396.0]},"layered":{"5":[2320.0,1610.0],"10":[1750.0,1290.0],"12.5":[1570.0,1180.0],"15":[1430.0,1100.0],"25":[1070.0,843.0],"40":[759.0,621.0],"60":[535.0,453.0]}}},{"h":1300.0,"air":8.608471032022634e-16,"flux":772.0,"frac":0.379,"el":11500.0,"dmin":{"5":3280.0,"10":2520.0,"12.5":2320.0,"15":2150.0,"25":1640.0,"40":1190.0,"60":846.0},"dmax":{"5":2750.0,"10":2070.0,"12.5":1890.0,"15":1740.0,"25":1320.0,"40":964.0,"60":688.0},"fl":{"del":0.82888,"ups":72482,"dose":2379.87,"xe":0.0,"low":-110.6,"fall":0.3,"tb":16.6,"contact":389.0},"ac":{"xe":1.0,"low":-250.1,"fall":1.52},"rc":{"del":0.82888,"lim_h":0.0,"soc":0.9055},"sh":{"al":{"5":[3310.0,2270.0],"10":[2540.0,1860.0],"12.5":[2340.0,1730.0],"15":[2160.0,1620.0],"25":[1650.0,1280.0],"40":[1200.0,971.0],"60":[850.0,714.0]},"pe":{"5":[3150.0,2170.0],"10":[2330.0,1720.0],"12.5":[2080.0,1570.0],"15":[1890.0,1450.0],"25":[1400.0,1110.0],"40":[973.0,831.0],"60":[644.0,558.0]},"layered":{"5":[3310.0,2280.0],"10":[2480.0,1820.0],"12.5":[2230.0,1670.0],"15":[2030.0,1550.0],"25":[1510.0,1190.0],"40":[1070.0,877.0],"60":[755.0,638.0]}}},{"h":1400.0,"air":5.343188916427843e-16,"flux":1060.0,"frac":0.432,"el":15100.0,"dmin":{"5":4550.0,"10":3460.0,"12.5":3180.0,"15":2950.0,"25":2240.0,"40":1620.0,"60":1150.0},"dmax":{"5":3880.0,"10":2900.0,"12.5":2640.0,"15":2440.0,"25":1840.0,"40":1330.0,"60":948.0},"fl":{"del":0.78961,"ups":99190,"dose":3246.83,"xe":0.0,"low":-71.7,"fall":0.2,"tb":15.8,"contact":407.5},"ac":{"xe":0.46,"low":-250.1,"fall":0.98},"rc":{"del":0.78961,"lim_h":0.0,"soc":1.0},"sh":{"al":{"5":[4590.0,3120.0],"10":[3490.0,2540.0],"12.5":[3210.0,2370.0],"15":[2970.0,2210.0],"25":[2250.0,1740.0],"40":[1630.0,1320.0],"60":[1150.0,967.0]},"pe":{"5":[4370.0,2990.0],"10":[3200.0,2350.0],"12.5":[2860.0,2140.0],"15":[2590.0,1980.0],"25":[1910.0,1500.0],"40":[1320.0,1130.0],"60":[872.0,754.0]},"layered":{"5":[4590.0,3150.0],"10":[3410.0,2500.0],"12.5":[3060.0,2280.0],"15":[2780.0,2120.0],"25":[2070.0,1620.0],"40":[1450.0,1190.0],"60":[1020.0,863.0]}}},{"h":1500.0,"air":3.3164620860586606e-16,"flux":1410.0,"frac":0.483,"el":19800.0,"dmin":{"5":6130.0,"10":4620.0,"12.5":4240.0,"15":3920.0,"25":2960.0,"40":2130.0,"60":1500.0},"dmax":{"5":5310.0,"10":3930.0,"12.5":3580.0,"15":3290.0,"25":2470.0,"40":1780.0,"60":1260.0},"fl":{"del":0.75244,"ups":130808,"dose":4294.92,"xe":0.0,"low":-44.8,"fall":0.12,"tb":15.0,"contact":424.2},"ac":{"xe":0.0,"low":-223.9,"fall":0.61},"rc":{"del":0.75244,"lim_h":0.0,"soc":1.0},"sh":{"al":{"5":[6180.0,4170.0],"10":[4660.0,3370.0],"12.5":[4270.0,3140.0],"15":[3940.0,2930.0],"25":[2970.0,2290.0],"40":[2140.0,1730.0],"60":[1510.0,1260.0]},"pe":{"5":[5880.0,3990.0],"10":[4260.0,3120.0],"12.5":[3790.0,2830.0],"15":[3440.0,2610.0],"25":[2510.0,1980.0],"40":[1730.0,1470.0],"60":[1140.0,984.0]},"layered":{"5":[6190.0,4200.0],"10":[4540.0,3310.0],"12.5":[4070.0,3020.0],"15":[3680.0,2800.0],"25":[2720.0,2130.0],"40":[1910.0,1560.0],"60":[1340.0,1130.0]}}},{"h":1600.0,"air":2.0584937085881341e-16,"flux":1800.0,"frac":0.515,"el":25700.0,"dmin":{"5":7930.0,"10":5920.0,"12.5":5410.0,"15":4990.0,"25":3750.0,"40":2680.0,"60":1890.0},"dmax":{"5":6960.0,"10":5110.0,"12.5":4640.0,"15":4260.0,"25":3180.0,"40":2280.0,"60":1610.0},"fl":{"del":0.71589,"ups":167019,"dose":5491.13,"xe":0.0,"low":-28.0,"fall":0.08,"tb":14.3,"contact":439.5},"ac":{"xe":0.0,"low":-139.8,"fall":0.38},"rc":{"del":0.71589,"lim_h":0.0,"soc":1.0},"sh":{"al":{"5":[8000.0,5350.0],"10":[5970.0,4290.0],"12.5":[5460.0,3990.0],"15":[5030.0,3720.0],"25":[3770.0,2900.0],"40":[2700.0,2170.0],"60":[1900.0,1590.0]},"pe":{"5":[7590.0,5110.0],"10":[5440.0,3960.0],"12.5":[4830.0,3590.0],"15":[4370.0,3300.0],"25":[3180.0,2490.0],"40":[2180.0,1850.0],"60":[1430.0,1230.0]},"layered":{"5":[8000.0,5390.0],"10":[5810.0,4210.0],"12.5":[5190.0,3830.0],"15":[4690.0,3550.0],"25":[3450.0,2690.0],"40":[2400.0,1960.0],"60":[1680.0,1410.0]}}}],"cap":{"t":0.1447,"mm":5.0,"sky":0.6},"kinds":{"al":{"5":[["al",1.35,5.0]],"10":[["al",2.7,10.0]],"12.5":[["al",3.375,12.5]],"15":[["al",4.05,15.0]],"25":[["al",6.75,25.0]],"40":[["al",10.8,40.0]],"60":[["al",16.2,60.0]]},"pe":{"5":[["pe",0.54,5.7],["al",0.81,3.0]],"10":[["pe",1.89,19.9],["al",0.81,3.0]],"12.5":[["pe",2.565,27.0],["al",0.81,3.0]],"15":[["pe",3.24,34.1],["al",0.81,3.0]],"25":[["pe",5.94,62.5],["al",0.81,3.0]],"40":[["pe",9.99,105.2],["al",0.81,3.0]],"60":[["pe",15.39,162.0],["al",0.81,3.0]]},"layered":{"5":[["pe",0.208,2.2],["al",0.81,3.0],["ta",0.332,0.2]],"10":[["pe",1.226,12.9],["al",0.81,3.0],["ta",0.664,0.4]],"12.5":[["pe",1.735,18.3],["al",0.81,3.0],["ta",0.83,0.5]],"15":[["pe",2.244,23.6],["al",0.81,3.0],["ta",0.996,0.6]],"25":[["pe",4.28,45.1],["al",0.81,3.0],["ta",1.66,1.0]],"40":[["pe",7.334,77.2],["al",0.81,3.0],["ta",2.656,1.6]],"60":[["pe",11.406,120.1],["al",0.81,3.0],["ta",3.984,2.4]]}},"meo":{"h":10000.0,"inc":90.0,"raan":0,"kpk":2.51,"glass":[[100,0.2660995817109687],[300,0.532680857651779],[500,0.6495207599116216],[750,0.73083659484438],[1000,0.783589904364577]],"frac":0.243,"fl":{"del":0.96736,"ups":3332,"dose":28.78,"tb":19.3,"contact":986.3},"sh":{"al":{"5":[710.0,315.0],"10":[301.0,142.0],"12.5":[247.0,119.0],"15":[211.0,104.0],"25":[139.0,72.6],"40":[91.4,50.8],"60":[59.3,35.0]},"pe":{"5":[438.0,199.0],"10":[150.0,68.7],"12.5":[128.0,58.9],"15":[114.0,53.2],"25":[81.7,38.7],"40":[50.3,25.0],"60":[27.5,14.7]},"layered":{"5":[515.0,243.0],"10":[82.7,44.5],"12.5":[52.6,29.7],"15":[41.0,24.0],"25":[25.1,16.0],"40":[17.0,11.5],"60":[11.7,8.24]}},"is":{"shadowMin":44.2,"shadowDays":87,"kwh":2659,"arrayM2":9240.0,"radM2":2022,"nodeT":112.9,"glass":300}}}/*DATA-END*/;
 if (typeof module !== "undefined") module.exports.DATA = DATA;
 </script>
   <script id="orbit-model">
@@ -592,13 +625,40 @@ const MODEL = (() => {
     const eEcl = P_EL * tEcl, recharge = eEcl / ETA_RT / (per - tEcl);
     const kwh = Math.round(Math.max(SAFE_KWH, eEcl / q.dod / ETA_DIS));
     const radM2 = Math.round(RAD_M2 * (1 + eEcl * (1 / ETA_RT - 1) / per / P_EL)), arrayM2 = Math.round(arr / 10) * 10;
-    const lines = { array: arrayM2 * ARRAY_KG / 1e3, radiators: radM2 * RAD_KG / 1e3, trays: FIXED.trays, vault: FIXED.vault + (q.wall - DEF.wall) * VAULT_T_MM,
+    const lines = { array: arrayM2 * ARRAY_KG / 1e3, radiators: radM2 * RAD_KG / 1e3, trays: FIXED.trays, vault: FIXED.vault + (q.wall - DEF.wall) * VAULT_T_MM + (q.capT || 0),
                     power_conversion_etc: FIXED.power_conversion_etc, truss_attitude_propulsion: FIXED.truss_attitude_propulsion, battery: kwh / q.whkg * PACK };
     const nodeT = Object.values(lines).reduce((s, v) => s + v, 0) * (1 + GROWTH);
     let thMax = 0; for (let d = 0; d < 365; d++) thMax = Math.max(thMax, sunAngle(d, o.inc, ltan));
     return { h, ltan, inc: o.inc / rad, a: o.a, n: o.n, periodMin: per * 60, shadowMin: tEcl * 60, shadowDays: days.filter(t => t > 0).length, worstDay: dW, theta: sunAngle(dW, o.inc, ltan),
              sunOff: thMax / rad, wm2: wm2(dA), arrayDay: dA, eEcl, recharge, chg: Math.max(25, Math.ceil(recharge * 1.1 / 10) * 10), kwh, depth: kwh > 0 ? eEcl / ETA_DIS / kwh : 0,
              arrayM2, radM2, lines, nodeT, cda: WINGS_CD * radM2 + 2 * SHEAR * arrayM2 + WINGS_CD * BODY_M2 };
+  }
+  /* The what-if: a node turned to the sun as a whole, on a circle whose plane does not follow the sun. The same rules on another geometry:
+     the sun crosses the plane twice a year, the array gives its whole face, and what the belt leaves of it depends on its glass. */
+  const CHAIN = 0.29 * 0.85 * 0.85, GLASS_BASE = 100, GLASS_KG_M3 = 2500;
+  const sunVec = d => { const de = sun(d)[0], ra = 2 * Math.PI * (d - 80) / 365.2422 + eot(d) * rad; return [Math.cos(de) * Math.cos(ra), Math.cos(de) * Math.sin(ra), Math.sin(de)]; };
+  function planeAngle(d, inc, raan0, rate) { const om = raan0 + rate * 86400 * d, v = sunVec(d); return Math.acos(Math.min(1, Math.abs(v[0] * Math.sin(inc) * Math.sin(om) - v[1] * Math.sin(inc) * Math.cos(om) + v[2] * Math.cos(inc)))); }
+  function circle(w) { const a = RE + w.h * 1e3, n = Math.sqrt(MU / a ** 3), inc = w.inc * rad; return { a, n, inc, raan: w.raan * rad, rate: -1.5 * J2 * n * (RE_EQ / a) ** 2 * Math.cos(inc) }; }
+  function seasonTurned(w) { const o = circle(w), out = []; for (let d = 0; d < 365; d++) out.push(2 * shadowHalf(planeAngle(d, o.inc, o.raan, o.rate), o.a) / o.n / 3600); return out; }
+  function sizeTurned(w, opt = {}) {
+    const q = Object.assign({}, DEF, opt), o = circle(w), per = 2 * Math.PI / o.n / 3600, days = seasonTurned(w);
+    let dW = 0; for (let d = 1; d < 365; d++) if (days[d] > days[dW]) dW = d;
+    const tEcl = days[dW];
+    let best = null;                                                    /* the glass that makes the array lightest */
+    for (const [um, left] of w.glass) {
+      let dA = 0, arr = 0;
+      for (let d = 0; d < 365; d++) { const need = (P_EL + P_EL * days[d] / ETA_RT / (per - days[d])) * 1e3 / (sun(d)[1] * CHAIN * left); if (need > arr) { arr = need; dA = d; } }
+      const m2 = Math.round(arr / 10) * 10, kg = ARRAY_KG + 2 * (um - GLASS_BASE) * 1e-6 * GLASS_KG_M3;
+      if (!best || m2 * kg < best.m2 * best.kg) best = { um, left, m2, kg, dA };
+    }
+    const eEcl = P_EL * tEcl, recharge = eEcl / ETA_RT / (per - tEcl), kwh = Math.round(eEcl / q.dod / ETA_DIS);
+    const radM2 = Math.round(RAD_M2 * (1 + eEcl * (1 / ETA_RT - 1) / per / P_EL));
+    const lines = { array: best.m2 * best.kg / 1e3, radiators: radM2 * RAD_KG / 1e3, trays: FIXED.trays, vault: FIXED.vault + (q.wall - DEF.wall) * VAULT_T_MM + (q.capT || 0),
+                    power_conversion_etc: FIXED.power_conversion_etc, truss_attitude_propulsion: FIXED.truss_attitude_propulsion, battery: kwh / q.whkg * PACK };
+    const nodeT = Object.values(lines).reduce((s, v) => s + v, 0) * (1 + GROWTH);
+    return { h: w.h, turned: true, inc: w.inc, a: o.a, n: o.n, periodMin: per * 60, shadowMin: tEcl * 60, shadowDays: days.filter(t => t > 0).length, worstDay: dW, theta: planeAngle(dW, o.inc, o.raan, o.rate),
+             wm2: sun(best.dA)[1] * CHAIN * best.left, arrayDay: best.dA, eEcl, recharge, chg: Math.max(25, Math.ceil(recharge * 1.1 / 10) * 10), kwh, depth: kwh > 0 ? eEcl / ETA_DIS / kwh : 0,
+             arrayM2: best.m2, glass: best.um, left: best.left, arrayKg: best.kg, radM2, lines, nodeT, cda: 0 };
   }
   const REV_C = size(650, 18);
   const r1 = x => Math.round(x * 10) / 10;
@@ -610,7 +670,7 @@ const MODEL = (() => {
     return [life, (massT * 1e3 * usdKg / 1e6 + sets * TRAYS_M + (sets - 1) * TRAY_T * 1e3 * usdKg / 1e6) / (YEARS * delivered)];
   }
   const parity = nodeT => TERR_M * 1e6 / (nodeT * 1e3);
-  return { RE, P_EL, ETA_DIS, ETA_RT, DEF, ONSET, HARD, ECON_LIFE, VAULT_T_MM, XENON_KG: 1000, orbit, sun, sunAngle, shadowHalf, season, size, REV_C, plantMass, launchedT, price, parity };
+  return { RE, P_EL, ETA_DIS, ETA_RT, DEF, ONSET, HARD, ECON_LIFE, VAULT_T_MM, XENON_KG: 1000, orbit, sun, sunAngle, shadowHalf, season, size, seasonTurned, sizeTurned, REV_C, plantMass, launchedT, price, parity };
 })();
 if (typeof module !== "undefined") module.exports.MODEL = MODEL;
 </script>
@@ -627,16 +687,30 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const dateOf = d => { let n = Math.max(1, Math.round(d)), m = 0; while (n > MLEN[m]) n -= MLEN[m++]; return n + " " + MONTHS[m]; };
 
 /* ---- state */
-const st = { ltan: 18, active: false, hard: false };
+const st = { ltan: 18, active: false, hard: false, meo: false, mat: "al", cap: false };
+const MEO = D.meo || null, SHIELD = !!(D.cap && D.rows[0].sh), MATS = { al: "aluminium", pe: "polyethylene", layered: "layers" };
 function read() { st.i = +$("sH").value; st.h = HEIGHTS[st.i]; st.dod = $("sD").value / 100; st.whkg = +$("sW").value; st.wall = WALLS[+$("sV").value]; st.usd = Math.round(100 * Math.pow(30, $("sP").value / 100) / 10) * 10; }
-const opts = () => ({ dod: st.dod, whkg: st.whkg, wall: st.wall });
-const isDefault = () => st.dod === M.DEF.dod && st.whkg === M.DEF.whkg && st.wall === M.DEF.wall && st.ltan === 18;
+const opts = () => ({ dod: st.dod, whkg: st.whkg, wall: st.wall, capT: st.cap && SHIELD ? D.cap.t : 0 });
+const isDefault = () => st.dod === M.DEF.dod && st.whkg === M.DEF.whkg && st.wall === M.DEF.wall && st.ltan === 18 && st.mat === "al" && !st.cap;
+/* what the wall is made of: the dose behind aluminium of this mass, moved by what another wall of the same mass does to it; at the logic, and at the memory under its cap */
+function behind(sh, base) {
+  if (!sh || (st.mat === "al" && !st.cap)) return [base, base];
+  const wk = String(st.wall), al = sh.al[wk][0], k = sh[st.mat][wk], logic = st.mat === "al" ? base : base * k[0] / al;
+  return [logic, st.cap ? base * k[1] / al : logic];
+}
+const wallText = () => st.mat === "al" ? `a ${st.wall} mm wall` : `a wall of ${MATS[st.mat]} with the mass of ${st.wall} mm of aluminium`;
 /* everything at one height: the node sized, the dose behind this wall, what was flown there, the price */
 function at(i) {
   const r = D.rows[i], s = M.size(r.h, st.ltan, opts()), wk = String(st.wall);
-  const dose = r.fl.dose * r.dmin[wk] / r.dmin["12.5"], limit = st.hard ? M.HARD : M.ONSET, nodeT = M.launchedT(s);
-  const [life, cost] = M.price(nodeT, dose, r.fl.del, st.usd, limit), air = st.active ? r.ac : r.fl;
-  return { r, s, nodeT, dose, doseMax: r.fl.dose * r.dmax[wk] / r.dmin["12.5"], life, cost, xe10: Math.round(10 * air.xe), held: air.low > -1100, low: air.low, fall: air.fall, parity: M.parity(nodeT) };
+  const [dose, mem] = behind(r.sh, r.fl.dose * r.dmin[wk] / r.dmin["12.5"]), limit = st.hard ? M.HARD : M.ONSET, nodeT = M.launchedT(s);
+  const [life, cost] = M.price(nodeT, st.hard ? dose : mem, r.fl.del, st.usd, limit), air = st.active ? r.ac : r.fl;      /* the memory's first errors, or the part's end */
+  return { r, s, nodeT, dose, mem, doseMax: r.fl.dose * r.dmax[wk] / r.dmin["12.5"], life, cost, xe10: Math.round(10 * air.xe), held: air.low > -1100, low: air.low, fall: air.fall, parity: M.parity(nodeT) };
+}
+/* the what-if: sized here by the same rules, its dose the models' behind this wall (protons and the electrons' X-rays), its work as its year was flown, a kilogram there priced as what it leaves in low orbit */
+function atMeo() {
+  const w = MEO, s = M.sizeTurned(w, opts()), wk = String(st.wall), k = w.sh[st.mat][wk], dose = k[0], mem = st.cap ? k[1] : k[0], nodeT = M.launchedT(s);
+  const [life, cost] = M.price(nodeT, st.hard ? dose : mem, w.fl.del, st.usd * w.kpk, st.hard ? M.HARD : M.ONSET);
+  return { meo: true, r: { h: w.h, frac: w.frac, fl: w.fl }, s, nodeT, dose, mem, life, cost, xe10: 0, held: true, low: 0, fall: 0, parity: M.parity(nodeT) / w.kpk };
 }
 let rows = [], cur = null;
 
@@ -645,13 +719,13 @@ const cv = $("orb"), g = cv.getContext("2d"); let raf = 0, DPR = 1, t0 = 0, runn
 function sizeCanvas() { DPR = Math.min(window.devicePixelRatio || 1, 2); cv.width = 880 * DPR; cv.height = 440 * DPR; }
 function drawOrbit(f) {   /* f: the part of an orbit flown since leaving the shadow, 0 to 1 */
   const s = cur.s, c = { bg: css("--bg"), fg: css("--fg"), mu: css("--muted"), ac: css("--acc"), ad: css("--acc-dim"), wn: css("--warn"), ea: css("--earth"), ni: css("--night"), li: css("--line"), hot: css("--hot") };
-  const sg = st.ltan === 18 ? 1 : -1, Rp = 160, k = Rp / M.RE, cx = 270, cy = 220, ra = s.a * k, phi = M.shadowHalf(s.theta, s.a);
+  const tn = !!s.turned, sg = tn || st.ltan === 18 ? 1 : -1, Rp = tn ? 200 * M.RE / s.a : 160, k = Rp / M.RE, cx = 270, cy = 220, ra = s.a * k, phi = M.shadowHalf(s.theta, s.a);
   const pt = (r, u) => [cx + r * Math.sin(u), cy + sg * r * Math.cos(u)];
   g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, 880, 440);
   g.save(); g.beginPath(); g.rect(0, 0, 540, 440); g.clip();
   /* the shadow in the orbit's plane: half an ellipse, the Earth's radius across and that over cos(theta) long */
   g.fillStyle = c.ni; g.globalAlpha = 0.85; g.beginPath();
-  for (let t = 0; t <= Math.PI + 1e-9; t += Math.PI / 90) { const x = cx + Rp * Math.cos(t), y = cy + sg * Rp / Math.cos(s.theta) * Math.sin(t); t ? g.lineTo(x, y) : g.moveTo(x, y); }
+  for (let t = 0; t <= Math.PI + 1e-9; t += Math.PI / 90) { const x = cx + Rp * Math.cos(t), y = cy + sg * Math.min(4000, Rp / Math.cos(s.theta)) * Math.sin(t); t ? g.lineTo(x, y) : g.moveTo(x, y); }
   g.closePath(); g.fill(); g.globalAlpha = 1;
   g.fillStyle = c.ea; g.strokeStyle = c.mu; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, Rp, 0, 7); g.fill(); g.stroke();
   g.strokeStyle = c.ad; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, ra, 0, 7); g.stroke();
@@ -660,9 +734,10 @@ function drawOrbit(f) {   /* f: the part of an orbit flown since leaving the sha
   g.fillStyle = c.fg; g.strokeStyle = c.bg; g.lineWidth = 2; g.beginPath(); g.arc(nx, ny, 5.5, 0, 7); g.fill(); g.stroke();
   g.restore();
   g.font = "10px 'Open Sans',system-ui,sans-serif"; g.textAlign = "center"; g.fillStyle = c.mu;
-  g.fillText("the Earth", cx, cy + 4); g.fillText(st.ltan === 18 ? "over the far south" : "over the far north", cx, cy + sg * (ra + 14) + 4);
+  g.fillText("the Earth", cx, cy + 4); g.fillText(tn ? "behind the Earth" : st.ltan === 18 ? "over the far south" : "over the far north", cx, cy + sg * (ra + 14) + 4);
   if (phi > 0) { const [sx, sy] = pt(ra + 14, -phi - 0.1); g.textAlign = "right"; g.fillStyle = c.wn; g.fillText("in shadow", sx, sy + 3); }
-  g.fillStyle = c.mu; g.textAlign = "left"; g.fillText("To scale: the orbit at " + num(s.h) + " km. The sun is behind you.", 568, 380);
+  g.fillStyle = c.mu; g.textAlign = "left"; g.fillText("To scale: the orbit at " + num(s.h) + " km. " + (tn ? "The sun is off the top." : "The sun is behind you."), 568, 380);
+  if (tn) { g.fillStyle = c.hot; g.font = "600 11px 'Open Sans',system-ui,sans-serif"; g.fillText("WHAT-IF: OUT OF THE CROWD, PAST THE PROTON BELT", 568, 30); g.font = "10px 'Open Sans',system-ui,sans-serif"; }
   /* the pack */
   const lit = 1 - phi / Math.PI, dark = phi > 0 && f > lit + 1e-9;
   let soc = 1;
@@ -671,7 +746,7 @@ function drawOrbit(f) {   /* f: the part of an orbit flown since leaving the sha
   const X = 568, Wg = 280;
   g.font = "600 13px 'Open Sans',system-ui,sans-serif"; g.fillStyle = c.fg; g.fillText(phi > 0 ? "Day " + s.worstDay + " · " + dateOf(s.worstDay) + " · the longest shadow" : "No shadow on any day", X, 56);
   g.font = "12px 'Open Sans',system-ui,sans-serif"; g.fillStyle = c.mu;
-  g.fillText("Sun " + (s.theta * 180 / Math.PI).toFixed(1) + "° off the sheet's normal" + (phi > 0 ? "" : " at most"), X, 80);
+  g.fillText(tn ? "The sun lies in the orbit's plane, " + (90 - s.theta * 180 / Math.PI).toFixed(1) + "° off it" : "Sun " + (s.theta * 180 / Math.PI).toFixed(1) + "° off the sheet's normal" + (phi > 0 ? "" : " at most"), X, 80);
   g.fillText(phi > 0 ? "Shadow " + s.shadowMin.toFixed(1) + " min of a " + s.periodMin.toFixed(1) + " min orbit" : "The orbit clears the shadow, a " + s.periodMin.toFixed(1) + " min orbit", X, 100);
   g.fillText("Pack, " + num(s.kwh) + " kWh", X, 150); g.textAlign = "right"; g.fillStyle = c.fg; g.fillText(Math.round(soc * 100) + " % full", X + Wg, 150); g.textAlign = "left";
   g.fillStyle = c.bg; g.strokeStyle = c.li; g.lineWidth = 1; g.fillRect(X, 160, Wg, 22); g.strokeRect(X + 0.5, 160.5, Wg - 1, 21);
@@ -681,7 +756,8 @@ function drawOrbit(f) {   /* f: the part of an orbit flown since leaving the sha
   g.fillText(phi === 0 ? "The array carries the load all year." : dark ? "In shadow: the pack carries 1,200 kW." : soc < 1 ? "In the sun: the array carries the load" : "In the sun: the pack is full.", X, 232);
   if (phi > 0 && !dark && soc < 1) g.fillText("and refills the pack at " + num(s.chg) + " kW.", X, 250);
   g.fillStyle = c.mu; g.fillText("Array " + num(s.arrayM2) + " m², " + Math.round(s.wm2) + " W/m² on its worst day", X, 290);
-  g.fillText("Inclination " + s.inc.toFixed(2) + "°", X, 310);
+  g.fillText("Inclination " + s.inc.toFixed(2) + "°" + (tn ? ", the node turned to the sun" : ""), X, 310);
+  if (tn) g.fillText(s.glass + " µm of glass; " + Math.round(s.left * 100) + " % of the array left at ten years", X, 330);
 }
 function tick(now) { const f = Math.min(1, (now - t0) / 9000); drawOrbit(f >= 1 ? 0 : f); if (f < 1) raf = requestAnimationFrame(tick); else running = false; }
 function fly() { cancelAnimationFrame(raf); if (reduce) { drawOrbit(0); return; } running = true; t0 = performance.now(); raf = requestAnimationFrame(tick); }
@@ -702,7 +778,8 @@ function hover(svg, target, tip, W, move, leave) {
 /* ---- 2. the season */
 const REF_SEASON = M.season(650, 18).map(t => t * 60);
 function drawSeason() {
-  const W = 880, H = 300, L = 46, R = 20, T = 18, B = 40, ymax = 30, me = M.season(st.h, st.ltan).map(t => t * 60);
+  const W = 880, H = 300, L = 46, R = 20, T = 18, B = 40, ymax = st.meo ? 50 : 30, me = (st.meo ? M.seasonTurned(MEO) : M.season(st.h, st.ltan)).map(t => t * 60), here = st.meo ? num(MEO.h) + " km over the poles" : num(st.h) + " km";
+  $("seasNote").textContent = st.meo ? "At 10,000 km the plane does not follow the sun. The sun crosses it twice a year, and the shadow comes in two seasons." : "";
   const X = d => L + d / 364 * (W - L - R), Y = v => H - B - v / ymax * (H - T - B);
   let s = "";
   for (let v = 0; v <= ymax; v += 10) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L - 8}" y="${Y(v) + 3.5}" text-anchor="end">${v}</text>`;
@@ -713,14 +790,14 @@ function drawSeason() {
   s += `<path d="${path(me)}L${X(364)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="var(--acc)" fill-opacity=".12" stroke="none"/><path d="${path(me)}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
   const dw = cur.s.worstDay, top = me[dw];
   if (top > 0) s += `<circle cx="${X(dw)}" cy="${Y(top)}" r="4.5" fill="var(--acc)" stroke="var(--surface)" stroke-width="2"/><text x="${X(dw)}" y="${Y(top) - 10}" text-anchor="middle">${top.toFixed(1)} min, ${dateOf(dw)} · ${cur.s.shadowDays} days of shadow</text>`;
-  else s += `<text x="${X(182)}" y="${Y(4)}" text-anchor="middle">no shadow on any day at ${num(st.h)} km</text>`;
+  else s += `<text x="${X(182)}" y="${Y(4)}" text-anchor="middle">no shadow on any day at ${here}</text>`;
   s += `<g id="seash" hidden><line id="seasl" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1"/><circle id="seasr" r="4" fill="var(--ref)" stroke="var(--surface)" stroke-width="2"/><circle id="seasc" r="4.5" fill="var(--acc)" stroke="var(--surface)" stroke-width="2"/></g><rect id="seasx" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
   const svg = $("seasfig"); svg.innerHTML = s;
   hover(svg, $("seasx"), $("seastip"), W, x => {
     const d = Math.max(0, Math.min(364, Math.round((x - L) / (W - L - R) * 364)));
     $("seash").removeAttribute("hidden"); for (const id of ["seasl"]) { $(id).setAttribute("x1", X(d)); $(id).setAttribute("x2", X(d)); }
     $("seasc").setAttribute("cx", X(d)); $("seasc").setAttribute("cy", Y(me[d])); $("seasr").setAttribute("cx", X(d)); $("seasr").setAttribute("cy", Y(REF_SEASON[d]));
-    return { x: X(d), y: Math.min(Y(me[d]), Y(REF_SEASON[d])), html: `<b>${dateOf(d)}</b><br><i style="background:var(--acc)"></i>${num(st.h)} km, ${me[d].toFixed(1)} min<br><i style="background:var(--ref)"></i>Rev C, ${REF_SEASON[d].toFixed(1)} min` };
+    return { x: X(d), y: Math.min(Y(me[d]), Y(REF_SEASON[d])), html: `<b>${dateOf(d)}</b><br><i style="background:var(--acc)"></i>${here}, ${me[d].toFixed(1)} min<br><i style="background:var(--ref)"></i>Rev C, ${REF_SEASON[d].toFixed(1)} min` };
   }, () => $("seash").setAttribute("hidden", ""));
 }
 
@@ -738,23 +815,26 @@ function buildPanels() { $("panels").innerHTML = PANELS.map(p => `<div class="pa
 function niceStep(span) { const raw = span / 3, m = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / m; return (f > 5 ? 10 : f > 2 ? 5 : f > 1 ? 2 : 1) * m; }
 function drawPanel(p) {
   const W = 300, H = 176, L = 42, R = 12, T = 30, B = 26, vals = rows.map(a => Math.max(p.floor || -Infinity, p.get(a))), ref = p.ref ? p.ref() : null;
-  const all = ref && ref[0] ? vals.concat([ref[0]]) : vals;
+  const wi = st.meo ? Math.max(p.floor || -Infinity, p.get(cur)) : null, XW = st.meo ? W - L - R - 34 : W - L - R;      /* the what-if: its own mark, off the end of the heights */
+  const all = (ref && ref[0] ? vals.concat([ref[0]]) : vals).concat(wi === null ? [] : [wi]);
   let y0, y1, ticks = [], Y;
   if (p.log) { y0 = Math.floor(Math.log10(Math.min(...all)) + 1e-9); y1 = Math.ceil(Math.log10(Math.max(...all)) - 1e-9); if (y1 === y0) y1++; for (let e = y0; e <= y1; e++) ticks.push([e, sig(10 ** e, 1)]); Y = v => H - B - (Math.log10(v) - y0) / (y1 - y0) * (H - T - B); }
   else { const lo = Math.min(...all), hi = Math.max(...all), st_ = niceStep(Math.max(hi - lo, 1e-6)); y0 = Math.floor(lo / st_) * st_; y1 = Math.ceil(hi / st_) * st_; if (y1 === y0) y1 += st_; for (let v = y0; v <= y1 + 1e-9; v += st_) ticks.push([v, String(Number(v.toPrecision(6)))]); const yy = v => H - B - (v - y0) / (y1 - y0) * (H - T - B); Y = yy; }
   const tickY = t => p.log ? H - B - (t - y0) / (y1 - y0) * (H - T - B) : Y(t);
-  const X = h => L + (h - 400) / 1200 * (W - L - R);
+  const X = h => L + (h - 400) / 1200 * XW;
   let s = `<text class="hd" x="${L}" y="12">${p.title}</text><text class="lab" x="${W - R}" y="12" text-anchor="end">${p.unit}</text>`;
   for (const [t, lab] of ticks) s += `<line x1="${L}" x2="${W - R}" y1="${tickY(t)}" y2="${tickY(t)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L - 6}" y="${tickY(t) + 3.5}" text-anchor="end">${lab}</text>`;
-  for (const h of [400, 800, 1200, 1600]) s += `<text class="tk" x="${X(h)}" y="${H - 8}" text-anchor="${h === 400 ? "start" : h === 1600 ? "end" : "middle"}">${num(h)}${h === 1600 ? " km" : ""}</text>`;
-  if (ref && ref[0]) s += `<line x1="${L}" x2="${W - R}" y1="${Y(ref[0])}" y2="${Y(ref[0])}" stroke="var(--ref)" stroke-width="1" stroke-dasharray="4 4"/><text class="lab" x="${W - R - 2}" y="${Y(ref[0]) + 11}" text-anchor="end">${ref[1]}</text>`;
+  for (const h of st.meo ? [400, 800, 1200] : [400, 800, 1200, 1600]) s += `<text class="tk" x="${X(h)}" y="${H - 8}" text-anchor="${h === 400 ? "start" : h === 1600 ? "end" : "middle"}">${num(h)}${h === 1600 ? " km" : ""}</text>`;
+  if (ref && ref[0]) s += `<line x1="${L}" x2="${W - R}" y1="${Y(ref[0])}" y2="${Y(ref[0])}" stroke="var(--ref)" stroke-width="1" stroke-dasharray="4 4"/><text class="lab" x="${st.meo ? L + 4 : W - R - 2}" y="${Y(ref[0]) + 11}" text-anchor="${st.meo ? "start" : "end"}">${ref[1]}</text>`;
   s += `<path d="${vals.map((v, i) => (i ? "L" : "M") + X(HEIGHTS[i]).toFixed(1) + " " + Y(v).toFixed(1)).join("")}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
-  vals.forEach((v, i) => { if (i !== st.i) s += `<circle cx="${X(HEIGHTS[i])}" cy="${Y(v)}" r="2.5" fill="var(--acc)"/>`; });
-  const yv = Y(vals[st.i]), xv = X(st.h), right = xv > W - 110;
-  s += `<circle cx="${xv}" cy="${yv}" r="5" fill="var(--fg)" stroke="var(--surface)" stroke-width="2"/><text x="${xv + (right ? -9 : 9)}" y="${yv < T + 14 ? yv + 16 : yv - 8}" text-anchor="${right ? "end" : "start"}">${p.fmt(p.get(rows[st.i]))}</text>`;
+  vals.forEach((v, i) => { if (i !== st.i || st.meo) s += `<circle cx="${X(HEIGHTS[i])}" cy="${Y(v)}" r="2.5" fill="var(--acc)"/>`; });
+  if (st.meo) { const xm = W - R - 8, ym = Y(wi);
+    s += `<path d="M${xm} ${ym - 6}L${xm + 6} ${ym}L${xm} ${ym + 6}L${xm - 6} ${ym}Z" fill="var(--hot)" stroke="var(--surface)" stroke-width="2"/><text x="${xm - 10}" y="${ym < T + 14 ? ym + 16 : ym - 8}" text-anchor="end">${p.fmt(p.get(cur))}</text><text class="tk" x="${xm + 6}" y="${H - 8}" text-anchor="end" style="fill:var(--hot)">10,000</text>`; }
+  else { const yv = Y(vals[st.i]), xv = X(st.h), right = xv > W - 110;
+  s += `<circle cx="${xv}" cy="${yv}" r="5" fill="var(--fg)" stroke="var(--surface)" stroke-width="2"/><text x="${xv + (right ? -9 : 9)}" y="${yv < T + 14 ? yv + 16 : yv - 8}" text-anchor="${right ? "end" : "start"}">${p.fmt(p.get(rows[st.i]))}</text>`; }
   s += `<circle id="ph_${p.id}" r="4" fill="var(--acc)" stroke="var(--surface)" stroke-width="2" hidden/><rect id="pr_${p.id}" x="${L - 6}" y="${T - 6}" width="${W - L - R + 12}" height="${H - T - B + 12}" fill="transparent" style="cursor:pointer"/>`;
   const svg = $("pn_" + p.id); svg.innerHTML = s;
-  const near = x => { const h = 400 + (x - L) / (W - L - R) * 1200; let b = 0; HEIGHTS.forEach((v, i) => { if (Math.abs(v - h) < Math.abs(HEIGHTS[b] - h)) b = i; }); return b; };
+  const near = x => { const h = 400 + (x - L) / XW * 1200; let b = 0; HEIGHTS.forEach((v, i) => { if (Math.abs(v - h) < Math.abs(HEIGHTS[b] - h)) b = i; }); return b; };
   const tip = $("pantip"), rect = $("pr_" + p.id), dot = $("ph_" + p.id);
   const on = e => {
     const b = svg.getBoundingClientRect(), k = b.width / W, i = near((e.clientX - b.left) / k), box = $("panels").getBoundingClientRect();
@@ -766,44 +846,55 @@ function drawPanel(p) {
   };
   rect.addEventListener("pointermove", on);
   rect.addEventListener("pointerleave", () => { tip.hidden = true; dot.setAttribute("hidden", ""); });
-  rect.addEventListener("click", e => { $("sH").value = on(e); update(); });
+  rect.addEventListener("click", e => { $("sH").value = on(e); goHeight(); });
 }
 
 /* ---- readouts and tables */
 const lifeText = y => y >= M.ECON_LIFE ? "5 years" : y >= 1 ? y.toFixed(1) + " years" : Math.round(y * 12) + " months";
 function readouts() {
   const a = cur, s = a.s, rc = M.REV_C, d = (v, u, n = 1) => { const x = v; return Math.abs(x) < 0.05 ? "as Rev C" : (x > 0 ? "+" : "−") + Math.abs(x).toFixed(n) + u + " on Rev C"; };
-  $("oH").textContent = num(st.h) + " km"; $("oD").textContent = Math.round(st.dod * 100) + " %"; $("oW").textContent = st.whkg + " Wh/kg"; $("oV").textContent = st.wall + " mm"; $("oP").textContent = "$" + num(st.usd) + "/kg";
-  $("rShadow").textContent = s.shadowMin > 0 ? s.shadowMin.toFixed(1) + " min" : "None"; $("rShadowS").textContent = s.shadowMin > 0 ? s.shadowDays + " days a year, " + (st.ltan === 18 ? "about June" : "about December") : "the sun never sets on it";
+  $("oH").textContent = st.meo ? num(MEO.h) + " km, the what-if" : num(st.h) + " km"; $("lV").textContent = st.mat === "al" ? "Vault wall, aluminium" : "Vault wall, " + MATS[st.mat] + ", the mass of"; $("oD").textContent = Math.round(st.dod * 100) + " %"; $("oW").textContent = st.whkg + " Wh/kg"; $("oV").textContent = st.wall + " mm" + (st.mat === "al" ? "" : " of aluminium"); $("oP").textContent = "$" + num(st.usd) + "/kg";
+  $("rShadow").textContent = s.shadowMin > 0 ? s.shadowMin.toFixed(1) + " min" : "None"; $("rShadowS").textContent = s.shadowMin > 0 ? s.shadowDays + " days a year, " + (a.meo ? "in two seasons" : st.ltan === 18 ? "about June" : "about December") : "the sun never sets on it";
   $("rPack").textContent = num(s.kwh) + " kWh"; $("rPackS").textContent = s.shadowMin > 0 ? s.lines.battery.toFixed(1) + " t, drawn " + Math.round(s.depth * 100) + " % deep" : "the safe-mode pack, " + s.lines.battery.toFixed(1) + " t";
   $("rArray").textContent = num(s.arrayM2) + " m²"; $("rArrayS").textContent = s.lines.array.toFixed(1) + " t; wings " + num(s.radM2) + " m²";
   $("rNode").textContent = a.nodeT.toFixed(1) + " t"; $("rNodeS").textContent = d(a.nodeT - M.launchedT(rc), " t");
-  $("rDose").textContent = sig(a.dose, 3) + " rad a year"; $("rDoseS").textContent = "in the protons " + Math.round(a.r.frac * 100) + " % of the time";
+  $("rDose").textContent = sig(a.dose, 3) + " rad a year"; $("rDoseS").textContent = st.cap ? sig(a.mem, 3) + " at the memory, under its cap" : a.meo ? "protons, and the electrons' X-rays" : "in the protons " + Math.round(a.r.frac * 100) + " % of the time";
   $("rLife").textContent = lifeText(a.life); $("rLife").className = "v " + (a.life < M.ECON_LIFE ? "bad" : "good"); $("rLifeS").textContent = a.life < M.ECON_LIFE ? "to " + (st.hard ? "15" : "2") + " krad" : "their useful life, not the dose";
   $("rDel").textContent = (a.r.fl.del * 100).toFixed(1) + " %"; $("rDelS").textContent = num(a.r.fl.ups) + " upsets a year";
   $("rXe").textContent = a.xe10 < 1 ? "Under 1 kg" : num(a.xe10) + " kg"; const xbad = !a.held || a.xe10 > M.XENON_KG; $("rXe").className = "v " + (xbad ? "bad" : "good");
-  $("rXeS").textContent = !a.held ? "height not held: " + sig(-a.low / 1e3, 2) + " km lost in the year" : "of 1,000 loaded; falls " + sig(a.fall, 2) + " m a day unthrusted";
-  $("rCost").textContent = "$" + sig(a.cost, 3) + " M"; const c0 = at650Cost(); $("rCostS").textContent = "Rev C at this price, $" + sig(c0, 3) + " M";
-  $("rPar").textContent = "$" + num(Math.round(a.parity)) + "/kg"; $("rParS").textContent = "launch only, against $20 M on the ground";
-  $("capNote").textContent = isDefault() ? "" : "The work delivered, the upsets and the xenon are from the year flown with the node at 18:00, a 35 % depth, 150 Wh/kg and a 12.5 mm wall; they are not flown again for the settings here.";
+  $("rXeS").textContent = a.meo ? "no air to hold the height against" : !a.held ? "height not held: " + sig(-a.low / 1e3, 2) + " km lost in the year" : "of 1,000 loaded; falls " + sig(a.fall, 2) + " m a day unthrusted";
+  if (a.meo) $("rXe").textContent = "None";
+  $("rCost").textContent = "$" + sig(a.cost, 3) + " M"; const c0 = at650Cost(); $("rCostS").textContent = a.meo ? "Rev C $" + sig(c0, 3) + " M; a kilogram here is " + MEO.kpk.toFixed(1) + " in low orbit" : "Rev C at this price, $" + sig(c0, 3) + " M";
+  $("rPar").textContent = "$" + num(Math.round(a.parity)) + "/kg"; $("rParS").textContent = a.meo ? "as a low-orbit price, against $20 M on the ground" : "launch only, against $20 M on the ground";
+  $("capNote").textContent = a.meo ? "A what-if: a node turned to the sun as a whole at 10,000 km over the poles, out of the crowded heights and past the proton belt, drawn on the day the sun lies in its orbit's plane. Its year was flown on the flight software as the models size it. Its array's wear, its dose and its launch price are estimates."
+    : isDefault() ? "" : "The work delivered, the upsets and the xenon are from the year flown with the node at 18:00, a 35 % depth, 150 Wh/kg and a 12.5 mm wall of aluminium; they are not flown again for the settings here.";
+  $("panNote").textContent = st.meo ? "The diamond is the 10,000 km what-if, off the end of the heights and not on their scale." : "";
 }
 function tables() {
   let s = `<thead><tr><th>Height</th><th class="n">Inclination</th><th class="n">Longest shadow</th><th class="n">Pack</th><th class="n">Array</th><th class="n">Node</th><th class="n">Dose a year</th><th class="n">Trays last</th><th class="n">Delivered</th><th class="n">Xenon, ten years</th><th class="n">Sent a day</th><th class="n">$M a MW-year</th></tr></thead><tbody>`;
   rows.forEach((a, i) => { const x = a.s;
-    s += `<tr data-i="${i}"${i === st.i ? ' class="you"' : ""}><td>${num(a.r.h)} km${a.r.h === 650 ? " · Rev C's" : ""}</td><td class="n">${x.inc.toFixed(2)}°</td><td class="n">${x.shadowMin > 0 ? x.shadowMin.toFixed(1) + " min" : "none"}</td><td class="n">${num(x.kwh)} kWh</td><td class="n">${num(x.arrayM2)} m²</td><td class="n">${a.nodeT.toFixed(1)} t</td><td class="n">${sig(a.dose, 3)} rad</td><td class="n${a.life < M.ECON_LIFE ? " bad" : ""}">${lifeText(a.life)}</td><td class="n">${(a.r.fl.del * 100).toFixed(1)} %</td><td class="n${!a.held || a.xe10 > M.XENON_KG ? " bad" : ""}">${!a.held ? "not held" : a.xe10 < 1 ? "under 1 kg" : num(a.xe10) + " kg"}</td><td class="n">${a.r.fl.tb.toFixed(1)} TB</td><td class="n">${sig(a.cost, 3)}</td></tr>`; });
+    s += `<tr data-i="${i}"${i === st.i && !st.meo ? ' class="you"' : ""}><td>${num(a.r.h)} km${a.r.h === 650 ? " · Rev C's" : ""}</td><td class="n">${x.inc.toFixed(2)}°</td><td class="n">${x.shadowMin > 0 ? x.shadowMin.toFixed(1) + " min" : "none"}</td><td class="n">${num(x.kwh)} kWh</td><td class="n">${num(x.arrayM2)} m²</td><td class="n">${a.nodeT.toFixed(1)} t</td><td class="n">${sig(a.dose, 3)} rad</td><td class="n${a.life < M.ECON_LIFE ? " bad" : ""}">${lifeText(a.life)}</td><td class="n">${(a.r.fl.del * 100).toFixed(1)} %</td><td class="n${!a.held || a.xe10 > M.XENON_KG ? " bad" : ""}">${!a.held ? "not held" : a.xe10 < 1 ? "under 1 kg" : num(a.xe10) + " kg"}</td><td class="n">${a.r.fl.tb.toFixed(1)} TB</td><td class="n">${sig(a.cost, 3)}</td></tr>`; });
+  if (st.meo) { const a = cur, x = a.s;
+    s += `<tr class="you whatif"><td>${num(a.r.h)} km · what-if</td><td class="n">${x.inc.toFixed(2)}°</td><td class="n">${x.shadowMin.toFixed(1)} min</td><td class="n">${num(x.kwh)} kWh</td><td class="n">${num(x.arrayM2)} m²</td><td class="n">${a.nodeT.toFixed(1)} t</td><td class="n">${sig(a.dose, 3)} rad</td><td class="n${a.life < M.ECON_LIFE ? " bad" : ""}">${lifeText(a.life)}</td><td class="n">${(a.r.fl.del * 100).toFixed(1)} %</td><td class="n">none</td><td class="n">${a.r.fl.tb.toFixed(1)} TB</td><td class="n">${sig(a.cost, 3)}</td></tr>`; }
   $("htbl").innerHTML = s + "</tbody>";
-  $("tblNote").textContent = `Node at ${st.ltan === 18 ? "18:00" : "06:00"}, the pack drawn ${Math.round(st.dod * 100)} % deep at ${st.whkg} Wh/kg, a ${st.wall} mm wall, launch at $${num(st.usd)} a kilogram, ${st.active ? "the air of an active sun" : "the standard's air"}, trays changed at ${st.hard ? "hard failure (15 krad)" : "the first memory errors (2 krad)"} or five years. The node's mass carries Rev C's second coolant loop. Dose at solar minimum, which is the worse; delivered and sent are the flown year's. Click a row to go to its height.`;
-  for (const tr of $("htbl").querySelectorAll("tr[data-i]")) tr.addEventListener("click", () => { $("sH").value = tr.dataset.i; update(); });
+  $("tblNote").textContent = `Node at ${st.ltan === 18 ? "18:00" : "06:00"}, the pack drawn ${Math.round(st.dod * 100)} % deep at ${st.whkg} Wh/kg, ${wallText()}${st.cap ? " and a tungsten cap over the memory" : ""}, launch at $${num(st.usd)} a kilogram, ${st.active ? "the air of an active sun" : "the standard's air"}, trays changed at ${st.hard ? "hard failure (15 krad)" : "the first memory errors (2 krad)"} or five years. The node's mass carries Rev C's second coolant loop. Dose at solar minimum, which is the worse; delivered and sent are the flown year's. Click a row to go to its height.`;
+  for (const tr of $("htbl").querySelectorAll("tr[data-i]")) tr.addEventListener("click", () => { $("sH").value = tr.dataset.i; goHeight(); });
   s = `<thead><tr><th>Height</th><th class="n">Delivered</th><th class="n">Trays held back</th><th class="n">Pack's lowest</th><th>What happens</th></tr></thead><tbody>`;
   D.rows.forEach((r, i) => { const c = r.rc, short = c.lim_h > 0, spare = c.soc >= 0.999;
-    s += `<tr data-i="${i}"${i === st.i ? ' class="you"' : ""}><td>${num(r.h)} km</td><td class="n">${(c.del * 100).toFixed(1)} %</td><td class="n${short ? " bad" : ""}">${short ? num(c.lim_h, 0) + " h a year" : "never"}</td><td class="n${short ? " bad" : ""}">${Math.round(c.soc * 100)} %</td><td>${short ? "The pack is too small for the shadow here" : r.h === 650 ? "As designed" : spare ? "No shadow: the pack is never drawn" : "Holds, with pack to spare"}</td></tr>`; });
+    s += `<tr data-i="${i}"${i === st.i && !st.meo ? ' class="you"' : ""}><td>${num(r.h)} km</td><td class="n">${(c.del * 100).toFixed(1)} %</td><td class="n${short ? " bad" : ""}">${short ? num(c.lim_h, 0) + " h a year" : "never"}</td><td class="n${short ? " bad" : ""}">${Math.round(c.soc * 100)} %</td><td>${short ? "The pack is too small for the shadow here" : r.h === 650 ? "As designed" : spare ? "No shadow: the pack is never drawn" : "Holds, with pack to spare"}</td></tr>`; });
   if (!$("rctbl")) return;
   $("rctbl").innerHTML = s + "</tbody>";
-  for (const tr of $("rctbl").querySelectorAll("tr[data-i]")) tr.addEventListener("click", () => { $("sH").value = tr.dataset.i; update(); });
+  for (const tr of $("rctbl").querySelectorAll("tr[data-i]")) tr.addEventListener("click", () => { $("sH").value = tr.dataset.i; goHeight(); });
 }
-function update(animate) { read(); rows = HEIGHTS.map((h, i) => at(i)); cur = rows[st.i]; readouts(); drawSeason(); PANELS.forEach(drawPanel); tables(); animate ? fly() : rest(); }
+function update(animate) { read(); rows = HEIGHTS.map((h, i) => at(i)); cur = st.meo ? atMeo() : rows[st.i];
+  $("sH").disabled = st.meo; for (const id of ["bL18", "bL6", "bAirS", "bAirA"]) $(id).disabled = st.meo; $("tagWhatIf").hidden = !st.meo;      /* a height, a node time and the air are a sheet's */
+  readouts(); drawSeason(); PANELS.forEach(drawPanel); tables(); animate ? fly() : rest(); }
 function press(pairs, key, val) { st[key] = val; for (const [id, v] of pairs) $(id).setAttribute("aria-pressed", v === val); update(); }
 const B1 = [["bL18", 18], ["bL6", 6]], B2 = [["bAirS", false], ["bAirA", true]], B3 = [["bOn", false], ["bHard", true]];
+const B4 = [["bOrbS", false], ["bOrbM", true]], B5 = [["bMatA", "al"], ["bMatP", "pe"], ["bMatL", "layered"]], B6 = [["bCapN", false], ["bCapY", true]];
+function goHeight() { st.meo ? press(B4, "meo", false) : update(); }      /* a height chosen from a panel or a table leaves the what-if */
+if (MEO) for (const [id, v] of B4) $(id).addEventListener("click", () => press(B4, "meo", v)); else $("gOrb").hidden = true;
+if (SHIELD) { for (const [id, v] of B5) $(id).addEventListener("click", () => press(B5, "mat", v)); for (const [id, v] of B6) $(id).addEventListener("click", () => press(B6, "cap", v)); } else { $("gMat").hidden = true; $("gCap").hidden = true; }
 for (const [id, v] of B1) $(id).addEventListener("click", () => press(B1, "ltan", v));
 for (const [id, v] of B2) $(id).addEventListener("click", () => press(B2, "active", v));
 for (const [id, v] of B3) $(id).addEventListener("click", () => press(B3, "hard", v));
@@ -1139,7 +1230,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if
           <tr><td>End of life</td><td>Not stated</td><td>"The same drag removes a dead node"</td><td>Open: 86 t does not all burn; a controlled end adds 1.5 to 7 t and is traded, not decided</td></tr>
           <tr><td>Model and software</td><td>None</td><td>None</td><td>A model of power, heat, payload and links; flight software on a cFS image with a console, a fault library and a telemetry alphabet; a year flown in simulation</td></tr>
           <tr><td>Economics</td><td>Not stated</td><td>Break-even near $300/kg to SSO, shown as a table</td><td>Break-even near $230/kg to SSO</td></tr>
-          <tr><td>Alternatives</td><td>Not stated</td><td>Not stated</td><td>Throttle, 1,600 km and 28.5° priced and shown; fourteen heights from 400 to 1,600 km flown for a year each and <a href="#interactive">shown to be moved</a></td></tr>
+          <tr><td>Alternatives</td><td>Not stated</td><td>Not stated</td><td>Throttle, 1,600 km and 28.5° priced and shown; fourteen heights from 400 to 1,600 km flown for a year each and <a href="#interactive">shown to be moved</a>, with other walls for the vault and a what-if at 10,000 km</td></tr>
         </tbody>
       </table>
     </div>
