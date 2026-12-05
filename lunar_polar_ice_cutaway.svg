@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 860 760" role="img" aria-labelledby="t d" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+  <title id="t">Cutaway of the ground beneath a permanently shadowed lunar crater</title>
+  <desc id="d">A vertical section, not to scale. The top three meters are marked as measured: patchy surface frost, hydrogen in the top meter, and the one to three meters excavated by LCROSS. Everything below is marked as proposed by models and not observed: a dry churned mantle, broken ice layers between dry ejecta down to about one hundred meters, and a thick older ice layer hundreds of meters down, above older crust.</desc>
+
+  <defs>
+    <pattern id="rubble" width="26" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="5" r="1.3" fill="#d9e1ea" opacity="0.16"/>
+      <circle cx="15" cy="11" r="1.9" fill="#d9e1ea" opacity="0.10"/>
+      <circle cx="22" cy="3" r="1" fill="#d9e1ea" opacity="0.14"/>
+      <circle cx="9" cy="17" r="1.1" fill="#d9e1ea" opacity="0.12"/>
+      <circle cx="21" cy="18" r="1.5" fill="#d9e1ea" opacity="0.08"/>
+    </pattern>
+    <pattern id="grit" width="14" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="0.9" fill="#0a0e15" opacity="0.45"/>
+      <circle cx="10" cy="9" r="1.1" fill="#0a0e15" opacity="0.35"/>
+    </pattern>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070b"/>
+      <stop offset="1" stop-color="#0a0e15"/>
+    </linearGradient>
+    <clipPath id="col"><rect x="110" y="150" width="360" height="600"/></clipPath>
+  </defs>
+
+  <rect y="40" width="860" height="760" fill="#0a0e15"/>
+
+  <!-- sky above the crater floor -->
+  <rect x="110" y="60" width="360" height="110" fill="url(#sky)"/>
+  <!-- distant sunlit rim -->
+  <path d="M110,150 L150,128 L185,138 L230,118 L262,134 L300,150 Z" fill="#c9d2dc" opacity="0.85"/>
+  <path d="M185,138 L230,118 L240,150 L200,150 Z" fill="#6b7480" opacity="0.7"/>
+  <text x="290" y="96" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2" fill="#8a94a3">PERMANENTLY SHADOWED CRATER FLOOR</text>
+
+  <g clip-path="url(#col)">
+    <!-- top meter -->
+    <rect x="110" y="170" width="360" height="45" fill="#39424f"/>
+    <!-- 1 to 3 m -->
+    <rect x="110" y="215" width="360" height="55" fill="#323a46"/>
+    <!-- dry churned mantle -->
+    <rect x="110" y="270" width="360" height="80" fill="#2a313c"/>
+    <!-- layered zone -->
+    <rect x="110" y="350" width="360" height="215" fill="#232a34"/>
+    <!-- deep zone and crust -->
+    <rect x="110" y="565" width="360" height="95" fill="#1e242d"/>
+    <rect x="110" y="660" width="360" height="90" fill="#151a22"/>
+    <rect x="110" y="170" width="360" height="490" fill="url(#rubble)"/>
+
+    <!-- water in the top 3 m: a faint tint, mixed in rather than layered -->
+    <rect x="110" y="170" width="360" height="100" fill="#6fb6d8" opacity="0.10"/>
+
+    <!-- patchy surface frost -->
+    <g fill="#cfe6f2">
+      <rect x="128" y="168" width="34" height="4" rx="2"/>
+      <rect x="236" y="168" width="22" height="4" rx="2"/>
+      <rect x="352" y="168" width="46" height="4" rx="2"/>
+    </g>
+
+    <!-- broken ice layers between ejecta -->
+    <g fill="#9cc4d8" opacity="0.9">
+      <path d="M120,386 Q225,372 330,380 L327,394 Q225,387 122,400 Z"/>
+      <path d="M350,377 Q400,371 455,381 L452,394 Q400,389 352,391 Z"/>
+      <path d="M130,433 Q200,421 270,431 L268,447 Q200,441 132,448 Z"/>
+      <path d="M300,429 Q380,439 460,425 L462,441 Q380,453 302,445 Z"/>
+      <path d="M115,485 Q160,477 215,483 L213,497 Q160,493 117,499 Z"/>
+      <path d="M240,479 Q330,471 400,483 L398,498 Q330,489 242,495 Z"/>
+      <path d="M420,485 L462,481 L463,495 L422,498 Z"/>
+      <path d="M140,529 Q260,519 380,531 L378,547 Q260,537 142,545 Z"/>
+      <path d="M400,531 L458,527 L459,542 L402,546 Z"/>
+    </g>
+
+    <!-- thick older ice -->
+    <path d="M110,578 Q200,568 290,575 T470,573 L470,648 Q380,656 290,650 T110,653 Z" fill="#9cc4d8" opacity="0.62"/>
+    <path d="M110,578 Q200,568 290,575 T470,573 M470,648 Q380,656 290,650 T110,653" fill="none" stroke="#cfe6f2" stroke-width="1.4" stroke-dasharray="7 6" opacity="0.8"/>
+
+    <!-- ice is dirty: grit over all of it -->
+    <rect x="110" y="370" width="360" height="290" fill="url(#grit)" opacity="0.55"/>
+
+    <!-- fractures in older crust -->
+    <g stroke="#2c3440" stroke-width="1.6" fill="none">
+      <path d="M150,662 L172,700 L160,748"/>
+      <path d="M262,662 L250,694 L286,748"/>
+      <path d="M372,662 L396,706 L384,748"/>
+      <path d="M172,700 L226,716"/>
+      <path d="M396,706 L444,694"/>
+    </g>
+  </g>
+
+  <!-- column outline and surface -->
+  <rect x="110" y="170" width="360" height="580" fill="none" stroke="#d9e1ea" stroke-opacity="0.18"/>
+  <line x1="110" y1="170" x2="470" y2="170" stroke="#d9e1ea" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <!-- depth axis -->
+  <g font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="13" fill="#8a94a3" text-anchor="end">
+    <text x="92" y="150" letter-spacing="1.5" font-size="11">DEPTH</text>
+    <text x="92" y="175">0</text>
+    <text x="92" y="220">1 m</text>
+    <text x="92" y="275">3 m</text>
+    <text x="92" y="355">~10 m</text>
+    <text x="92" y="570">~100 m</text>
+    <text x="92" y="665">100s of m</text>
+  </g>
+  <g stroke="#8a94a3" stroke-opacity="0.6">
+    <line x1="98" y1="170" x2="110" y2="170"/>
+    <line x1="98" y1="215" x2="110" y2="215"/>
+    <line x1="98" y1="270" x2="110" y2="270"/>
+    <line x1="98" y1="350" x2="110" y2="350"/>
+    <line x1="98" y1="565" x2="110" y2="565"/>
+    <line x1="98" y1="660" x2="110" y2="660"/>
+  </g>
+
+  <!-- measured / proposed divider -->
+  <line x1="110" y1="270" x2="845" y2="270" stroke="#6fb6d8" stroke-width="1.5" stroke-dasharray="3 5"/>
+  <g font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="12" letter-spacing="2" fill="#6fb6d8">
+    <text x="845" y="262" text-anchor="end">MEASURED ABOVE THIS LINE</text>
+    <text x="845" y="288" text-anchor="end">PROPOSED BY MODELS BELOW, NOT OBSERVED</text>
+  </g>
+
+  <!-- leaders -->
+  <g stroke="#8a94a3" stroke-opacity="0.5">
+    <line x1="398" y1="166" x2="500" y2="140"/>
+    <line x1="470" y1="198" x2="500" y2="198"/>
+    <line x1="470" y1="240" x2="500" y2="240"/>
+    <line x1="470" y1="322" x2="500" y2="322"/>
+    <line x1="470" y1="440" x2="500" y2="440"/>
+    <line x1="470" y1="612" x2="500" y2="612"/>
+    <line x1="470" y1="708" x2="500" y2="708"/>
+  </g>
+
+  <!-- labels -->
+  <g font-size="16" fill="#eef3f8">
+    <text x="508" y="138">Patchy surface frost</text>
+    <text x="508" y="203">Top meter: hydrogen mapped from orbit</text>
+    <text x="508" y="245">1 to 3 m: excavated once, by LCROSS</text>
+    <text x="508" y="327">Dry, churned mantle</text>
+    <text x="508" y="436">Ice layers between dry ejecta,</text>
+    <text x="508" y="457">broken up by later impacts</text>
+    <text x="508" y="608">Thick older ice, if it was buried</text>
+    <text x="508" y="629">before it was lost</text>
+    <text x="508" y="713">Older crust</text>
+  </g>
+  <g font-size="13.5" fill="#8a94a3">
+    <text x="508" y="158">Seen in about 3.5% of cold traps</text>
+    <text x="508" y="347">Reworked by small impacts; ice-poor</text>
+    <text x="508" y="479">Impacts over time. To 100 m or more</text>
+    <text x="508" y="651">Volcanic outgassing or early impacts. Contested</text>
+  </g>
+
+  <text x="110" y="778" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="11" letter-spacing="1.5" fill="#8a94a3">ILLUSTRATION. NOT TO SCALE. DEPTH AXIS IS COMPRESSED.</text>
+</svg>

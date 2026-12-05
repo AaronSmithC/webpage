@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where the Moon’s Water Came From — Aegis Station</title>
+<meta name="description" content="There is water on the Moon. Where it came from is not settled. What has been measured, the four proposed sources, the published evidence for and against each, and why the question is still open.">
+<meta property="og:title" content="Where the Moon’s Water Came From — Aegis Station">
+<meta property="og:description" content="There is water on the Moon. Where it came from is not settled. What has been measured, the four proposed sources, the published evidence for and against each, and why the question is still open.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aegisstation.com/where-the-moons-water-came-from.html">
+<meta property="og:image" content="https://aegisstation.com/images/moon-water-polar-region.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e15;
+    --bg-panel:  #0e141d;
+    --ink:       #d9e1ea;
+    --ink-dim:   #8a94a3;
+    --water:     #6fb6d8;
+    --water-deep:#3f7f9e;
+    --hair:      rgba(217, 225, 234, 0.12);
+    --hair-soft: rgba(217, 225, 234, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 1.14rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--water); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---- Masthead strip ---- */
+  .masthead {
+    border-bottom: 1px solid var(--hair);
+    background: rgba(10, 14, 21, 0.9);
+  }
+  .masthead .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 3.4rem;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand a { color: var(--ink); }
+  .brand a:hover { color: var(--water); }
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Hero ---- */
+  header.hero {
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(63, 127, 158, 0.16), transparent 60%),
+      var(--bg);
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  header.hero .wrap { padding-top: 5rem; padding-bottom: 3.2rem; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--water); margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: #eef3f8;
+  }
+  .dek {
+    margin-top: 1.6rem;
+    font-size: 1.2rem; line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 34rem;
+  }
+  .dek strong { color: var(--ink); font-weight: 500; }
+
+  /* ---- Body ---- */
+  main .wrap { padding-top: 3.5rem; padding-bottom: 2rem; }
+
+  main p { margin-bottom: 1.5rem; }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em;
+    color: #eef3f8;
+    margin: 3.2rem 0 1.3rem;
+    padding-top: 0.4rem;
+  }
+  h2 .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; font-weight: 400;
+    color: var(--water-deep);
+    letter-spacing: 0.1em;
+    margin-right: 0.8rem;
+    vertical-align: 0.28em;
+  }
+
+  em { color: var(--ink); font-style: italic; }
+
+  .pull {
+    margin: 3rem 0;
+    padding: 1.6rem 0 1.6rem 1.6rem;
+    border-left: 2px solid var(--water);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: 1.55rem; line-height: 1.35; letter-spacing: -0.01em;
+    color: #eef3f8;
+  }
+
+  ol.recs {
+    margin: 0 0 1.8rem 1.4rem;
+    padding: 0;
+  }
+  ol.recs li {
+    margin-bottom: 0.9rem;
+    padding-left: 0.3rem;
+  }
+  ol.recs li strong { color: #eef3f8; font-weight: 500; }
+
+  .note {
+    margin-top: 2.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--hair-soft);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem; line-height: 1.7; letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    margin-top: 3rem;
+    border-top: 1px solid var(--hair);
+    background: var(--bg-panel);
+  }
+  footer .wrap { padding-top: 2.4rem; padding-bottom: 4rem; }
+  .sig {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink); font-size: 0.98rem; font-weight: 500;
+  }
+  .sig span { color: var(--ink-dim); font-weight: 400; }
+  .backrow {
+    margin-top: 1.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; gap: 1.4rem; flex-wrap: wrap;
+  }
+  .backrow a { color: var(--ink-dim); }
+  .backrow a:hover { color: var(--water); }
+
+  @media (max-width: 600px) {
+    body { font-size: 1.06rem; }
+    header.hero .wrap { padding-top: 3.5rem; padding-bottom: 2.4rem; }
+    .pull { font-size: 1.3rem; }
+    h2 .num { display: block; margin: 0 0 0.3rem; }
+  }
+
+  table.flows {
+    width: 100%; border-collapse: collapse;
+    margin: 1.6rem 0 2.2rem;
+    font-size: 0.93rem; line-height: 1.5;
+  }
+  table.flows th, table.flows td {
+    text-align: left; vertical-align: top;
+    padding: 0.7rem 0.8rem 0.7rem 0;
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  table.flows th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-dim); font-weight: 400;
+    border-bottom: 1px solid var(--hair);
+  }
+  table.flows td:first-child { color: #eef3f8; font-weight: 500; white-space: nowrap; }
+  table.flows td:last-child { color: var(--ink-dim); font-size: 0.86rem; }
+  @media (max-width: 600px) {
+    table.flows, table.flows thead, table.flows tbody, table.flows tr, table.flows th, table.flows td { display: block; }
+    table.flows thead { display: none; }
+    table.flows tr { padding: 0.9rem 0; border-bottom: 1px solid var(--hair-soft); }
+    table.flows td { border: 0; padding: 0.2rem 0; }
+    table.flows td:first-child { white-space: normal; }
+  }
+  ol.recs li a, p.note a { color: var(--water); }
+  .wrap-wide { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+  figure.art { margin: 0; }
+  main figure.art { margin: 2.6rem 0 3rem; }
+  .hero-art { border-bottom: 1px solid var(--hair-soft); padding: 3rem 0; background: var(--bg); }
+  figure.art img {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--hair-soft);
+    border-radius: 4px;
+  }
+  figure.art figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Aegis Station</a></div>
+    <div class="kicker">Science Note</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Lunar Water</div>
+    <h1>Where the Moon&rsquo;s Water Came From</h1>
+    <p class="dek">There is water on the Moon. That has been measured. Where it came from has not been settled, and the answer decides how much there is and what form it takes. <strong>Four sources are proposed. Nothing flown so far can tell them apart.</strong></p>
+  </div>
+</header>
+
+<div class="hero-art">
+  <div class="wrap-wide">
+    <figure class="art">
+      <img src="images/moon-water-polar-region.jpg" width="1672" height="941"
+           alt="The Moon's south polar region seen from orbit at a low Sun angle: overlapping craters with brightly lit rims and floors in complete black shadow, the limb curving against a black sky.">
+      <figcaption>A polar region at a low Sun. The crater floors in shadow are where water can stay frozen. Illustration.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <p>Is there water on the Moon? Yes, for certain. Where did it come from? Apart from the part the Sun makes at the surface, nobody knows. This note sets out what has been measured, the four sources that have been proposed, what the published work says for and against each, and why the question is still open.</p>
+
+    <p>The origin matters beyond the science. Each source would leave a different kind of deposit: a different amount, at a different depth, in a different form. Knowing which one supplied the Moon is most of the way to knowing what is there.</p>
+
+    <h2><span class="num">01</span>There is water</h2>
+
+    <p>Four kinds of measurement agree.</p>
+
+    <p>In October 2009 the LCROSS mission drove a spent rocket stage into Cabeus, a permanently shadowed crater near the south pole, and a second spacecraft flew through the debris. It saw 155 &plusmn; 12 kg of water vapor and ice in its field of view, and the team put the water content of the soil at the impact site at 5.6 &plusmn; 2.9% by mass. The same plume carried light hydrocarbons, sulfur-bearing compounds, and carbon dioxide (Colaprete et al. 2010).</p>
+
+    <p>From orbit, the Moon Mineralogy Mapper found the infrared signature of water ice at the surface inside permanent shadow near both poles. The ice is patchy. Only about 3.5% of cold traps show any, and where it shows, the modeling allows about 30% ice by weight mixed into dry soil (Li et al. 2018).</p>
+
+    <p>Neutron instruments in orbit map hydrogen in the top meter of soil, and it is concentrated toward the poles. Soil and glass brought back by Apollo and by Chang&rsquo;e-5 contain water that can be measured in a laboratory.</p>
+
+    <p>What none of these gives is the total. Every one of them reads the surface or the first few meters below it.</p>
+
+    <h2><span class="num">02</span>The Sun&rsquo;s share</h2>
+
+    <p>One source is not in doubt. The solar wind is mostly hydrogen nuclei, and with no atmosphere or global magnetic field in the way, it strikes the lunar soil directly. The hydrogen lodges in the outer skin of each grain and bonds with the oxygen in the mineral. That makes hydroxyl and water, continuously, everywhere the Sun reaches.</p>
+
+    <p>Chang&rsquo;e-5 soil grains carry 1,116 to 2,516 parts per million of hydrogen in their outermost 100 nanometers, with an isotope signature that is almost purely solar. From those grains the authors predict about 560 parts per million of water in polar soils (Xu et al. 2022). Glass beads made by impacts soak up the same water, and may hold as much as 2.7 &times; 10<sup>14</sup> kg across the whole Moon (He et al. 2023).</p>
+
+    <p>That is 270 billion tonnes, and it is spread through the soil of an entire world at a few hundred parts per million. Some of it migrates, molecule by molecule, until it lands somewhere cold enough to stay. The solar wind explains a thin, renewable film of water. It has not been shown to build a deposit.</p>
+
+    <h2><span class="num">03</span>The lucky shot</h2>
+
+    <p>The simplest story for a deposit is a single large comet. It strikes, the Moon holds a thin vapor atmosphere for a while, and part of the vapor freezes into the polar cold traps. It would leave one layer of one age in every trap that existed on the day.</p>
+
+    <p>Two recent results count against it.</p>
+
+    <figure class="art">
+      <img src="images/moon-water-crater-rim.jpg" width="1774" height="887"
+           alt="View from the rim of a polar crater. Sunlight rakes across the rim and the far wall; the floor is in black shadow. A thin crescent Earth sits low over the horizon.">
+      <figcaption>A permanently shadowed crater from its rim. The floor receives no direct sunlight. Illustration.</figcaption>
+    </figure>
+
+    <p>The first is the age of the shadows. The Moon&rsquo;s spin axis has shifted over time, and the permanently shadowed regions appeared and grew as it did. Their area was about half of today&rsquo;s 2.1 billion years ago and negligible before 3.4 billion years ago. The LCROSS site itself has been in continuous shadow for only about 0.9 billion years, so water was still arriving there in that period (Sch&ouml;rghofer and Rufu 2023).</p>
+
+    <p>The second is a 2026 survey of exposed ice, made with ultraviolet starlight reflected from the shadowed floors. It reports that the older a shadow is, the larger the fraction of it that shows ice, and reads that as near-continuous accumulation at the south pole over about 1.5 billion years (Aharonson, Hayne and Sch&ouml;rghofer 2026). A single delivery would not sort itself by the age of the shadow.</p>
+
+    <p>Comets are not ruled out. The mix of elements in the LCROSS plume is best explained by cometary impacts (Mandt et al. 2022). The evidence is against one comet, not against comets.</p>
+
+    <h2><span class="num">04</span>The steady rain</h2>
+
+    <p>The second story is the same one stretched over billions of years. Comets, water-bearing asteroids, and a constant fall of small meteoroids each deliver a little water. Most of it is lost to space. Some reaches the cold traps and freezes.</p>
+
+    <p>In the same period, large impacts elsewhere throw dry soil across the poles and bury whatever is there. One model follows both processes together and finds that the oldest cold traps end up in two zones: a gardened, ice-poor mantle near the surface, and ice-rich deposits of a billion tonnes or more buried far below it. The authors add that ice at great depth is hard to confirm (Cannon et al. 2020).</p>
+
+    <p>A later model adds a complication. Ejecta does not settle gently. It churns the ground it lands on, and in most runs that breaks a large ice deposit into smaller layers. In that model the south polar craters Amundsen, Cabeus, and Cabeus B are the most likely to keep large deposits, at depths of up to 100 meters (Tai Udovicic et al. 2023).</p>
+
+    <p>There is one piece of indirect evidence from the surface. Small craters near the south pole are shallower than craters of the same size elsewhere, and the shallow ones sit where surface ice has been detected. The authors of that survey read it as buried thick ice (Rubanenko, Venkatraman and Paige 2019).</p>
+
+    <h2><span class="num">05</span>The Moon&rsquo;s own water</h2>
+
+    <p>The third story does not need anything to arrive. It says the water came out of the Moon.</p>
+
+    <p>Between about 4 and 2 billion years ago the Moon was volcanically active. The dark plains on the near side are the lava from that period. Magma holds dissolved gas under pressure, water included, and releases it when it reaches the surface.</p>
+
+    <p>Ordinarily a gas molecule released on the Moon hops across the surface on its own and is soon lost, because there is too little gas for the molecules to collide with one another. A large eruption changes that. It releases gas faster than the Moon can lose it, and for a time there is a real, if thin, atmosphere. In the model that set this out, a typical eruption&rsquo;s atmosphere lasts about 2,500 years (Wilcoski, Hayne and Landis 2022).</p>
+
+    <p>While it lasts, the atmosphere carries water vapor around the Moon, and the vapor freezes where the ground is cold: on the night side, and above all at the poles. When the atmosphere thins away, the frost in sunlit places goes with it. The frost in the cold traps stays.</p>
+
+    <p>Repeated over the whole volcanic period, the model finds that about 41% of all the water erupted could have frozen out in the polar regions. That is 8.2 &times; 10<sup>15</sup> kg, or about 8 trillion tonnes, in deposits up to several hundred meters thick, with roughly twice as much in the south as in the north.</p>
+
+    <p>That figure is what the model says accumulated. It is not a claim about what is there now, and there are three objections.</p>
+
+    <ol class="recs">
+      <li><strong>The atmosphere may have been too thin.</strong> A separate study of the eruptions concludes that only the most exceptional of them could raise the pressure to about 0.5 pascal, and that eruptions were too far apart to sustain an atmosphere for more than a few thousand years. It calls volcanic atmospheres &ldquo;probably inefficient sources&rdquo; for the polar traps (Head et al. 2020).</li>
+      <li><strong>The cold traps may be too young.</strong> Volcanism peaked when the permanently shadowed area was small or absent. Frost laid down outside a lasting cold trap survives only if it is buried before it is lost.</li>
+      <li><strong>The one sample does not match.</strong> The study of the LCROSS plume concludes that its source &ldquo;could not be volcanic outgassing&rdquo; (Mandt et al. 2022). That result covers the top one to three meters of a trap less than a billion years old. It says nothing about what lies deeper, or in older ground.</li>
+    </ol>
+
+    <p>One observation keeps old water in play. The hydrogen at the two poles is not centered on the present poles. It is offset in opposite directions, as it would be if it had been laid down around an earlier spin axis, and the authors conclude that a large part of the polar hydrogen is ancient (Siegler et al. 2016). Old water would be buried water. Whether it came from volcanoes or from early impacts, that observation cannot say.</p>
+
+    <h2><span class="num">06</span>What each source would leave</h2>
+
+    <table class="flows">
+      <thead>
+        <tr><th>Source</th><th>What it would leave</th><th>Where</th><th>Standing</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Solar wind</td>
+          <td>Water bound into soil grains and glass at a few hundred parts per million.</td>
+          <td>All soil, richest toward the poles, in the top of the soil column.</td>
+          <td>Measured in returned samples.</td>
+        </tr>
+        <tr>
+          <td>One large comet</td>
+          <td>One layer of ice of one age.</td>
+          <td>Every cold trap that existed at the time.</td>
+          <td>The age pattern of exposed ice counts against it.</td>
+        </tr>
+        <tr>
+          <td>Impacts over time</td>
+          <td>Ice layers between layers of dry ejecta, broken into smaller layers by later impacts.</td>
+          <td>Old, large polar cold traps, from near the surface to 100 meters or more.</td>
+          <td>Modeled. Consistent with the LCROSS chemistry and with shallow craters. Not seen at depth.</td>
+        </tr>
+        <tr>
+          <td>Volcanic outgassing</td>
+          <td>Thick layers, up to hundreds of meters in the model, if buried before they were lost.</td>
+          <td>Beneath everything later, in the oldest polar ground.</td>
+          <td>Modeled and contested. Not seen.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>The last two are not alternatives. One column of polar ground could hold both, the volcanic layer at the bottom and the impact layers above it.</p>
+
+    <p>The form matters as much as the amount. At the grade LCROSS measured, a tonne of water takes about 18 tonnes of soil. At the 30% seen in the richest surface patches it takes a little over 3. At the grade the solar wind leaves it takes about 1,800.</p>
+
+    <h2><span class="num">07</span>Why nobody knows</h2>
+
+    <p>The proposed deposits lie tens to hundreds of meters down. The measurements stop far short of that.</p>
+
+    <figure class="art">
+      <img src="lunar_polar_ice_cutaway.svg" width="860" height="760"
+           alt="Cutaway of the ground beneath a permanently shadowed lunar crater. The top three meters are marked as measured: patchy surface frost, hydrogen in the top meter, and the one to three meters excavated by LCROSS. Everything below is marked as proposed by models and not observed: a dry churned mantle, broken ice layers between dry ejecta down to about 100 meters, and a thick older ice layer hundreds of meters down.">
+      <figcaption>What has been measured and what the models propose beneath a polar cold trap. Nothing below the dotted line has been observed. Illustration, not to scale.</figcaption>
+    </figure>
+
+    <p>Infrared and ultraviolet instruments see the top millimeters. Neutron instruments see about a meter. LCROSS excavated one to three meters, at one place. Orbital radar reaches a few meters and responds mainly to clean ice. A 2026 study of Chandrayaan-2 radar data reports signs of possible subsurface ice in small craters that are shadowed twice over, and it remains tentative (Sinha et al. 2026).</p>
+
+    <p>The method that reaches the right depth is the one used to find buried resources on Earth. Ice stiffens the ground, and sound travels faster through stiff ground. A 2026 study combined laboratory measurements of icy soil simulant with models of the south polar subsurface and concluded that seismic surveys could give both the location and the amount of buried ice (Lisabeth, Schmerr and Siegler 2026). The university&rsquo;s account of the work puts the wave speed in icy ground at two to three times the speed in dry soil.</p>
+
+    <p>No seismometer has ever operated near a lunar pole. The Apollo instruments were all on the near side, far from either one. A seismic station is planned for deployment by Artemis astronauts, potentially in 2028, and China&rsquo;s Chang&rsquo;e-7, which carries a seismograph and a small flying probe meant to enter a shadowed crater, is now expected to launch in 2027.</p>
+
+    <p>A seismic survey can say where the ice is and how much. It cannot say where it came from. That takes a sample from depth, because water from the Sun, from comets, and from the Moon&rsquo;s interior differs in its hydrogen isotopes and in what is frozen with it.</p>
+
+    <p>So the state of knowledge is this. There is water on the Moon. The Sun makes some of it, thinly. The rest arrived over a long time, not in one event. Whether there is a great deal more below the depth anyone has measured is a question the models answer both ways and no instrument has yet been placed to answer.</p>
+
+    <p class="note">Why this is on this site: the Aegis Station program gates on lunar water at industrial scale, so it follows this question. The note argues for no source.</p>
+
+    <p class="note">Sources. Figures are as given in each paper&rsquo;s abstract, except where the text says otherwise.<br><br>
+    Colaprete et al. 2010, <a href="https://doi.org/10.1126/science.1186986">Science</a>.
+    Li et al. 2018, <a href="https://doi.org/10.1073/pnas.1802345115">PNAS</a>.
+    Xu et al. 2022, <a href="https://doi.org/10.1073/pnas.2214395119">PNAS</a>.
+    He et al. 2023, <a href="https://doi.org/10.1038/s41561-023-01159-6">Nature Geoscience</a>.
+    Sch&ouml;rghofer and Rufu 2023, <a href="https://doi.org/10.1126/sciadv.adh4302">Science Advances</a>.
+    Aharonson, Hayne and Sch&ouml;rghofer 2026, <a href="https://doi.org/10.1038/s41550-026-02822-9">Nature Astronomy</a>.
+    Mandt et al. 2022, <a href="https://doi.org/10.1038/s41467-022-28289-6">Nature Communications</a>.
+    Cannon, Deutsch, Head and Britt 2020, <a href="https://doi.org/10.1029/2020GL088920">Geophysical Research Letters</a>.
+    Tai Udovicic et al. 2023, <a href="https://doi.org/10.1029/2022JE007567">JGR Planets</a>.
+    Rubanenko, Venkatraman and Paige 2019, <a href="https://doi.org/10.1038/s41561-019-0405-8">Nature Geoscience</a>.
+    Wilcoski, Hayne and Landis 2022, <a href="https://doi.org/10.3847/PSJ/ac649c">Planetary Science Journal</a>.
+    Head et al. 2020, <a href="https://doi.org/10.1029/2020GL089509">Geophysical Research Letters</a>.
+    Siegler et al. 2016, <a href="https://doi.org/10.1038/nature17166">Nature</a>.
+    Sinha et al. 2026, <a href="https://doi.org/10.1038/s44453-026-00038-9">npj Space Exploration</a>.
+    Lisabeth, Schmerr and Siegler 2026, <a href="https://doi.org/10.1126/sciadv.adz7220">Science Advances</a>.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">A.S. <span>&mdash; Principal Architect, Aegis Station</span></div>
+    <div class="backrow">
+      <a href="index.html">&larr; Home</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
