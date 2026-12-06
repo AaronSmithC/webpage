@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Life Aboard Aegis Station</title>
+<title>Aboard Aegis Station</title>
 
-<meta name="description" content="Early concept explorations of life aboard Aegis Station — the kinds of spaces a permanent orbital community needs: homes, parks, galleys, labs, and the microgravity hub. Bright, green, and built for people."/>
+<meta name="description" content="Concept explorations of the inside of Aegis Station, by place: homes, streets and parks in the rotating rings, the labs and farms that share them, weightless manufacturing in the hub, and the port."/>
 <link href="https://www.aegisstation.com/interiors.html" rel="canonical"/>
 
 <!-- Open Graph -->
-<meta property="og:title" content="Life Aboard Aegis Station"/>
-<meta property="og:description" content="Early concept explorations of life aboard Aegis Station — homes, parks, galleys, labs, and the microgravity hub."/>
-<meta property="og:image" content="https://aegisstation.com/images/interior_promenade.png"/>
+<meta property="og:title" content="Aboard Aegis Station"/>
+<meta property="og:description" content="Inside Aegis Station, by place: the rings where people live and work, the weightless hub, and the port."/>
+<meta property="og:image" content="https://aegisstation.com/images/aboard_promenade.jpg"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://aegisstation.com/interiors.html"/>
 
@@ -110,7 +110,7 @@ header.page-head .kicker {
   margin-bottom: 1rem;
 }
 header.page-head .lede {
-  max-width: 680px;
+  max-width: 720px;
   margin: 0 auto;
   color: var(--ink-soft);
   font-size: 1.08rem;
@@ -122,12 +122,50 @@ header.page-head .note {
   color: var(--muted);
 }
 
-/* ── Gallery (masonry via columns) ───────────────────── */
-.gallery-wrap { padding: 3rem 0 4rem; }
-.gallery {
-  column-count: 1;
-  column-gap: 1.5rem;
+/* ── Section nav ─────────────────────────────────────── */
+.jump {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 0.6rem;
+  margin-top: 1.75rem;
 }
+.jump a {
+  font-family: var(--font-display); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-soft); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.95rem;
+}
+.jump a:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+
+/* ── Lead image ──────────────────────────────────────── */
+.lead { padding: 2.5rem 0 0; }
+.lead figure {
+  border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+  background: var(--bg-raised);
+  box-shadow: 0 1px 2px rgba(20,22,28,0.04), 0 8px 24px rgba(20,22,28,0.05);
+}
+.lead img { width: 100%; }
+.lead figcaption { padding: 0.9rem 1.3rem 1.05rem; color: var(--ink-soft); font-size: 0.95rem; }
+
+/* ── Tier sections ───────────────────────────────────── */
+.tier { padding: 3rem 0 0.5rem; scroll-margin-top: 1rem; }
+.tier:last-of-type { padding-bottom: 3rem; }
+.tier-head { max-width: var(--max-w); margin: 0 auto 1.5rem; padding: 0 1.5rem; }
+.tier-head .tier-tag {
+  font-family: var(--font-display); font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+}
+.tier-head h2 {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.5rem;
+  letter-spacing: 0.02em; color: var(--ink); margin: 0.4rem 0 0.4rem;
+}
+.tier-head p { color: var(--ink-soft); max-width: 680px; font-size: 0.98rem; }
+.tier-head p + p { margin-top: 0.75rem; }
+.tier-more {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem;
+  color: var(--muted); font-size: 0.92rem; font-style: italic;
+}
+
+/* ── Gallery (masonry via columns) ───────────────────── */
+.gallery { column-count: 1; column-gap: 1.5rem; }
 @media (min-width: 720px) { .gallery { column-count: 2; } }
 
 .concept {
@@ -144,30 +182,18 @@ header.page-head .note {
   transform: translateY(-3px);
   box-shadow: 0 2px 4px rgba(20,22,28,0.06), 0 16px 36px rgba(20,22,28,0.10);
 }
-.concept img { width: 100%; }
+.concept img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .concept .body { padding: 1.15rem 1.3rem 1.4rem; }
 .concept .tag {
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  display: inline-block;
-  margin-bottom: 0.5rem;
+  font-family: var(--font-display); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+  display: inline-block; margin-bottom: 0.5rem;
 }
-.concept h2 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.15rem;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  margin-bottom: 0.5rem;
+.concept h3 {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
+  letter-spacing: 0.02em; color: var(--ink); margin-bottom: 0.5rem;
 }
-.concept p {
-  color: var(--ink-soft);
-  font-size: 0.96rem;
-}
+.concept p { color: var(--ink-soft); font-size: 0.96rem; }
 
 /* ── Footer ──────────────────────────────────────────── */
 footer {
@@ -194,149 +220,330 @@ footer a { color: var(--ink-soft); font-weight: 500; }
 <header class="page-head">
   <div class="container">
     <p class="kicker">Concept Explorations</p>
-    <h1>Life Aboard Aegis Station</h1>
+    <h1>Aboard Aegis Station</h1>
     <p class="lede">
-      Early concept explorations of life aboard Aegis Station. These illustrate the kinds of spaces a
-      permanent orbital community needs — how they're laid out is still open. The rings spin to about 1g
-      at the floor, so the feel inside is familiar: bright, green, and built for people.
+      The inside of the station, by place. The three habitat rings spin to about 1g at the floor, so that
+      is where people live, work and grow food. The central hub does not rotate and stays weightless, so
+      that is where the manufacturing that needs freefall goes, and where ships dock.
     </p>
     <p class="note">
-      These are visions, not blueprints. The habitat rings provide Earth-normal gravity at the floor; the
-      non-rotating central hub stays weightless — so a few of these spaces float. One quirk worth knowing:
-      bathrooms are private, but kitchens are shared — water's easy to handle at 1g, open flame isn't, so
-      cooking is centralized in communal fire-safe kitchens.
+      These are visions, not blueprints, and how the spaces are laid out is still open. One quirk worth
+      knowing: bathrooms are private, but kitchens are shared. Water is easy to handle at 1g and open
+      flame is not, so cooking is centralized in communal fire-safe galleys.
     </p>
+    <nav class="jump" aria-label="Sections">
+      <a href="#home">The ring: home</a>
+      <a href="#work">The ring: work</a>
+      <a href="#hub">The hub</a>
+      <a href="#microgravity">Made in freefall</a>
+      <a href="#cislunar-hub">The port</a>
+    </nav>
   </div>
 </header>
 
-<div class="gallery-wrap">
+<div class="lead">
+  <div class="container">
+    <figure>
+      <img src="images/aboard_promenade.jpg" alt="A tree-lined pedestrian high street inside a rotating habitat ring, with a bakery, a grocer and a wine bar, adults strolling and a dog on a lead. The street does not run to a horizon: it climbs straight ahead between planted terraces until it passes behind the daylight ceiling."/>
+      <figcaption><strong>The Promenade.</strong> Step out the door onto a high street with a bakery, a grocer and a wine bar. There is no horizon. The street climbs ahead of you with the curve of the ring until the ceiling hides it, roughly 350&nbsp;m on.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section class="tier" id="home">
+  <div class="tier-head">
+    <span class="tier-tag">The ring · home</span>
+    <h2>A neighborhood at 1g</h2>
+    <p>Homes, a park, somewhere to cook and somewhere to eat out, a clinic, a quiet hall. The ordinary parts of a town, on a floor that curves up and away in both directions.</p>
+  </div>
   <div class="container">
     <div class="gallery">
 
       <article class="concept">
-        <img src="images/interior_residence.png" alt="A private apartment inside a habitat ring — bed, desk, bookshelves, a screen-window showing the Moon, and a dog asleep in its bed."/>
+        <img src="images/interior_residence.png" alt="A private apartment inside a habitat ring — bed, desk, bookshelves, a screen-window showing the Moon, and a dog asleep in its bed." loading="lazy"/>
         <div class="body">
           <span class="tag">Somewhere to live</span>
-          <h2>Private Quarters</h2>
+          <h3>Private Quarters</h3>
           <p>A home, not a capsule. Personal quarters in a habitat ring — a real bed, a desk, shelves of books, a screen "window" to the Moon, and a place for the dog to sleep.</p>
         </div>
       </article>
 
       <article class="concept">
-        <img src="images/interior_bathroom.png" alt="A normal modern bathroom with a walk-in shower, sink, mirror, and a framed photo of the Moon."/>
+        <img src="images/interior_bathroom.png" alt="A normal modern bathroom with a walk-in shower, sink, mirror, and a framed photo of the Moon." loading="lazy"/>
         <div class="body">
           <span class="tag">An ordinary luxury</span>
-          <h2>A Real Bathroom</h2>
+          <h3>A Real Bathroom</h3>
           <p>The detail that tells you this is real: a proper shower and sink. At about 1g on the ring floor, water falls and drains the way it should — no space-toilet improvisation required.</p>
         </div>
       </article>
 
       <article class="concept">
-        <img src="images/interior_promenade.png" alt="A tree-lined residential high street inside a rotating habitat ring, lined with shops and cafés, the avenue curving steeply up and away overhead into the distance."/>
-        <div class="body">
-          <span class="tag">A neighborhood, not a corridor</span>
-          <h2>The Promenade</h2>
-          <p>Step out the door onto a tree-lined high street — a bakery, a wine bar, a grocer — with the whole neighborhood curving up and away overhead. The clearest look at what the rotating ring really does: an avenue that becomes the sky.</p>
-        </div>
-      </article>
-
-      <article class="concept">
-        <img src="images/interior_park.png" alt="A green park inside a rotating ring, the ground curving upward and away on both sides under a long daylight ceiling, with a stream and people picnicking."/>
+        <img src="images/aboard_park.jpg" alt="A green park inside a rotating habitat ring: lawns, flowering trees and a stream with a footbridge, adults picnicking, and the ground climbing straight ahead between planted terraces under a daylight ceiling." loading="lazy"/>
         <div class="body">
           <span class="tag">Somewhere to breathe</span>
-          <h2>The Park</h2>
-          <p>An open green valley that wraps overhead — the ring floor rising away on both sides beneath a full-spectrum daylight ceiling. Room to walk, picnic, and forget you're in orbit.</p>
+          <h3>The Park</h3>
+          <p>Lawns, flowering trees and a stream that runs down toward you from the rising ground ahead, under a full-spectrum daylight ceiling. Room to walk, picnic, and forget you're in orbit.</p>
         </div>
       </article>
 
       <article class="concept">
-        <img src="images/interior_galley.png" alt="A warm station restaurant and galley with communal tables, an open kitchen, and the planted ring curving up beyond the diners."/>
+        <img src="images/aboard_galley.jpg" alt="A residential lane inside a habitat ring, crossed overhead by planted footbridges. At ground level on the right, a sealed communal galley: a heavy pressure door with a viewport and a sign reading GALLEY, beside a glass wall onto cook stations under exhaust hoods where neighbours cook and eat." loading="lazy"/>
+        <div class="body">
+          <span class="tag">The shared hearth</span>
+          <h3>The Galley</h3>
+          <p>Where you cook your own. Homes have no open flame, so real cooking is centralized here: a sealed, fire-safe compartment behind a heavy pressure door and an airlock, with paired cook-and-table stations, each under its own hood, and a lounge to linger in. It is the only place on the station where open flame is allowed. Eat out at the restaurant; cook in at the galley.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/interior_galley.png" alt="A warm station restaurant and galley with communal tables, an open kitchen, and the planted ring curving up beyond the diners." loading="lazy"/>
         <div class="body">
           <span class="tag">Somewhere to gather</span>
-          <h2>Restaurant</h2>
+          <h3>Restaurant</h3>
           <p>Somewhere to gather and share a meal, the planted ring curving up beyond the tables. A food culture, not ration packs — the social heart of a community in orbit.</p>
         </div>
       </article>
 
       <article class="concept">
-        <img src="images/interior_communal_galley.png" alt="The sealed entrance to a communal galley: a heavy pressure door labeled GALLEY with a viewport, beside a large window into a warm kitchen of paired cook-and-table stations and a lounge."/>
+        <img src="images/aboard_sanctuary.jpg" alt="A quiet sanctuary of pale stone: rows of wooden benches facing a low dais with a simple lectern, a sheet of water falling down the end wall, planting along the sides, a few adults sitting in silence." loading="lazy"/>
         <div class="body">
-          <span class="tag">The shared hearth</span>
-          <h2>The Galley</h2>
-          <p>Where you cook your own. Homes have no open flame, so cooking is centralized here — a sealed, fire-safe compartment behind a heavy pressure door, with paired cook-and-table stations for each family or group and a lounge to linger in. Eat out at the restaurant; cook in at the galley.</p>
+          <span class="tag">Somewhere to reflect</span>
+          <h3>The Sanctuary</h3>
+          <p>A non-denominational hall: rows of benches facing a simple dais and lectern, a sheet of water falling down the end wall, green along the sides, daylight from above. Open to everyone, quiet by design.</p>
         </div>
       </article>
 
       <article class="concept">
-        <img src="images/interior_coriolis_pour.png" alt="A close-up of water being poured into a glass aboard a rotating habitat; the falling stream bows visibly to one side instead of dropping straight, deflected by the spin."/>
-        <div class="body">
-          <span class="tag">Physics you can see</span>
-          <h2>The Coriolis Pour</h2>
-          <p>Pour a glass of water and the spin shows itself: the falling stream bows sideways instead of dropping straight down. At a gentle ~1–2 RPM the rings feel like solid ground — but never quite hide that they're turning.</p>
-        </div>
-      </article>
-
-      <article class="concept">
-        <img src="images/interior_lab.png" alt="A bright, busy research laboratory with scientists at work, instrument racks, and sample storage."/>
-        <div class="body">
-          <span class="tag">Somewhere to work</span>
-          <h2>Research Lab</h2>
-          <p>A working research lab — bright, busy, and matter-of-fact. Science isn't industry; it's part of the life of the place — people with real work to do, and somewhere good to do it.</p>
-        </div>
-      </article>
-
-      <article class="concept">
-        <img src="images/interior_medical_collage.png" alt="A medical center aboard the station: an open exam and consult room, a dental operatory, a diagnostic imaging suite with a CT/MRI scanner, and a prepped surgical suite."/>
+        <img src="images/interior_medical_collage.png" alt="A medical center aboard the station: an open exam and consult room, a dental operatory, a diagnostic imaging suite with a CT/MRI scanner, and a prepped surgical suite." loading="lazy"/>
         <div class="body">
           <span class="tag">Somewhere to heal</span>
-          <h2>Medical Center</h2>
+          <h3>Medical Center</h3>
           <p>Real medical capability, not just a clinic — an exam and consult room, a dentist, diagnostic imaging, and a prepped surgical suite. Open and human where it can be, fully clinical where it must be.</p>
         </div>
       </article>
 
       <article class="concept">
-        <img src="images/interior_chapel.png" alt="A soaring non-denominational sanctuary rising the full height of the ring, the floor and walls sweeping upward to a daylit ceiling, water and greenery at the floor, people sitting quietly."/>
-        <div class="body">
-          <span class="tag">Somewhere to reflect</span>
-          <h2>The Sanctuary</h2>
-          <p>A non-denominational chapel that uses the whole ~40 m height of the ring — soaring a dozen storeys to a daylit ceiling, with water and green at the floor. Open to everyone, quiet by design. You even feel about 10% lighter near the top.</p>
-        </div>
-      </article>
-
-      <article class="concept">
-        <img src="images/interior_everyday_collage.png" alt="Four everyday spaces aboard the station: an open gym, a mezzanine library over the park, a market hall concourse, and a sunlit communal laundry — all opening onto the ring's greenery."/>
+        <img src="images/interior_everyday_collage.png" alt="Four everyday spaces aboard the station: an open gym, a mezzanine library over the park, a market hall concourse, and a sunlit communal laundry — all opening onto the ring's greenery." loading="lazy"/>
         <div class="body">
           <span class="tag">The ordinary stuff</span>
-          <h2>Everyday Life Aboard</h2>
+          <h3>Everyday Life Aboard</h3>
           <p>A gym, a library, a market hall, a laundry — the unglamorous things that turn a station into a town. None of it sealed in a box; all of it open to the ring's green.</p>
-        </div>
-      </article>
-
-      <article class="concept">
-        <img src="images/interior_observation_cupola.png" alt="A microgravity observation dome in the non-rotating hub, the Moon filling the glass, with people floating and plants in hanging planters."/>
-        <div class="body">
-          <span class="tag">Somewhere to look out</span>
-          <h2>Observation Cupola</h2>
-          <p>A microgravity observation dome in the station's non-rotating hub, the Moon filling the glass. The one place you float to with no purpose but to look.</p>
-        </div>
-      </article>
-
-      <article class="concept">
-        <img src="images/interior_transit_core.png" alt="The weightless central transit core, people floating between labeled docking ports for the habitat rings, with wayfinding signage."/>
-        <div class="body">
-          <span class="tag">Getting around</span>
-          <h2>Transit Core</h2>
-          <p>The weightless heart of the station, where the spinning rings meet the still central hub. Push off, glide past the ring gateways, and arrive at the next neighborhood.</p>
         </div>
       </article>
 
     </div>
   </div>
-</div>
+</section>
+
+<section class="tier" id="work">
+  <div class="tier-head">
+    <span class="tier-tag">The ring · work</span>
+    <h2>Labs, offices and farms</h2>
+    <p>Work that wants weight shares the rings with the people who do it: research and desk work in one district, and the halls that feed the station in another. Food is grown in the rings and cooked in the galleys.</p>
+  </div>
+  <div class="container">
+    <div class="gallery">
+
+      <article class="concept">
+        <img src="images/aboard_labs_offices.jpg" alt="A working district inside a habitat ring: a planted concourse between glass-fronted laboratories at ground level and offices and meeting rooms above, with enclosed skybridges and a suspended people-mover crossing overhead." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Somewhere to work</span>
+          <h3>Labs &amp; Offices</h3>
+          <p>The working district. Research labs behind glass at street level, offices, studios and meeting rooms stacked above them, skybridges crossing between the two sides and a people-mover overhead. People with real work to do, and somewhere good to do it.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_greens.jpg" alt="A vertical hydroponic farm inside a habitat ring: white growing racks many tiers high full of lettuce, herbs and tomatoes under LED light, growers harvesting into crates, a scissor lift at an upper tier, the aisle climbing ahead." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Food production</span>
+          <h3>Hydroponic Farm</h3>
+          <p>Racks of leafy greens, herbs and tomatoes many tiers high under full-spectrum light, the aisle climbing ahead with the ring floor. The fresh half of feeding a city in orbit.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_mushrooms.jpg" alt="A dim, misty mushroom farm: tiered steel racks packed with oyster, shiitake and lion's mane mushrooms on substrate blocks, growers in aprons and gloves harvesting into crates." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Food production</span>
+          <h3>Mushroom &amp; Mycoprotein Farm</h3>
+          <p>Tiered racks of mushrooms turning plant waste into high-protein food in low light — compact, fast-growing, and closing the loop. Earthy, satisfying sustenance alongside the greens.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_fermentation.jpg" alt="A precision-fermentation hall: two long rows of tall stainless fermenters with sight glasses, incubator cabinets of culture flasks in the foreground, technicians in white coats, catwalks crossing overhead." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Food production</span>
+          <h3>Precision Fermentation</h3>
+          <p>Engineered yeast in stainless fermenters churning out protein, vitamins, and oils — NASA's BioNutrients idea at city scale. A tireless nutrient factory backing up the farms with what greens and mushrooms don't supply.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/industry_algae.png" alt="An algae photobioreactor hall: long rows of tall clear tubes of glowing-green spirulina lining a straight aisle, a technician monitoring the system." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Food production</span>
+          <h3>Algae Bioreactors</h3>
+          <p>Walls of glowing spirulina and chlorella — dense protein, oils, and vitamins grown in light, doubling as air revitalization. The cheap, tireless base of the food supply: food and fresh air from the same tube.</p>
+        </div>
+      </article>
+
+    </div>
+    <p class="tier-more">Also in development: on-demand fabrication and repair, and water reclamation and recycling.</p>
+  </div>
+</section>
+
+<section class="tier" id="hub">
+  <div class="tier-head">
+    <span class="tier-tag">The hub · weightless</span>
+    <h2>Where the spin stops</h2>
+    <p>The central hub does not rotate. You float through it to get from one ring to another, and you go there to look out.</p>
+  </div>
+  <div class="container">
+    <div class="gallery">
+
+      <article class="concept">
+        <img src="images/aboard_cupola.jpg" alt="A weightless observation dome in the non-rotating hub: a bright multi-pane cupola with the cratered surface of the Moon filling the windows, adults floating in every orientation, one with a camera, and plants in sealed cylinders between the panes." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Somewhere to look out</span>
+          <h3>Observation Cupola</h3>
+          <p>A microgravity observation dome in the station's non-rotating hub, the Moon filling the glass. The one place you float to with no purpose but to look.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_transit_corridor.jpg" alt="The weightless transit corridor in the hub: a white padded tube 20 metres across, adults gliding along guide cables in every orientation, side hatches to work bays, and at the far end a bulkhead signed RING B CROSSING with four round pod hatches around a central opening." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Getting around</span>
+          <h3>Transit Corridor</h3>
+          <p>The hub is 20&nbsp;m across and runs 200&nbsp;m between one ring and the next. Push off, glide along the guide cables past the work bays, and at the far bulkhead board one of four pods that carry you across to the spinning ring.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="tier" id="microgravity">
+  <div class="tier-head">
+    <span class="tier-tag">Made in freefall</span>
+    <h2>Things you can't make on Earth</h2>
+    <p>High-value products whose quality depends on freefall: drawn, printed, melted or grown without gravity pulling them out of shape.</p>
+    <p><span id="economics"></span><strong>The trip home is downhill.</strong> Reaching lunar orbit from Earth takes roughly 13&nbsp;km/s of rocket effort — most of it spent just climbing out of Earth's gravity well. The return costs under 1&nbsp;km/s plus a heat shield: a craft leaves the Moon's shallow well almost for free, then lets Earth's atmosphere do the braking on arrival. The expensive direction is up. So products made on Aegis Station reach markets on Earth by the cheap leg — downhill, with the atmosphere braking for free — which is what turns "made in orbit" into a business rather than a demonstration.</p>
+  </div>
+  <div class="container">
+    <div class="gallery">
+
+      <article class="concept">
+        <img src="images/aboard_optical_fiber.jpg" alt="A weightless optical-fiber bay in the hub: a technician feeds a glass preform into a glowing furnace, a hair-thin fiber runs in a straight line down the module to a take-up spool, and finished spools line the wall." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Microgravity manufacturing</span>
+          <h3>ZBLAN Optical Fiber</h3>
+          <p>Fluoride-glass fiber drawn in freefall, where the absence of gravity prevents the micro-crystal defects that cloud Earth-made fiber — a dramatically lower-loss product, pulled in a dead-straight line in the hub.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_tissue.jpg" alt="A weightless bioprinting bay in the hub: transparent sterile chambers glowing pink, each holding a piece of printed tissue, with scientists in clean-room coveralls working through glove ports." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Microgravity manufacturing</span>
+          <h3>Bioprinting Bay</h3>
+          <p>Printing tissue and organoids that would sag and collapse under their own weight on Earth, but hold their three-dimensional shape freely in zero gravity. Frontier medical manufacturing.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_cultivated_meat.jpg" alt="A weightless cultivated-meat bay in the hub: marbled cuts of meat taking shape inside transparent chambers, one technician at a chamber and another floating free with a tablet, a sealed tray of finished cuts drifting on a tether." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Microgravity manufacturing</span>
+          <h3>Cultivated Meat</h3>
+          <p>The hard part of a cultivated steak is structure — on Earth, thick tissue sags and collapses under its own weight before it sets. In freefall it holds its shape, so cells self-assemble into real texture and marbling. (Cultivated beef has already been grown in orbit.)</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_foundry.jpg" alt="A weightless foundry bay in the hub: a glowing sphere of molten metal floating between induction coils behind a thick viewport, technicians at the controls, trays of polished metal spheres and ingots nearby." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Microgravity manufacturing</span>
+          <h3>Levitation Foundry</h3>
+          <p>Metal melted while floating free — no crucible to touch it or contaminate it. In freefall, containerless melting yields perfect spheres, metallic glasses, and alloys of metals that refuse to mix under gravity.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_pharma_crystals.jpg" alt="A weightless pharmaceutical laboratory bay in the hub: walls of small crystallization cells, a scientist at an automated microscope whose screen shows a single faceted crystal, another holding a tray of cells up to the light." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Microgravity manufacturing</span>
+          <h3>Pharmaceutical Crystals</h3>
+          <p>Protein and drug crystals grow larger and more uniform in freefall, with no convection or settling to disturb them. Better crystals give clearer structures for drug design and purer, more stable formulations. (Crystals like these have already been grown in orbit.)</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/aboard_semiconductor_crystals.jpg" alt="A weightless semiconductor bay in the hub: a row of crystal-growth furnaces with a glowing molten zone visible in each, technicians in clean-room suits, finished crystal ingots and cassettes of polished wafers in the foreground." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Microgravity manufacturing</span>
+          <h3>Semiconductor Crystals</h3>
+          <p>Semiconductor and scintillator crystals grown from a floating molten zone, with no crucible touching the melt and no buoyancy-driven convection stirring it. The aim is fewer defects in the wafers cut from them.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="tier" id="cislunar-hub">
+  <div class="tier-head">
+    <span class="tier-tag">The port</span>
+    <h2>Native to lunar orbit</h2>
+    <p>Industries that exist <em>because</em> the station sits where it does — downstream of lunar water, upstream of everything cislunar.</p>
+  </div>
+  <div class="container">
+    <div class="gallery">
+
+      <article class="concept">
+        <img src="images/industry_assembly.png" alt="A large in-space assembly bay where a habitat ring segment is built up from lattice components by robotic arms, technicians on work platforms." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Build it here</span>
+          <h3>In-Space Assembly</h3>
+          <p>Assembling structures too large to launch from Earth — trusses, antennas, the next habitat ring — from components handled by robotic arms and free-flying work-pods in the hub. We don't ship the station up; we build it here.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/industry_propellant.png" alt="A microgravity propellant plant with large spherical LOX and cylindrical LH2 cryogenic tanks fed by electrolysis units, a lunar water tanker docked through a port." loading="lazy"/>
+        <div class="body">
+          <span class="tag">Fuel from lunar water</span>
+          <h3>Propellant Production</h3>
+          <p>Electrolyzing lunar water into oxygen and hydrogen and storing it cryogenically — turning the tanker fleet's deliveries into propellant. The gas station for cislunar space, feeding the depot and everything that moves through lunar orbit.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/industry_logistics.png" alt="A pressurized cargo and port bay with standardized cargo modules and water cartridges handled by robotic systems, a docked hauler visible through a large port." loading="lazy"/>
+        <div class="body">
+          <span class="tag">The transshipment hub</span>
+          <h3>Logistics &amp; Port</h3>
+          <p>Cargo modules, water cartridges, and fuel drums moving through the station's docking ports under robotic handling — the transshipment heart of a cislunar trade route, where everything bound for the Moon or beyond changes hands.</p>
+        </div>
+      </article>
+
+      <article class="concept">
+        <img src="images/industry_dock.png" alt="A spacecraft servicing dry dock in the hub: a lunar tanker held in a cradle of gantries and robotic arms, crew servicing it, the Moon visible through a window set in a large closed bay door." loading="lazy"/>
+        <div class="body">
+          <span class="tag">The home port</span>
+          <h3>Servicing Dry Dock</h3>
+          <p>Where the cislunar fleet is kept running — tankers, haulers, and tugs inspected, refueled, and refurbished between runs. Not building new structure like the assembly bay, but keeping the existing fleet alive, with the Moon in the window.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="container">
-    <p class="pair-link"><a href="industry.html">The working side: Work Aboard Aegis Station →</a></p>
     <p><a href="index.html">← Back to Aegis Station</a></p>
     <p>&copy; 2026 Aegis Station Infrastructure LLC</p>
   </div>
