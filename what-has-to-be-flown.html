@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Has to Be Flown — Aegis Station</title>
+<meta name="description" content="The Moon&rsquo;s deep ice, if it exists, lies below everything flown so far. What has to be sent to find it, prove it, and produce from it, in the order that settles the most the soonest.">
+<meta property="og:title" content="What Has to Be Flown — Aegis Station">
+<meta property="og:description" content="The Moon&rsquo;s deep ice, if it exists, lies below everything flown so far. What has to be sent to find it, prove it, and produce from it, in the order that settles the most the soonest.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aegisstation.com/what-has-to-be-flown.html">
+<meta property="og:image" content="https://aegisstation.com/images/moon-water-crater-rim.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e15;
+    --bg-panel:  #0e141d;
+    --ink:       #d9e1ea;
+    --ink-dim:   #8a94a3;
+    --water:     #6fb6d8;
+    --water-deep:#3f7f9e;
+    --hair:      rgba(217, 225, 234, 0.12);
+    --hair-soft: rgba(217, 225, 234, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 1.14rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--water); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---- Masthead strip ---- */
+  .masthead {
+    border-bottom: 1px solid var(--hair);
+    background: rgba(10, 14, 21, 0.9);
+  }
+  .masthead .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 3.4rem;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand a { color: var(--ink); }
+  .brand a:hover { color: var(--water); }
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Hero ---- */
+  header.hero {
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(63, 127, 158, 0.16), transparent 60%),
+      var(--bg);
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  header.hero .wrap { padding-top: 5rem; padding-bottom: 3.2rem; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--water); margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: #eef3f8;
+  }
+  .dek {
+    margin-top: 1.6rem;
+    font-size: 1.2rem; line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 34rem;
+  }
+  .dek strong { color: var(--ink); font-weight: 500; }
+
+  /* ---- Body ---- */
+  main .wrap { padding-top: 3.5rem; padding-bottom: 2rem; }
+
+  main p { margin-bottom: 1.5rem; }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em;
+    color: #eef3f8;
+    margin: 3.2rem 0 1.3rem;
+    padding-top: 0.4rem;
+  }
+  h2 .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; font-weight: 400;
+    color: var(--water-deep);
+    letter-spacing: 0.1em;
+    margin-right: 0.8rem;
+    vertical-align: 0.28em;
+  }
+
+  em { color: var(--ink); font-style: italic; }
+
+  .pull {
+    margin: 3rem 0;
+    padding: 1.6rem 0 1.6rem 1.6rem;
+    border-left: 2px solid var(--water);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: 1.55rem; line-height: 1.35; letter-spacing: -0.01em;
+    color: #eef3f8;
+  }
+
+  ol.recs {
+    margin: 0 0 1.8rem 1.4rem;
+    padding: 0;
+  }
+  ol.recs li {
+    margin-bottom: 0.9rem;
+    padding-left: 0.3rem;
+  }
+  ol.recs li strong { color: #eef3f8; font-weight: 500; }
+
+  .note {
+    margin-top: 2.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--hair-soft);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem; line-height: 1.7; letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    margin-top: 3rem;
+    border-top: 1px solid var(--hair);
+    background: var(--bg-panel);
+  }
+  footer .wrap { padding-top: 2.4rem; padding-bottom: 4rem; }
+  .sig {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink); font-size: 0.98rem; font-weight: 500;
+  }
+  .sig span { color: var(--ink-dim); font-weight: 400; }
+  .backrow {
+    margin-top: 1.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; gap: 1.4rem; flex-wrap: wrap;
+  }
+  .backrow a { color: var(--ink-dim); }
+  .backrow a:hover { color: var(--water); }
+
+  @media (max-width: 600px) {
+    body { font-size: 1.06rem; }
+    header.hero .wrap { padding-top: 3.5rem; padding-bottom: 2.4rem; }
+    .pull { font-size: 1.3rem; }
+    h2 .num { display: block; margin: 0 0 0.3rem; }
+  }
+
+  table.flows {
+    width: 100%; border-collapse: collapse;
+    margin: 1.6rem 0 2.2rem;
+    font-size: 0.93rem; line-height: 1.5;
+  }
+  table.flows th, table.flows td {
+    text-align: left; vertical-align: top;
+    padding: 0.7rem 0.8rem 0.7rem 0;
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  table.flows th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-dim); font-weight: 400;
+    border-bottom: 1px solid var(--hair);
+  }
+  table.flows td:first-child { color: #eef3f8; font-weight: 500; white-space: nowrap; }
+  table.flows td:last-child { color: var(--ink-dim); font-size: 0.86rem; }
+  @media (max-width: 600px) {
+    table.flows, table.flows thead, table.flows tbody, table.flows tr, table.flows th, table.flows td { display: block; }
+    table.flows thead { display: none; }
+    table.flows tr { padding: 0.9rem 0; border-bottom: 1px solid var(--hair-soft); }
+    table.flows td { border: 0; padding: 0.2rem 0; }
+    table.flows td:first-child { white-space: normal; }
+  }
+  ol.recs li a, p.note a { color: var(--water); }
+  .wrap-wide { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+  figure.art { margin: 0; }
+  main figure.art { margin: 2.6rem 0 3rem; }
+  .hero-art { border-bottom: 1px solid var(--hair-soft); padding: 3rem 0; background: var(--bg); }
+  figure.art img, figure.art svg {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--hair-soft);
+    border-radius: 4px;
+  }
+  figure.art figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Demo figure ---- */
+  figure.demo { margin: 2.6rem 0 3rem; }
+  figure.demo canvas {
+    display: block; width: 100%;
+    background: #080c12;
+    border: 1px solid var(--hair-soft); border-radius: 4px;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem;
+    margin-top: 0.8rem;
+  }
+  .controls button {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); background: var(--bg-panel);
+    border: 1px solid var(--hair); border-radius: 3px;
+    padding: 0.55rem 0.9rem; cursor: pointer;
+  }
+  .controls button:hover { border-color: var(--water); color: #fff; }
+  .controls label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.06em; color: var(--ink-dim);
+    display: flex; flex-direction: column; gap: 0.3rem; flex: 1 1 16rem;
+  }
+  .controls input[type=range] { width: 100%; accent-color: var(--water); }
+  .controls label b { color: var(--ink); font-weight: 500; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem;
+    letter-spacing: 0.04em; color: var(--ink-dim);
+  }
+  .stats b { color: var(--ink); font-weight: 500; }
+  .status {
+    margin-top: 0.8rem; min-height: 3.2em;
+    font-size: 0.98rem; line-height: 1.55; color: var(--ink);
+  }
+  figure.demo figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    line-height: 1.6; letter-spacing: 0.06em; color: var(--ink-dim);
+  }
+  .controls button[aria-pressed="true"] { border-color: var(--water); color: #fff; background: rgba(111, 182, 216, 0.14); }
+  .controls button:disabled { opacity: 0.4; cursor: default; }
+  .controls .group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Aegis Station</a></div>
+    <div class="kicker">Strategic Note</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Lunar Water</div>
+    <h1>What Has to Be Flown</h1>
+    <p class="dek">The Moon&rsquo;s deep ice, if it exists, lies below everything flown so far. <strong>Five things have to be sent to find it, prove it, and produce from it.</strong> This note sets them in the order that settles the most the soonest.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p>Two earlier pages lead here. <a href="where-the-moons-water-came-from.html">Where the Moon&rsquo;s Water Came From</a> sets out four proposed sources and argues for none of them. <a href="waterlogistics.html#extraction">Lunar Water Logistics</a> states what this program needs: about 14 million tonnes of water over four and a half years, which closes at a plausible scale only on a concentrated deposit of about 15 million cubic meters of ice.</p>
+
+    <p>This site has an interest and should say so. The program needs that deposit to exist, and of the four sources, the one that would most plainly supply it is the oldest: frost from the Moon&rsquo;s own eruptions, buried under everything since. That is a possibility, not a finding. This note is about what would turn it into a finding or rule it out.</p>
+
+    <h2><span class="num">01</span>Why the old ice is the one to look for</h2>
+
+    <p>The dark plains on the near side of the Moon are lava. Nobody disputes that the eruptions happened. The model that turns them into polar ice follows 50,000 eruptions between 4 and 2 billion years ago, one about every 22,000 years at the peak. A typical eruption raises a thin atmosphere that lasts about 2,500 years, and while it lasts, water vapor freezes out at the poles. Over the whole period the model puts 8.2 &times; 10<sup>15</sup> kg of ice in the polar regions, in deposits up to several hundred meters thick (Wilcoski, Hayne and Landis 2022).</p>
+
+    <p>Divide that total by the number of eruptions and the average eruption leaves on the order of 160 million tonnes at the poles. The whole requirement of this program is less than a tenth of that. The division is this note&rsquo;s arithmetic, not the paper&rsquo;s, and it is a statement about what a model accumulated, not about what is in the ground today.</p>
+
+    <p>Three objections stand, and the origins note gives them in full. The atmospheres may have been too thin to carry much water (Head et al. 2020). Most eruptions came before most of the permanent shadow existed, so the frost had to be buried before it was lost (Sch&ouml;rghofer and Rufu 2023). And the one sample of polar ground, the top few meters at one young crater, does not look volcanic (Mandt et al. 2022).</p>
+
+    <p>One observation says where to look. The hydrogen at the two poles is displaced from the present poles by equal amounts in opposite directions, as if it had been laid down around an earlier spin axis, and the authors attribute the shift to the same volcanic province that made the near-side plains (Siegler et al. 2016). If old ice survives, the first place to look is old ground around the earlier pole, and not only the coldest craters of today.</p>
+
+    <h2><span class="num">02</span>What is already on the way</h2>
+
+    <p>China&rsquo;s Chang&rsquo;e-7 carries a seismograph and a small flying probe meant to enter a shadowed crater, and is now expected to launch in 2027. A seismic station is planned for deployment by Artemis astronauts, potentially in 2028. NASA&rsquo;s VIPER rover, with a one-meter drill, has a ride to the south polar region targeted for late 2027, subject to a decision NASA has not yet made.</p>
+
+    <p>Each of these is worth having. None is a survey of a deposit. A single seismometer listens from one place, and a one-meter drill reads the ground that orbiters already read. The proposed deposits lie tens to hundreds of meters down.</p>
+
+    <h2><span class="num">03</span>First: look again at what exists</h2>
+
+    <p>The first step needs no launch. The Moon&rsquo;s gravity field, its surface temperatures, its topography, and its near-surface hydrogen have all been mapped from orbit. None of those maps was made to find buried ice around the earlier pole, and none will settle it. Read together over that ground, they narrow where the first survey should go. Ice is about half the density of rock, so a thick enough body is a gravity low. The same low could be porous rock, which is why this step chooses a site and does not make a claim.</p>
+
+    <h2><span class="num">04</span>A geophysics traverse</h2>
+
+    <p>This is the flight that matters most, because every later decision waits on it. On Earth a buried resource is found by sending sound into the ground and timing what returns. Ice stiffens soil, and sound crosses stiff ground two to three times faster than dry soil (Lisabeth, Schmerr and Siegler 2026). A seismic line sees a buried ice body and its thickness. Apollo astronauts ran small versions of this on three missions.</p>
+
+    <figure class="art">
+      <svg viewBox="0 0 720 440" role="img" aria-label="Schematic cross-section comparing how deep each prospecting method reaches: orbital sensing to about one meter, ground radar fading with depth, drilling to meters, and active-source seismic reaching through a concentrated deposit at tens to one hundred meters." xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="dgFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f0e1aa"/><stop offset="0.45" stop-color="#f0e1aa" stop-opacity="0.75"/><stop offset="1" stop-color="#f0e1aa" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="720" height="440" fill="#080c12"/>
+        <rect x="70" y="90" width="630" height="56" fill="#4b5059"/>
+        <rect x="70" y="146" width="630" height="123" fill="#434851"/>
+        <rect x="70" y="269" width="630" height="141" fill="#3b4048"/>
+        <ellipse cx="560" cy="326" rx="124" ry="42" fill="rgba(169,211,232,0.22)" stroke="#a9d3e8" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <rect x="128" y="90" width="14" height="21" fill="#f0e1aa"/>
+        <rect x="251" y="90" width="14" height="118" fill="url(#dgFade)"/>
+        <rect x="365" y="90" width="14" height="56" fill="#f0e1aa"/>
+        <rect x="478" y="90" width="14" height="298" fill="#6fb6d8"/>
+        <path d="M485 388 V402 M479 396 L485 403 L491 396" fill="none" stroke="#6fb6d8" stroke-width="2"/>
+        <line x1="70" y1="90" x2="700" y2="90" stroke="rgba(217,225,234,0.45)"/>
+        <line x1="70" y1="90" x2="70" y2="410" stroke="rgba(217,225,234,0.25)"/>
+        <g stroke="rgba(217,225,234,0.25)">
+          <line x1="64" y1="90" x2="70" y2="90"/><line x1="64" y1="111" x2="70" y2="111"/><line x1="64" y1="202" x2="70" y2="202"/><line x1="64" y1="269" x2="70" y2="269"/><line x1="64" y1="373" x2="70" y2="373"/>
+        </g>
+        <path d="M664 154 H670 V262 H664" fill="none" stroke="#d9e1ea" stroke-width="1.2"/>
+        <g font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="0.6">
+          <g fill="#8a94a3" text-anchor="end">
+            <text x="58" y="94">0</text><text x="58" y="115">1 M</text><text x="58" y="206">10 M</text><text x="58" y="273">30 M</text><text x="58" y="377">100 M</text>
+          </g>
+          <text transform="translate(16 250) rotate(-90)" text-anchor="middle" fill="#8a94a3">DEPTH, COMPRESSED SCALE</text>
+          <g fill="#d9e1ea" text-anchor="middle">
+            <text x="135" y="46">ORBITAL SENSING</text>
+            <text x="258" y="46">GROUND RADAR</text>
+            <text x="372" y="46">DRILLING</text>
+            <text x="485" y="46">ACTIVE SEISMIC</text>
+          </g>
+          <g fill="#8a94a3" text-anchor="middle" font-size="10">
+            <text x="135" y="62">NEUTRON, SPECTRAL</text>
+            <text x="258" y="62">DEPENDS ON GROUND</text>
+            <text x="372" y="62">ONE POINT</text>
+            <text x="485" y="62">GROWS WITH SURVEY</text>
+            <text x="676" y="82" text-anchor="end">SURFACE</text>
+          </g>
+          <g fill="#d9e1ea" font-size="10">
+            <text x="135" y="128" text-anchor="middle">ABOUT 1 M</text>
+            <text x="258" y="226" text-anchor="middle">FADES WITH DEPTH</text>
+            <text x="372" y="164" text-anchor="middle">METERS,</text>
+            <text x="372" y="178" text-anchor="middle">COSTLY PER METER</text>
+            <text x="468" y="394" text-anchor="end">REACH GROWS WITH SOURCE</text>
+            <text x="468" y="407" text-anchor="end">ENERGY AND LINE LENGTH</text>
+            <text transform="translate(686 208) rotate(90)" text-anchor="middle">THE DEPTH GAP</text>
+          </g>
+          <text x="584" y="323" text-anchor="middle" fill="#ffffff">CONCENTRATED DEPOSIT</text>
+          <text x="584" y="339" text-anchor="middle" fill="#a9d3e8" font-size="10">IF PRESENT</text>
+        </g>
+      </svg>
+      <figcaption>How deep each method reaches. Seismic is the one whose reach grows with the size of the survey. Schematic, not to scale.</figcaption>
+    </figure>
+
+  <figure class="demo">
+    <canvas id="cSeis" role="img" aria-label="Animation of a seismic line. A rover strikes the ground and a row of receivers along the surface records when the sound arrives. Over a buried ice-bearing layer the far receivers hear it early and the plot of arrival times bends. Over dry ground the arrival times stay on one straight line."></canvas>
+    <div class="controls">
+      <div class="group" role="group" aria-label="What is under the line">
+        <button id="seisIce">Buried ice</button>
+        <button id="seisDry">Dry ground</button>
+      </div>
+      <button id="seisGo">Fire again</button>
+    </div>
+    <div class="status" id="seisMsg"></div>
+    <figcaption>A source, a line of receivers, and the time the sound takes to reach each one. Switch the ground beneath the line to see both outcomes. Speeds and depths are drawn to be legible, not to scale. Illustration, not a simulation.</figcaption>
+  </figure>
+
+    <p>What the traverse has to do:</p>
+
+    <ol class="recs">
+      <li><strong>Reach hundreds of meters.</strong> A source that can be fired repeatedly, and a line of receivers long enough to see that deep.</li>
+      <li><strong>Resolve a body the size the program needs.</strong> Fifteen million cubic meters is, for example, a layer ten meters thick under a square 1.2 kilometers on a side.</li>
+      <li><strong>Measure gravity along the same line.</strong> A hundred meters of ice in place of rock changes surface gravity by a few parts in a hundred thousand, well within a field gravimeter. Two independent methods that agree are a result. One alone is an anomaly.</li>
+      <li><strong>Carry ground radar, and not rely on it.</strong> Ice and dry soil look nearly alike to radar. It maps the layering above the ice better than the ice.</li>
+      <li><strong>Cover kilometers, in and out of permanent shadow.</strong> A deposit is a shape, and a shape takes a line across it.</li>
+    </ol>
+
+  <figure class="demo">
+    <canvas id="cGrav" role="img" aria-label="Animation of a rover carrying a gravimeter along a line. Over a buried layer of ice the gravity trace dips, more deeply for a thicker layer. Over a body of porous rock it dips the same way. Over dry ground it stays flat."></canvas>
+    <div class="controls">
+      <div class="group" role="group" aria-label="What is under the line">
+        <button id="gravIce">Buried ice</button>
+        <button id="gravRock">Porous rock</button>
+        <button id="gravDry">Dry ground</button>
+      </div>
+      <label><span>Layer thickness: <b id="gravTv"></b></span>
+        <input type="range" id="gravT" min="10" max="100" step="5" value="60" aria-label="Thickness of the buried layer, from 10 to 100 meters">
+      </label>
+    </div>
+    <div class="stats"><span>Dip at the center <b id="gravDip"></b></span></div>
+    <div class="status" id="gravMsg"></div>
+    <figcaption>Gravity measured along the same line. The size of the dip is this note&rsquo;s estimate for ice in place of rock under a wide layer, as a share of lunar surface gravity. The vertical scale is exaggerated. Illustration, not a simulation.</figcaption>
+  </figure>
+
+    <p>The capability is defined on this site as <a href="subsurface-ice-deposit-assessment.html">Subsurface Ice Deposit Assessment</a>, and <a href="wok.html">WOK</a> is a small rover of that class.</p>
+
+    <h2><span class="num">05</span>Stations that stay</h2>
+
+    <p>A traverse fires its own source and moves on. A station that stays for years listens to moonquakes and meteoroid impacts, which are larger sources than anything a rover carries and reach deeper. Two or three stations near the pole, running at once, locate what they hear and see the structure between them. No seismometer has ever operated near a lunar pole.</p>
+
+    <h2><span class="num">06</span>A hole</h2>
+
+    <p>A survey gives a shape. Calling it a reserve takes a hole: the grade, the thickness, what lies above it, and what is frozen in with the water. The deepest hole made on the Moon is the Apollo 17 core, a little under three meters.</p>
+
+    <p>The first deep hole does not have to reach the old ice to be worth flying. Ten to thirty meters passes through the dry, churned mantle and into the depth where the impact models predict broken ice layers (Cannon et al. 2020; Tai Udovicic et al. 2023). That tests the second source directly and proves the drill for the next one.</p>
+
+    <p>The hole that settles the volcanic question is the one that reaches the old layer and measures what it is made of. Three things would mark it. It lies beneath the impact layers. It is old. And it carries what volcanic gas carries: sulfur above all, with the chlorine, fluorine, and zinc that coat the volcanic glass beads brought back by Apollo. Hydrogen isotopes separate solar-wind water and cometary water from the rest. They may not separate the Moon&rsquo;s own water from an asteroid&rsquo;s, which is why the hole has to measure composition and position, and not isotopes alone.</p>
+
+  <figure class="demo">
+    <canvas id="cHole" role="img" aria-label="Animation of a drill descending through dry soil, broken layers of impact ice, and dry ejecta, with a log beside it that records how much ice and how much sulfur the core holds at each depth. In one case the drill then enters thick ice that carries sulfur. In the other it finds dry ground to the bottom."></canvas>
+    <div class="controls">
+      <div class="group" role="group" aria-label="What lies at depth">
+        <button id="holeIce">Old ice below</button>
+        <button id="holeDry">No old ice</button>
+      </div>
+      <button id="holeGo">Drill again</button>
+    </div>
+    <div class="status" id="holeMsg"></div>
+    <figcaption>A hole and the log of its core. The layers above the old ice follow the impact models and are themselves unobserved. Depths are not to scale. Illustration, not a simulation.</figcaption>
+  </figure>
+
+    <h2><span class="num">07</span>A production test</h2>
+
+    <p>Finding ice does not show it can be produced. The method to prove is a heated well: a cased hole into the ice, heat sent down, and vapor collected at the surface. One well, run for months, gives the three numbers nobody has: how much water comes up per day, how much power it takes, and how much of the vapor is caught. The number of wells in a field, and the size of the plant, follow from those.</p>
+
+  <figure class="demo">
+    <canvas id="cWell" role="img" aria-label="Animation of one heated well. Power at the surface sends heat down a cased hole into buried ice. A cavity grows around the heater as the ice turns to vapor. The vapor rises up the casing and freezes onto a cold plate at the surface. Some freezes onto the casing on the way up and some escapes at the wellhead."></canvas>
+    <div class="controls">
+      <button id="wellGo">Run again</button>
+    </div>
+    <div class="stats">
+      <span>Day <b id="wDay">0</b></span>
+      <span>Vapor raised <b id="wUp">0</b></span>
+      <span>Caught <b id="wCaught">0</b></span>
+      <span>Frozen in the well <b id="wFrozen">0</b></span>
+      <span>Escaped <b id="wLost">0</b></span>
+    </div>
+    <div class="status" id="wellMsg"></div>
+    <figcaption>One well into the ice. The shares caught and lost here are invented for the drawing. Measuring them is the purpose of the test. Illustration, not a simulation.</figcaption>
+  </figure>
+
+    <h2><span class="num">08</span>What has to go with them</h2>
+
+    <ol class="recs">
+      <li><strong>Power in the dark.</strong> Kilowatts for a survey and tens of kilowatts for a drill, on a crater floor that never sees the Sun. That is a small reactor, or a cable from a sunlit rim.</li>
+      <li><strong>A relay.</strong> A crater floor near the pole has no line of sight to Earth.</li>
+      <li><strong>Machinery proven at 40 K.</strong> Lubricants, seals, batteries, and cables all have to work at the temperature of the ground they are sent to.</li>
+      <li><strong>A cold chamber on Earth, now.</strong> Terrestrial drilling depends on a fluid to cool the bit and lift the cuttings. At 40 K in vacuum there is none, and a warm bit in ice that cold melts it and freezes in. That can be learned in a vacuum chamber with icy simulant before anything flies.</li>
+    </ol>
+
+    <h2><span class="num">09</span>The order, and what each step decides</h2>
+
+    <table class="flows">
+      <thead>
+        <tr><th>Step</th><th>What it answers</th><th>What waits on it</th><th>Standing</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Existing data</td><td>Where to send the first survey.</td><td>Site selection.</td><td>No launch needed.</td></tr>
+        <tr><td>Geophysics traverse</td><td>Whether a buried body exists, how deep, how thick.</td><td>Everything below.</td><td>Not flown. Small versions flew on Apollo.</td></tr>
+        <tr><td>Seismic stations</td><td>Structure deeper and wider than a traverse sees.</td><td>The extent of a body once found.</td><td>One station planned. None flown near a pole.</td></tr>
+        <tr><td>Deep hole</td><td>Grade, composition, and origin.</td><td>The reserve, and the purification plant.</td><td>Deepest to date is under three meters.</td></tr>
+        <tr><td>Production test</td><td>Water per day, per well, per kilowatt.</td><td>The size of the well field and its power.</td><td>Not flown.</td></tr>
+      </tbody>
+    </table>
+
+  <figure class="demo">
+    <canvas id="cOrder" role="img" aria-label="A cross-section of polar ground that begins unknown and is filled in one step at a time: existing orbital data, a geophysics traverse, seismic stations, a deep hole, and a production test. It can be stepped through for ground that holds a deposit and for ground that does not."></canvas>
+    <div class="controls">
+      <div class="group" role="group" aria-label="What the ground holds">
+        <button id="ordIce">A deposit is there</button>
+        <button id="ordDry">Nothing is there</button>
+      </div>
+      <div class="group">
+        <button id="ordPrev">Back</button>
+        <button id="ordNext">Next step</button>
+      </div>
+    </div>
+    <div class="stats"><span>Step <b id="ordStep"></b></span><span><b id="ordName"></b></span></div>
+    <div class="status" id="ordMsg"></div>
+    <figcaption>The same ground after each step, for both outcomes. Dashed lines are what a survey infers. Full color is what a hole has touched. Not to scale. Illustration, not a simulation.</figcaption>
+  </figure>
+
+    <p>If only one of these could be sent, it should be the traverse. It is the smallest flight that can end the uncertainty in either direction. If it finds a body, the drill has a target and the program has a site. If it crosses the oldest polar ground and finds none, the volcanic deposit is in serious doubt, and the program&rsquo;s requirement falls on the broken impact layers or does not close.</p>
+
+    <p class="note">Why this is on this site: the Aegis Station program gates on lunar water at industrial scale. It is waiting for a concentrated deposit to be shown, and this is what showing it takes.</p>
+
+    <p class="note">Sources. Model figures are as given in each paper&rsquo;s abstract or its authors&rsquo; published summaries. Mission dates are as announced and may move.<br><br>
+    Wilcoski, Hayne and Landis 2022, <a href="https://doi.org/10.3847/PSJ/ac649c">Planetary Science Journal</a>.
+    Head et al. 2020, <a href="https://doi.org/10.1029/2020GL089509">Geophysical Research Letters</a>.
+    Siegler et al. 2016, <a href="https://doi.org/10.1038/nature17166">Nature</a>.
+    Sch&ouml;rghofer and Rufu 2023, <a href="https://doi.org/10.1126/sciadv.adh4302">Science Advances</a>.
+    Mandt et al. 2022, <a href="https://doi.org/10.1038/s41467-022-28289-6">Nature Communications</a>.
+    Cannon, Deutsch, Head and Britt 2020, <a href="https://doi.org/10.1029/2020GL088920">Geophysical Research Letters</a>.
+    Tai Udovicic et al. 2023, <a href="https://doi.org/10.1029/2022JE007567">JGR Planets</a>.
+    Lisabeth, Schmerr and Siegler 2026, <a href="https://doi.org/10.1126/sciadv.adz7220">Science Advances</a>.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">A.S. <span>&mdash; Principal Architect, Aegis Station</span></div>
+    <div class="backrow">
+      <a href="index.html">&larr; Home</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const TAU = Math.PI * 2, PI = Math.PI;
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MONO = "'IBM Plex Mono', monospace";
+  const $ = id => document.getElementById(id);
+  const setText = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
+  const clamp = v => Math.max(0, Math.min(1, v));
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function makeCanvas(id, aspectWide, aspectNarrow) {
+    const c = $(id), ctx = c.getContext('2d');
+    const o = { c, ctx, W: 0, H: 0, visible: false };
+    o.fit = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = c.clientWidth || 600;
+      const H = Math.round(W * (W < 560 ? aspectNarrow : aspectWide));
+      c.style.height = H + 'px';
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      o.W = W; o.H = H;
+    };
+    o.fit();
+    addEventListener('resize', o.fit);
+    return o;
+  }
+
+  function label(ctx, text, x, y, align, color) {
+    ctx.font = '10px ' + MONO;
+    ctx.textAlign = align || 'left';
+    ctx.fillStyle = color || 'rgba(138,148,163,0.9)';
+    ctx.fillText(text.toUpperCase(), x, y);
+  }
+  function tag(ctx, text, x, y, color, align) {
+    ctx.font = '10px ' + MONO;
+    const s = text.toUpperCase(), w = ctx.measureText(s).width;
+    const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+    ctx.fillStyle = 'rgba(8,12,18,0.78)'; ctx.fillRect(x0 - 5, y - 11, w + 10, 15);
+    ctx.textAlign = 'left'; ctx.fillStyle = color || '#d9e1ea'; ctx.fillText(s, x0, y);
+  }
+  // A set of buttons of which one is pressed.
+  function choice(pairs, onPick) {
+    const set = v => { for (const [id, val] of pairs) $(id).setAttribute('aria-pressed', String(val === v)); };
+    for (const [id, val] of pairs) $(id).onclick = () => { set(val); onPick(val); };
+    set(pairs[0][1]);
+  }
+  function rover(ctx, x, y) {
+    ctx.fillStyle = '#d9e1ea'; ctx.fillRect(x - 11, y - 13, 22, 7);
+    ctx.fillRect(x - 1, y - 21, 2, 8); ctx.fillRect(x - 4, y - 23, 8, 3);
+    ctx.fillStyle = '#8a94a3';
+    for (const dx of [-7, 7]) { ctx.beginPath(); ctx.arc(x + dx, y - 4, 4, 0, TAU); ctx.fill(); }
+  }
+  function strataLines(ctx, lines, x0, x1, yTop, yBot) {
+    ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = 1;
+    for (const [f, p0] of lines) {
+      const y = yTop + (yBot - yTop) * f;
+      ctx.beginPath();
+      for (let x = x0; x <= x1; x += 12) { const yy = y + Math.sin(x * 0.03 + p0) * 2.5; if (x > x0) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); }
+      ctx.stroke();
+    }
+  }
+  const ICE = '#a9d3e8', SOIL = '#4b5059', SOIL2 = '#434851', EJECTA = '#3b4048', DEEP = '#14171d', GOLD = '#f0e1aa', SULFUR = '#e0c45a';
+  const demos = [];
+
+  /* ================= A. Seismic line ================= */
+  (() => {
+    const cv = makeCanvas('cSeis', 0.68, 1.2), msg = $('seisMsg');
+    const N = 12, K = 2.5, sinc = 1 / K, cosc = Math.sqrt(1 - sinc * sinc), END = 9;
+    const lines = (() => { const r = rng(5); return Array.from({ length: 5 }, () => [r(), r() * TAU]); })();
+    let ice = true, t = REDUCE ? END : 0;
+    choice([['seisIce', true], ['seisDry', false]], v => { ice = v; t = REDUCE ? END : 0; });
+    $('seisGo').onclick = () => { t = 0; };
+    const geom = () => {
+      const { W, H } = cv, yS = H * 0.52, x0 = W * 0.09, x1 = W * 0.95, L = x1 - x0;
+      return { yS, yB: H, x0, x1, L, d: L * 0.105, v1: L / 5.2, v2: K * L / 5.2, pT: 26, pB: yS - 44 };
+    };
+    const tDir = (x, q) => x / q.v1, tRef = (x, q) => x / q.v2 + 2 * q.d * cosc / q.v1;
+    const tFirst = (x, q) => ice ? Math.min(tDir(x, q), tRef(x, q)) : tDir(x, q);
+    const update = dt => {
+      t += dt; if (!REDUCE && t > END + 2.5) t = 0;
+      setText(msg, t < 5.6
+        ? (ice ? 'The source strikes. Sound spreads through the dry soil, and faster along the stiff layer beneath it.'
+               : 'The source strikes. Sound spreads through dry soil at one speed.')
+        : (ice ? 'The far receivers hear the sound early. The arrival times bend, and where they bend gives the depth of the fast layer.'
+               : 'Every receiver hears the sound when dry ground says it should. The times stay on one line: no fast layer within reach of this survey.'));
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv, q = geom(), xs = q.x0, yI = q.yS + q.d, yJ = yI + (H - yI) * 0.62;
+      ctx.clearRect(0, 0, W, H);
+      // ground
+      ctx.fillStyle = SOIL; ctx.fillRect(0, q.yS, W, q.d);
+      ctx.fillStyle = '#3f444c'; ctx.fillRect(0, yI, W, H - yI);
+      if (ice) { ctx.fillStyle = ICE; ctx.fillRect(0, yI, W, yJ - yI); }
+      strataLines(ctx, lines, 0, W, q.yS + 3, yI - 3);
+      // waves
+      const fade = clamp((6.2 - t) / 0.8);
+      if (t > 0 && fade > 0) {
+        const r = q.v1 * t;
+        ctx.lineWidth = 1.6;
+        ctx.save(); ctx.beginPath(); ctx.rect(0, q.yS, W, ice ? q.d : H - q.yS); ctx.clip();
+        ctx.strokeStyle = 'rgba(255,255,255,' + (0.75 * fade).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(xs, q.yS, r, 0, PI); ctx.stroke();
+        if (ice) {
+          const tc = q.d / (q.v1 * cosc);
+          if (t > tc) {
+            const xl = xs + q.d * sinc / cosc + q.v2 * (t - tc), back = q.d * cosc / sinc;
+            ctx.strokeStyle = 'rgba(240,225,170,' + (0.9 * fade).toFixed(2) + ')';
+            ctx.beginPath(); let pen = false;
+            for (let i = 0; i <= 24; i++) {
+              const f = i / 24, x = xl - back * f, y = yI - q.d * f;
+              if (Math.hypot(x - xs, y - q.yS) > r) { if (pen) ctx.lineTo(x, y); else { ctx.moveTo(x, y); pen = true; } } else pen = false;
+            }
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+        if (ice && t > q.d / q.v1) {
+          const tc = q.d / (q.v1 * cosc), ry = q.v2 * (t - q.d / q.v1);
+          const rx = Math.max(ry * 0.9, q.d * sinc / cosc + q.v2 * (t - tc));
+          ctx.save(); ctx.beginPath(); ctx.rect(0, yI, W, yJ - yI); ctx.clip();
+          ctx.strokeStyle = 'rgba(20,40,60,' + (0.7 * fade).toFixed(2) + ')';
+          ctx.beginPath(); ctx.ellipse(xs, yI, rx, ry, 0, 0, PI); ctx.stroke();
+          ctx.restore();
+        }
+      }
+      // surface, rover, receivers
+      ctx.strokeStyle = 'rgba(217,225,234,0.35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, q.yS); ctx.lineTo(W, q.yS); ctx.stroke();
+      rover(ctx, xs, q.yS);
+      if (t < 0.35) { ctx.fillStyle = 'rgba(255,255,255,' + (1 - t / 0.35).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(xs, q.yS, 5 + t * 30, 0, TAU); ctx.fill(); }
+      const ys = tt => q.pB - (tt / 5.5) * (q.pB - q.pT);
+      for (let i = 0; i < N; i++) {
+        const dx = q.L * (i + 1) / N, x = xs + dx, ta = tFirst(dx, q), hit = t >= ta, flash = hit && t - ta < 0.4;
+        ctx.fillStyle = flash ? '#ffffff' : hit ? '#6fb6d8' : '#8a94a3';
+        ctx.beginPath(); ctx.moveTo(x - 4, q.yS); ctx.lineTo(x + 4, q.yS); ctx.lineTo(x, q.yS - 8); ctx.closePath(); ctx.fill();
+        if (hit) {
+          ctx.strokeStyle = 'rgba(111,182,216,0.18)'; ctx.beginPath(); ctx.moveTo(x, q.yS - 10); ctx.lineTo(x, ys(ta) + 5); ctx.stroke();
+          ctx.fillStyle = ice && tRef(dx, q) < tDir(dx, q) ? GOLD : '#ffffff';
+          ctx.beginPath(); ctx.arc(x, ys(ta), 3.2, 0, TAU); ctx.fill();
+        }
+      }
+      label(ctx, 'Source', xs, q.yS - 28, 'center', '#d9e1ea');
+      label(ctx, 'Receivers', q.x1, q.yS - 14, 'right');
+      // plot
+      ctx.strokeStyle = 'rgba(217,225,234,0.25)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(xs, q.pT - 8); ctx.lineTo(xs, q.pB); ctx.lineTo(q.x1 + 6, q.pB); ctx.stroke();
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(217,225,234,0.4)';
+      ctx.beginPath(); ctx.moveTo(xs, q.pB); ctx.lineTo(q.x1, ys(tDir(q.L, q))); ctx.stroke(); ctx.setLineDash([]);
+      label(ctx, 'Arrival time', xs + 8, q.pT, 'left');
+      label(ctx, 'Distance from the source', q.x1, q.pB - 7, 'right');
+      if (t > 5.6) {
+        tag(ctx, ice ? 'Early: a fast layer below' : 'On the line for dry ground', q.x1, q.pB - 26, ice ? GOLD : '#d9e1ea', 'right');
+      }
+      // names
+      tag(ctx, 'Dry soil', W - 10, q.yS + q.d / 2 + 4, null, 'right');
+      tag(ctx, ice ? 'Ice-bearing layer: stiff, fast' : 'Dry ground all the way down', W - 10, yI + (yJ - yI) / 2 + 4, null, 'right');
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= B. Gravity line ================= */
+  (() => {
+    const cv = makeCanvas('cGrav', 0.62, 1.1), msg = $('gravMsg'), sl = $('gravT'), END = 8;
+    const pores = (() => { const r = rng(9); return Array.from({ length: 90 }, () => [r() * 2 - 1, r(), 0.8 + r() * 1.6]); })();
+    const lines = (() => { const r = rng(6); return Array.from({ length: 12 }, () => [r(), r() * TAU]); })();
+    let mode = 'ice', t = REDUCE ? END : 0;
+    choice([['gravIce', 'ice'], ['gravRock', 'rock'], ['gravDry', 'dry']], v => { mode = v; sl.disabled = v === 'dry'; t = REDUCE ? END : 0; });
+    const geom = () => {
+      const { W, H } = cv, yS = H * 0.5, h = H - yS;
+      return { yS, x0: W * 0.06, x1: W * 0.94, cx: W * 0.54, a: W * 0.26, zt: h * 0.3, tk: h * 0.52, pT: 26, pB: yS - 46 };
+    };
+    const shape = u => { const v = 1 - u * u * u * u; return v > 0 ? v : 0; };
+    function gAt(x, q, T) {
+      let s = 0;
+      for (let i = 0; i <= 40; i++) {
+        const u = -1 + i / 20, th = q.tk * T / 100 * shape(u); if (th <= 0) continue;
+        const xi = q.cx + u * q.a, z = q.zt + th / 2;
+        s += th * z / ((x - xi) * (x - xi) + z * z);
+      }
+      return s;
+    }
+    const update = dt => {
+      t += dt; if (!REDUCE && t > END + 3) t = 0;
+      const T = +sl.value;
+      setText($('gravTv'), T + ' m');
+      setText($('gravDip'), mode === 'dry' ? 'none' : 'about ' + Math.round(0.39 * T) + ' parts per million');
+      setText(msg, mode === 'ice' ? 'Ice is lighter than rock. Gravity dips over the layer, and a thicker layer makes a deeper dip.'
+        : mode === 'rock' ? 'Porous rock is light as well, and the dip looks the same. Gravity alone gives an anomaly. With a seismic line that agrees, it is a result.'
+        : 'Nothing light below. The trace stays flat.');
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv, q = geom(), T = +sl.value;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#454a53'; ctx.fillRect(0, q.yS, W, H - q.yS);
+      strataLines(ctx, lines, 0, W, q.yS + 4, H);
+      if (mode !== 'dry') {
+        ctx.fillStyle = mode === 'ice' ? ICE : '#30343b';
+        ctx.beginPath(); ctx.moveTo(q.cx - q.a, q.yS + q.zt);
+        ctx.lineTo(q.cx + q.a, q.yS + q.zt);
+        for (let i = 40; i >= 0; i--) { const u = -1 + i / 20; ctx.lineTo(q.cx + u * q.a, q.yS + q.zt + q.tk * T / 100 * shape(u)); }
+        ctx.closePath(); ctx.fill();
+        if (mode === 'rock') {
+          ctx.save(); ctx.clip(); ctx.fillStyle = '#0b0e13';
+          for (const [u, f, r] of pores) { ctx.beginPath(); ctx.arc(q.cx + u * q.a, q.yS + q.zt + f * q.tk, r, 0, TAU); ctx.fill(); }
+          ctx.restore();
+        }
+        tag(ctx, mode === 'ice' ? 'Ice' : 'Porous rock', q.cx, q.yS + q.zt + Math.max(16, q.tk * T / 200 + 4), null, 'center');
+      } else tag(ctx, 'Dry ground, nothing light below', q.cx, q.yS + q.zt + 20, null, 'center');
+      ctx.strokeStyle = 'rgba(217,225,234,0.35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, q.yS); ctx.lineTo(W, q.yS); ctx.stroke();
+      // trace
+      const p = clamp(t / END), xr = q.x0 + (q.x1 - q.x0) * p, base = q.pT + 16, amp = q.pB - base - 6;
+      const gmax = gAt(q.cx, q, 100);
+      ctx.strokeStyle = 'rgba(217,225,234,0.25)';
+      ctx.beginPath(); ctx.moveTo(q.x0, q.pT - 8); ctx.lineTo(q.x0, q.pB); ctx.lineTo(q.x1, q.pB); ctx.stroke();
+      ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(q.x0, base); ctx.lineTo(q.x1, base); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#6fb6d8'; ctx.lineWidth = 2; ctx.beginPath();
+      let yr = base;
+      for (let x = q.x0; x <= xr; x += 3) {
+        const g = mode === 'dry' ? 0 : gAt(x, q, T) / gmax;
+        yr = base + amp * g + Math.sin(x * 0.9) * 0.6;
+        if (x > q.x0) ctx.lineTo(x, yr); else ctx.moveTo(x, yr);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(xr, yr, 3, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(111,182,216,0.18)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(xr, q.yS - 26); ctx.lineTo(xr, yr + 5); ctx.stroke();
+      rover(ctx, xr, q.yS);
+      label(ctx, 'Gravity along the line', q.x0 + 8, q.pT, 'left');
+      label(ctx, 'Weaker', q.x0 + 8, q.pB - 7, 'left');
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= C. The hole ================= */
+  (() => {
+    const cv = makeCanvas('cHole', 0.82, 1.4), msg = $('holeMsg'), DUR = 15, BOT = 0.9;
+    const LENS = [[0.19, 0.016], [0.245, 0.012], [0.3, 0.02], [0.36, 0.013], [0.41, 0.017]];
+    const r = rng(31);
+    const breaks = LENS.map(() => [r() * 0.2, 0.25 + r() * 0.1, 0.62 + r() * 0.12, 0.85 + r() * 0.15]);
+    const lines = Array.from({ length: 9 }, () => [r(), r() * TAU]);
+    let ice = true, t = REDUCE ? DUR : 0;
+    choice([['holeIce', true], ['holeDry', false]], v => { ice = v; t = REDUCE ? DUR : 0; });
+    $('holeGo').onclick = () => { t = 0; };
+    const inLens = d => LENS.some(([c, h]) => Math.abs(d - c) < h / 2);
+    const iceAt = d => d < 0.15 ? 0.02 : d < 0.44 ? (inLens(d) ? 0.5 + 0.12 * Math.sin(d * 900) : 0.04)
+      : d < 0.56 ? 0.01 : d < 0.93 ? (ice ? 0.82 + 0.07 * Math.sin(d * 140) : 0.01) : 0;
+    const sulAt = d => d >= 0.56 && d < 0.93 && ice ? 0.6 + 0.2 * Math.sin(d * 90) : inLens(d) ? 0.05 : 0;
+    const depth = () => BOT * clamp(t / DUR);
+    const update = dt => {
+      t = Math.min(DUR + 1, t + dt);
+      const d = depth();
+      setText(msg, d < 0.15 ? 'The drill starts in dry, churned soil. Nothing sent to the Moon has gone deeper than three meters.'
+        : d < 0.44 ? 'Deeper, the impact models predict thin, broken layers of ice. The core shows each one as a spike.'
+        : d < 0.57 ? 'Dry ejecta. No ice in the core.'
+        : ice ? 'Thick ice beneath the impact layers, and it carries sulfur. Position, age, and sulfur together would mark it as volcanic frost.'
+        : 'Dry ground to the bottom of the hole. There is no old layer here.');
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv;
+      ctx.clearRect(0, 0, W, H);
+      const yS = 76, yB = H - 14, h = yB - yS, Y = f => yS + h * f;
+      const xg = W * 0.56, xh = W * 0.3, d = depth(), yBit = Y(d);
+      // ground
+      ctx.fillStyle = SOIL; ctx.fillRect(0, yS, xg, Y(0.15) - yS);
+      ctx.fillStyle = SOIL2; ctx.fillRect(0, Y(0.15), xg, Y(0.44) - Y(0.15));
+      ctx.fillStyle = EJECTA; ctx.fillRect(0, Y(0.44), xg, Y(0.56) - Y(0.44));
+      ctx.fillStyle = ice ? ICE : '#3f434b'; ctx.fillRect(0, Y(0.56), xg, Y(0.93) - Y(0.56));
+      ctx.fillStyle = DEEP; ctx.fillRect(0, Y(0.93), xg, yB - Y(0.93));
+      strataLines(ctx, lines, 0, xg, yS + 3, Y(0.15));
+      ctx.fillStyle = '#b6e0f3';
+      LENS.forEach(([c, hh], i) => {
+        const b = breaks[i], y = Y(c - hh / 2), ph = Math.max(2, h * hh);
+        ctx.fillRect(xg * b[0], y, xg * (b[1] - b[0]) + xg * 0.12, ph);
+        ctx.fillRect(xg * b[2], y + 2, xg * (b[3] - b[2]), ph);
+      });
+      // not yet reached
+      ctx.fillStyle = 'rgba(8,12,18,0.72)'; ctx.fillRect(0, yBit, xg, yB - yBit);
+      // hole and drill
+      ctx.fillStyle = '#05070b'; ctx.fillRect(xh - 5, yS, 10, yBit - yS);
+      ctx.strokeStyle = '#d9e1ea'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(xh, yS - 50); ctx.lineTo(xh, yBit - 6); ctx.stroke();
+      ctx.fillStyle = GOLD; ctx.beginPath(); ctx.moveTo(xh - 5, yBit - 7); ctx.lineTo(xh + 5, yBit - 7); ctx.lineTo(xh, yBit + 1); ctx.closePath(); ctx.fill();
+      // rig
+      ctx.strokeStyle = '#d9e1ea'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(xh - 22, yS); ctx.lineTo(xh - 5, yS - 54); ctx.lineTo(xh + 5, yS - 54); ctx.lineTo(xh + 22, yS);
+      ctx.moveTo(xh - 16, yS - 18); ctx.lineTo(xh + 16, yS - 18); ctx.moveTo(xh - 10, yS - 36); ctx.lineTo(xh + 10, yS - 36); ctx.stroke();
+      ctx.strokeStyle = 'rgba(217,225,234,0.35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, yS); ctx.lineTo(xg, yS); ctx.stroke();
+      // names
+      if (d > 0.08) tag(ctx, 'Dry, churned soil', 8, Y(0.09) + 4);
+      if (d > 0.3) tag(ctx, 'Impact ice, broken', 8, Y(0.275) + 4);
+      if (d > 0.52) tag(ctx, 'Dry ejecta', 8, Y(0.5) + 4);
+      if (d > 0.68) tag(ctx, ice ? 'Old ice' : 'Dry, no old ice', 8, Y(0.64) + 4);
+      if (d < 0.8) tag(ctx, 'Not yet reached', 8, Math.max(yBit + 22, Y(0.86)), 'rgba(217,225,234,0.6)');
+      // deepest hole to date
+      const yA = Y(0.035);
+      ctx.strokeStyle = GOLD; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(xh + 14, yA); ctx.lineTo(xg, yA); ctx.stroke(); ctx.setLineDash([]);
+      label(ctx, W < 560 ? 'Apollo 17' : 'Apollo 17 core', xg - 4, yA - 4, 'right', GOLD);
+      // log
+      const tr = [[W * 0.62, W * 0.165, 'Ice in the core', '#bfe6f7', iceAt], [W * 0.825, W * 0.145, 'Sulfur', SULFUR, sulAt]];
+      for (const [x, w, name, col, fn] of tr) {
+        ctx.fillStyle = '#0b1018'; ctx.fillRect(x, yS, w, h);
+        ctx.strokeStyle = 'rgba(217,225,234,0.14)'; ctx.strokeRect(x + 0.5, yS + 0.5, w - 1, h - 1);
+        ctx.fillStyle = col;
+        for (let y = yS; y < yBit; y += 2) { const f = fn((y - yS) / h); if (f > 0) ctx.fillRect(x, y, Math.max(1, w * f), 2); }
+        label(ctx, W < 560 ? name.split(' ')[0] : name, x, yS - 22, 'left', '#d9e1ea');
+        if (W >= 560) { label(ctx, 'None', x, yS - 8, 'left'); label(ctx, 'All', x + w, yS - 8, 'right'); }
+      }
+      ctx.strokeStyle = 'rgba(240,225,170,0.6)'; ctx.setLineDash([2, 3]);
+      ctx.beginPath(); ctx.moveTo(xh + 6, yBit); ctx.lineTo(W, yBit); ctx.stroke(); ctx.setLineDash([]);
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= D. One well ================= */
+  (() => {
+    const cv = makeCanvas('cWell', 0.74, 1.3), msg = $('wellMsg'), DUR = 24;
+    const lines = (() => { const r = rng(8); return Array.from({ length: 10 }, () => [r(), r() * TAU]); })();
+    let t = REDUCE ? DUR : 0, parts = [], stuck = [], n = { up: 0, caught: 0, frozen: 0, lost: 0 }, acc = 0;
+    const reset = () => { t = 0; parts = []; stuck = []; n = { up: 0, caught: 0, frozen: 0, lost: 0 }; acc = 0; };
+    $('wellGo').onclick = reset;
+    const geom = () => {
+      const { W, H } = cv, yS = H * 0.3, h = H - yS;
+      return { yS, yI: yS + h * 0.42, yJ: yS + h * 0.9, xw: W * 0.4, xc: W * 0.66, cw: W * 0.2 };
+    };
+    const grow = () => Math.sqrt(clamp(t / DUR));
+    const update = dt => {
+      t = Math.min(DUR, t + dt);
+      const q = geom(), g = grow(), run = t < DUR;
+      if (run) acc += dt * (4 + 22 * g);
+      while (acc >= 1) {
+        acc -= 1;
+        const a = Math.random() * TAU;
+        parts.push({ s: 0, a, u: 0, fate: Math.random() < 0.14 ? 'frozen' : Math.random() < 0.07 ? 'lost' : 'caught', at: 0.15 + Math.random() * 0.8, side: Math.random() < 0.5 ? -1 : 1, v: 0.7 + Math.random() * 0.6 });
+        n.up++;
+      }
+      for (const p of parts) {
+        p.u += dt * p.v * (p.s === 0 ? 1.2 : p.s === 1 ? 0.7 : 1.5);
+        if (p.s === 0 && p.u >= 1) { p.s = 1; p.u = 0; }
+        else if (p.s === 1) {
+          if (p.fate === 'frozen' && p.u >= p.at) { p.s = 9; n.frozen++; if (stuck.length < 160) stuck.push([p.side, p.at]); }
+          else if (p.u >= 1) { p.s = p.fate === 'lost' ? 3 : 2; p.u = 0; }
+        } else if (p.s === 2 && p.u >= 1) { p.s = 9; n.caught++; }
+        else if (p.s === 3 && p.u >= 1) { p.s = 9; n.lost++; }
+      }
+      parts = parts.filter(p => p.s !== 9);
+      setText($('wDay'), Math.round(t / DUR * 120)); setText($('wUp'), n.up); setText($('wCaught'), n.caught);
+      setText($('wFrozen'), n.frozen); setText($('wLost'), n.lost);
+      setText(msg, t < 5 ? 'Heat goes down a cased hole into the ice. At the heater the ice turns straight to vapor.'
+        : t < 17 ? 'The vapor rises up the casing and freezes onto a cold plate at the surface. Some of it freezes to the casing on the way, and some escapes.'
+        : 'Run for months, one well gives the three numbers nobody has: water per day, power per tonne, and the share of the vapor that is caught.');
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv, q = geom(), g = grow();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#454a53'; ctx.fillRect(0, q.yS, W, q.yI - q.yS);
+      ctx.fillStyle = ICE; ctx.fillRect(0, q.yI, W, q.yJ - q.yI);
+      ctx.fillStyle = DEEP; ctx.fillRect(0, q.yJ, W, H - q.yJ);
+      strataLines(ctx, lines, 0, W, q.yS + 4, q.yI - 2);
+      // cavity
+      const yBot = q.yI + 12, cy = q.yI + (q.yJ - q.yI) * 0.48, rx = 7 + W * 0.15 * g, ry = 9 + (q.yJ - q.yI) * 0.36 * g;
+      ctx.fillStyle = '#0b1018'; ctx.beginPath(); ctx.ellipse(q.xw, cy, rx, ry, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+      // casing
+      ctx.fillStyle = '#0b1018'; ctx.fillRect(q.xw - 7, q.yS - 14, 14, Math.max(yBot, cy - ry + 2) - q.yS + 14);
+      ctx.strokeStyle = '#d9e1ea'; ctx.lineWidth = 1.5;
+      for (const s of [-7, 7]) { ctx.beginPath(); ctx.moveTo(q.xw + s, q.yS - 14); ctx.lineTo(q.xw + s, yBot); ctx.stroke(); }
+      // heater
+      const hb = Math.min(q.yJ - 10, cy + ry * 0.7), pulse = 0.65 + 0.35 * Math.sin(t * 5);
+      ctx.strokeStyle = 'rgba(255,170,90,' + (t < DUR ? pulse : 0.35).toFixed(2) + ')'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(q.xw, yBot); ctx.lineTo(q.xw, hb); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,170,90,0.5)'; ctx.lineWidth = 1; ctx.setLineDash([4, 6]); ctx.lineDashOffset = -t * 30;
+      ctx.beginPath(); ctx.moveTo(q.xw, q.yS - 14); ctx.lineTo(q.xw, yBot); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      // frost on the casing
+      ctx.fillStyle = '#e8f6fd';
+      for (const [side, at] of stuck) ctx.fillRect(q.xw + side * 6 - 1, yBot - (yBot - q.yS) * at, 2, 2);
+      // surface plant
+      const yP = q.yS - 14;
+      ctx.strokeStyle = 'rgba(217,225,234,0.35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, q.yS); ctx.lineTo(W, q.yS); ctx.stroke();
+      ctx.fillStyle = '#d9e1ea'; ctx.fillRect(q.xw - 12, yP - 8, 24, 8);
+      ctx.strokeStyle = '#d9e1ea'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(q.xw + 12, yP - 4); ctx.lineTo(q.xc, yP - 4); ctx.stroke();
+      ctx.fillStyle = '#0e141d'; ctx.fillRect(q.xc, q.yS - 44, q.cw, 44); ctx.strokeRect(q.xc + 0.5, q.yS - 43.5, q.cw - 1, 43);
+      const fill = clamp(n.caught / 420);
+      ctx.fillStyle = '#bfe6f7'; ctx.fillRect(q.xc + 2, q.yS - 2 - 40 * fill, q.cw - 4, 40 * fill);
+      const xp = W * 0.12;
+      ctx.fillStyle = '#0e141d'; ctx.fillRect(xp - 16, q.yS - 26, 32, 26); ctx.strokeRect(xp - 15.5, q.yS - 25.5, 31, 25);
+      ctx.strokeStyle = 'rgba(255,170,90,0.7)'; ctx.beginPath(); ctx.moveTo(xp + 16, yP - 4); ctx.lineTo(q.xw - 12, yP - 4); ctx.stroke();
+      label(ctx, 'Power', xp, q.yS - 34, 'center', '#d9e1ea');
+      label(ctx, 'Wellhead', q.xw, yP - 16, 'center', '#d9e1ea');
+      label(ctx, 'Cold plate', q.xc + q.cw / 2, q.yS - 52, 'center', '#d9e1ea');
+      // vapor
+      for (const p of parts) {
+        let x, y, a = 0.9;
+        if (p.s === 0) { const sx = q.xw + Math.cos(p.a) * rx, sy = cy + Math.sin(p.a) * ry; x = sx + (q.xw - sx) * p.u; y = sy + (Math.max(yBot, cy - ry) - sy) * p.u; }
+        else if (p.s === 1) { x = q.xw + p.side * 3 * Math.sin(p.u * 9 + p.a); y = yBot + (yP - yBot) * p.u; }
+        else if (p.s === 2) { x = q.xw + (q.xc + q.cw * 0.5 - q.xw) * p.u; y = yP - 4 + (p.u > 0.8 ? (p.u - 0.8) * 60 : 0); }
+        else { x = q.xw + Math.cos(p.a) * 26 * p.u; y = yP - 10 - 34 * p.u; a = 0.9 * (1 - p.u); }
+        ctx.fillStyle = 'rgba(214,240,252,' + a.toFixed(2) + ')'; ctx.fillRect(x - 1, y - 1, 2, 2);
+      }
+      tag(ctx, 'Overburden', W - 10, q.yS + (q.yI - q.yS) / 2 + 4, null, 'right');
+      tag(ctx, 'Ice at about 40 K', W - 10, q.yI + (q.yJ - q.yI) / 2 + 4, null, 'right');
+      if (g > 0.5) tag(ctx, 'Cavity', q.xw, cy + 4, 'rgba(217,225,234,0.8)', 'center');
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= E. The order ================= */
+  (() => {
+    const cv = makeCanvas('cOrder', 0.64, 1.2), msg = $('ordMsg');
+    const NAMES = ['Before any of it', 'Existing data', 'Geophysics traverse', 'Seismic stations', 'Deep hole', 'Production test'];
+    const r = rng(41);
+    const lenses = Array.from({ length: 12 }, (_, i) => [0.19 + 0.21 * (i + r() * 0.7) / 12.5, r() * 0.8, 0.1 + r() * 0.22]);
+    let ice = true, step = REDUCE ? 5 : 0, since = REDUCE ? 9 : 0, touched = REDUCE, clock = 0;
+    const go = s => { step = Math.max(0, Math.min(5, s)); since = 0; };
+    choice([['ordIce', true], ['ordDry', false]], v => { ice = v; since = REDUCE ? 9 : 0; });
+    $('ordPrev').onclick = () => { touched = true; go(step - 1); };
+    $('ordNext').onclick = () => { touched = true; go(step === 5 ? 0 : step + 1); };
+    const MSG = [
+      ['Orbit has read the top meter. Below that, nothing is known.'],
+      ['The maps that exist cannot see a deposit. Read together, they narrow where to send the first survey.'],
+      ['Sound and gravity agree on a layer along the line: where its top is, and how thick it is.',
+       'No fast layer and no gravity low along the line. An old deposit here is in serious doubt.'],
+      ['Years of moonquakes and impacts trace the body beyond the line, and the ground beneath it.',
+       'The deeper structure comes into view. There is still no body.'],
+      ['The core gives the grade, what lies above the ice, and whether it carries volcanic sulfur.',
+       'The hole tests the broken impact layers. They are what is left to carry the requirement.'],
+      ['One well, run for months, gives water per day and power per tonne. The size of the field follows.',
+       'No production test. There is nothing here to produce, and the requirement falls on the impact layers or does not close.']
+    ];
+    const update = dt => {
+      since += dt; clock += dt;
+      if (!touched && since > 4.5 && step < 5) go(step + 1);
+      setText($('ordStep'), step + ' of 5'); setText($('ordName'), NAMES[step]);
+      setText($('ordNext'), step === 5 ? 'Start over' : 'Next step');
+      $('ordPrev').disabled = step === 0;
+      const m = MSG[step]; setText(msg, m[ice ? 0 : m.length - 1]);
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv;
+      ctx.clearRect(0, 0, W, H);
+      const yS = H * 0.27, yB = H, h = yB - yS, Y = f => yS + h * f;
+      const bodyBot = x => 0.82 + 0.05 * Math.sin(x / W * 5 + 1);
+      const X0 = W * 0.1, X1 = W * 0.92;
+      const truth = () => {
+        ctx.fillStyle = SOIL; ctx.fillRect(0, yS, W, h * 0.17);
+        ctx.fillStyle = SOIL2; ctx.fillRect(0, Y(0.17), W, h * 0.27);
+        ctx.fillStyle = '#b6e0f3';
+        for (const [d, x, w] of lenses) ctx.fillRect(x * W, Y(d), w * W, Math.max(2, h * 0.012));
+        ctx.fillStyle = EJECTA; ctx.fillRect(0, Y(0.44), W, h * 0.56);
+        if (ice) {
+          ctx.fillStyle = ICE; ctx.beginPath(); ctx.moveTo(X0, Y(0.52)); ctx.lineTo(X1, Y(0.52));
+          for (let x = X1; x >= X0; x -= 8) { const e = Math.min(1, (x - X0) / 40, (X1 - x) / 40); ctx.lineTo(x, Y(0.52 + (bodyBot(x) - 0.52) * e)); }
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = DEEP; ctx.fillRect(0, Y(0.93), W, h * 0.07);
+      };
+      const strip = (x, w, f, a) => { ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.rect(x - w / 2, yS, w, h * f); ctx.clip(); truth(); ctx.restore(); };
+      const A = k => step > k ? 1 : step === k ? clamp(since / 0.9) : 0;
+      // unknown ground
+      ctx.fillStyle = '#10151d'; ctx.fillRect(0, yS, W, h);
+      ctx.fillStyle = 'rgba(217,225,234,0.06)'; ctx.font = '600 ' + Math.round(h * 0.5) + "px 'Space Grotesk', sans-serif"; ctx.textAlign = 'center';
+      if (step < 2) ctx.fillText('?', W / 2, Y(0.7));
+      // 1 existing data
+      const a1 = A(1);
+      if (a1 > 0) {
+        ctx.save(); ctx.globalAlpha = a1; ctx.beginPath(); ctx.rect(0, yS, W, 5); ctx.clip(); truth(); ctx.restore();
+        ctx.strokeStyle = 'rgba(111,182,216,' + (0.8 * a1).toFixed(2) + ')'; ctx.setLineDash([1, 3]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, yS + 2); ctx.lineTo(W, yS + 2); ctx.stroke(); ctx.setLineDash([]);
+        if (step === 1) {
+          const bx0 = W * 0.26, bx1 = W * 0.74, by = yS - 16;
+          ctx.strokeStyle = 'rgba(240,225,170,' + a1.toFixed(2) + ')'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(bx0, by + 6); ctx.lineTo(bx0, by); ctx.lineTo(bx1, by); ctx.lineTo(bx1, by + 6); ctx.stroke();
+          label(ctx, 'Survey here first', W / 2, by - 8, 'center', GOLD);
+          tag(ctx, 'Hydrogen in the top meter', 10, yS + 22, '#6fb6d8');
+        }
+      }
+      // 2 traverse, 3 stations: interpreted boundaries
+      const a2 = A(2), a3 = A(3);
+      if (a2 > 0) {
+        const tx0 = W * 0.26, tx1 = W * 0.74;
+        const ex0 = tx0 - (tx0 - 0) * a3, ex1 = tx1 + (W - tx1) * a3;
+        if (ice) {
+          const bx0 = Math.max(ex0, X0), bx1 = Math.min(ex1, X1);
+          ctx.fillStyle = 'rgba(169,211,232,' + (0.22 * a2).toFixed(2) + ')';
+          ctx.beginPath(); ctx.moveTo(bx0, Y(0.52)); ctx.lineTo(bx1, Y(0.52));
+          for (let x = bx1; x >= bx0; x -= 8) ctx.lineTo(x, Y(bodyBot(x)));
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = 'rgba(240,225,170,' + (0.9 * a2).toFixed(2) + ')'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(bx0, Y(0.52)); ctx.lineTo(bx1, Y(0.52)); ctx.stroke();
+          ctx.beginPath(); for (let x = bx0; x <= bx1; x += 8) { if (x > bx0) ctx.lineTo(x, Y(bodyBot(x))); else ctx.moveTo(x, Y(bodyBot(x))); } ctx.stroke();
+          ctx.setLineDash([]);
+          if (step === 2 || step === 3) tag(ctx, step === 2 ? 'A fast, light layer' : 'Its extent', W / 2, Y(0.68), GOLD, 'center');
+        } else {
+          ctx.fillStyle = 'rgba(75,80,89,' + (0.45 * a2).toFixed(2) + ')'; ctx.fillRect(ex0, yS + 5, ex1 - ex0, h * 0.84);
+          if (step === 2 || step === 3) tag(ctx, 'No fast layer, no gravity low', W / 2, Y(0.6), '#d9e1ea', 'center');
+        }
+        if (a3 > 0) {
+          ctx.strokeStyle = 'rgba(217,225,234,' + (0.5 * a3).toFixed(2) + ')'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(0, Y(0.93)); ctx.lineTo(W * a3, Y(0.93)); ctx.stroke(); ctx.setLineDash([]);
+        }
+        if (step === 2) {
+          const p = (clock * 0.12) % 1; rover(ctx, tx0 + (tx1 - tx0) * p, yS);
+          ctx.strokeStyle = 'rgba(217,225,234,0.3)'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+          ctx.beginPath(); ctx.moveTo(tx0, yS - 30); ctx.lineTo(tx1, yS - 30); ctx.stroke(); ctx.setLineDash([]);
+          label(ctx, 'Traverse', W / 2, yS - 36, 'center', '#d9e1ea');
+        }
+      }
+      if (a3 > 0) for (const f of [0.08, 0.5, 0.93]) {
+        const x = W * f;
+        ctx.fillStyle = 'rgba(217,225,234,' + a3.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(x, yS, 7, PI, TAU); ctx.fill(); ctx.fillRect(x - 1, yS - 15, 2, 9);
+        if (step === 3) {
+          const rr = ((clock * 0.5 + f) % 1) * h * 0.9;
+          ctx.strokeStyle = 'rgba(255,255,255,' + (0.35 * (1 - rr / (h * 0.9))).toFixed(2) + ')'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.arc(x, yS, rr, 0, PI); ctx.stroke();
+        }
+      }
+      // 4 hole
+      const a4 = A(4), xh = W * 0.44;
+      if (a4 > 0) {
+        strip(xh, 20, (ice ? 0.8 : 0.62) * a4, 1);
+        ctx.strokeStyle = '#d9e1ea'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(xh - 14, yS); ctx.lineTo(xh - 3, yS - 34); ctx.lineTo(xh + 3, yS - 34); ctx.lineTo(xh + 14, yS); ctx.stroke();
+        ctx.strokeStyle = 'rgba(8,12,18,0.9)'; ctx.lineWidth = 1; ctx.strokeRect(xh - 10.5, yS, 21, h * (ice ? 0.8 : 0.62) * a4);
+        if (step === 4) tag(ctx, ice ? 'Cored: grade and origin' : 'Cored: impact layers only', xh + 18, Y(0.3), GOLD);
+      }
+      // 5 well
+      const a5 = ice ? A(5) : 0, xw = W * 0.64;
+      if (a5 > 0) {
+        strip(xw, 14, 0.7 * a5, 1);
+        ctx.fillStyle = '#0b1018'; ctx.fillRect(xw - 3, yS, 6, h * 0.7 * a5);
+        ctx.beginPath(); ctx.ellipse(xw, Y(0.66), 16 * a5, h * 0.09 * a5, 0, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#d9e1ea'; ctx.fillRect(xw - 9, yS - 8, 18, 8);
+        ctx.fillStyle = '#0e141d'; ctx.fillRect(xw + 16, yS - 26, 34, 26);
+        ctx.strokeStyle = '#d9e1ea'; ctx.lineWidth = 1.5; ctx.strokeRect(xw + 16.5, yS - 25.5, 33, 25);
+        ctx.fillStyle = '#bfe6f7'; ctx.fillRect(xw + 18, yS - 2 - 14, 30, 14);
+        ctx.fillStyle = 'rgba(214,240,252,0.9)';
+        for (let k = 0; k < 7; k++) { const u = (clock * 0.35 + k / 7) % 1; ctx.fillRect(xw - 1 + Math.sin(u * 20 + k) * 1.5, Y(0.6) - (Y(0.6) - yS) * u, 2, 2); }
+        if (step === 5) tag(ctx, 'One well', xw + 16, yS - 34, GOLD);
+      }
+      ctx.strokeStyle = 'rgba(217,225,234,0.35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, yS); ctx.lineTo(W, yS); ctx.stroke();
+      if (step === 0) tag(ctx, 'Not observed', W / 2, Y(0.2), 'rgba(217,225,234,0.7)', 'center');
+      // progress
+      for (let k = 1; k <= 5; k++) {
+        const x = 14 + (k - 1) * 16;
+        ctx.fillStyle = k <= step ? (k === 5 && !ice ? 'rgba(217,225,234,0.25)' : '#6fb6d8') : 'rgba(217,225,234,0.15)';
+        ctx.fillRect(x, 14, 11, 4);
+      }
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= Loop ================= */
+  const io = new IntersectionObserver(es => {
+    for (const e of es) {
+      const d = demos.find(d => d.cv.c === e.target);
+      d.cv.visible = e.isIntersecting;
+    }
+  }, { rootMargin: '100px' });
+  demos.forEach(d => io.observe(d.cv.c));
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const d of demos) if (d.cv.visible) { d.update(dt); d.draw(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
