@@ -829,7 +829,7 @@ footer a:hover { color: var(--accent); }
       The chain starts with a trajectory tool validated against the Apollo 11 ascent, feeding a sizing model, a budget workbook, and a requirements set that all render from the same inputs. That chain is how the hopper's published 1,500 km mission was found not to close as a standalone round trip, and why the baseline is the 500 km mission that does.
     </p>
     <p>
-      At the bottom of that chain, flight software on NASA's core Flight System for six flight software stacks—five vehicle classes and one instrument—each with a hardware abstraction layer, a physics simulation, fault-management tables, and unit tests. The mission apps do not change between simulation, bench, and flight; only the hardware layer beneath them does.
+      At the bottom of that chain, flight software on NASA's core Flight System for six flight software stacks—five vehicle classes and one instrument—each with a hardware abstraction layer, a physics simulation, fault-management tables, and unit tests. The mission apps do not change between simulation, bench, and flight; only the hardware layer beneath them does. The <a href="lrmh.html">instrument's image</a> has also been cross-built for 64-bit RISC-V and run under emulation, with every reported measurement matching the native build.
     </p>
     <p>
       Above the vehicles, a ground coordination tier that has run 45 flight software instances as a fleet, and that is being generalized to mixed fleets of dissimilar vehicles sharing one lunar work site.
