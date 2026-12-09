@@ -87,7 +87,7 @@
   <div class="kicker">Aegis Station</div>
   <h1>Lunar Water Logistics</h1>
   <div class="subtitle">6 Million Tonnes of Lunar Water to Lunar Orbit, on a Fleet That Imports Nothing</div>
-  <div class="meta">Architecture Reference Document &nbsp;|&nbsp; Rev D — November 2026 &nbsp;|&nbsp; Not for Hardware Commitment</div>
+  <div class="meta">Architecture Reference Document &nbsp;|&nbsp; Rev E — December 2026 &nbsp;|&nbsp; Not for Hardware Commitment</div>
 
   <hr>
 
@@ -118,6 +118,14 @@
       tanker is busy about six hours of its day, so the fleet of 82 follows from one flight a day per airframe and not
       from the cycle; and the apron every tanker waits on has no stated way on or off it. No quantity in Section 9
       changes. Section 5 carries the result, Section 11 the corrections and the new open items.
+    </p>
+    <p>
+      Rev E sizes the front of the chain. Earlier revisions said the ice was excavated and heated and did not say how
+      much ground that was. Section 7 now sets the 8,300 tonnes of water a day against the four forms lunar water is
+      known or proposed to take. Water bound in soil grains is excluded, soil at the one grade measured in a polar
+      crater is an open-pit mine, and the requirement closes at a plausible scale only on concentrated ice. The
+      baseline for extraction is therefore a well field, not excavation. The delivery quantities in Section 9 are
+      unchanged; extraction heat is added as a row, and Section 11 opens the deposit, the wells, and the heat as items.
     </p>
   </section>
 
@@ -350,20 +358,51 @@
   <section class="section">
     <h2>7. ISRU and Extraction</h2>
     <p>
-      Ice-bearing regolith is excavated from permanently shadowed craters near the south pole and heated by microwave or
-      radiant thermal rigs; the ice sublimes, is cold-trapped, condensed, and filtered to a single water grade that serves
-      both cargo and propellant. An ambient surface buffer absorbs production swings and feeds two consumers: cartridge
-      fill for the tanker, and pad-side electrolysis and liquefaction for the tanker's own propellant.
+      The baseline is a well field. Cased wells are drilled through the dry overburden of a permanently shadowed crater
+      near the south pole to the buried ice, and heat is sent down them; the ice sublimes, rises as vapor, is
+      cold-trapped, condensed, and filtered to a single water grade that serves both cargo and propellant. An ambient
+      surface buffer absorbs production swings and feeds two consumers: cartridge fill for the tanker, and pad-side
+      electrolysis and liquefaction for the tanker's own propellant.
     </p>
     <ul>
       <li>Deposit assessment precedes extraction; the subsurface ice assessment capability and the WOK prospecting rover are the instruments aimed at that gate.</li>
-      <li>Mining, extraction, and transfer are autonomous and modular; power is polar solar with fission for the lunar night.</li>
-      <li>For every tonne delivered to orbit, roughly another tonne and a quarter is split for propellant. The mining rate, not the delivery rate, sizes the node.</li>
+      <li>Drilling, production, and transfer are autonomous and modular; power is polar solar with fission for the lunar night.</li>
+      <li>For every tonne delivered to orbit, roughly another tonne and a quarter is split for propellant. The production rate, not the delivery rate, sizes the node: about 8,300 t of water a day, about 14 million tonnes over the fill.</li>
     </ul>
     <div class="figure tall">
       <img src="../isru_process_flow.svg" alt="ISRU process flow from permanently shadowed crater to water cargo and hydrolox propellant">
       <div class="cap">Fig. 2 — From ice in the crater to water in a cartridge and hydrolox in the tanker. The buffer is ambient; the only cryogens are the propellants split from it.</div>
     </div>
+    <h3>What the ice has to be</h3>
+    <p>
+      How much ground 8,300 t of water a day is depends on one number the program does not yet have: the grade of the
+      deposit. The four cases below are the forms lunar water is known or proposed to take, each sized to the same
+      requirement.
+    </p>
+    <table class="breakable">
+      <tr><th>Form</th><th>Standing</th><th>Ground per tonne of water</th><th>Ground per day</th><th>Ground over the fill</th><th>Heat to release it</th><th>Footprint</th></tr>
+      <tr><td>Water in soil grains, 560 ppm</td><td>Measured in returned samples</td><td>~1,800 t</td><td>~15 million t</td><td>~25 billion t</td><td>~90 GW</td><td>Excluded</td></tr>
+      <tr><td>Ice-bearing soil, 5.6%</td><td>Measured once, at Cabeus</td><td>~18 t</td><td>~150,000 t</td><td>~250 million t</td><td>~470 MW</td><td>~16 km² worked 10 m deep</td></tr>
+      <tr><td>Ice-rich layers, 30%</td><td>Seen in surface patches from orbit</td><td>~3.3 t</td><td>~28,000 t</td><td>~47 million t</td><td>~330 MW</td><td>~3 km² worked 10 m deep</td></tr>
+      <tr><td>Thick buried ice</td><td>Modelled, not observed</td><td>~1.1 t</td><td>~9,000 t</td><td>~15 million m³</td><td>~310 MW</td><td>~1.5 km² of a layer 10 m thick</td></tr>
+    </table>
+    <p class="note">Grades are the published values: 560 ppm predicted for polar soils from solar-wind hydrogen in returned grains (Xu et al. 2022), 5.6% at the LCROSS impact site (Colaprete et al. 2010), about 30% in the richest surface patches seen from orbit (Li et al. 2018). Heat is an estimate of the energy to warm the ground from 40 K and sublime the ice, with none recovered; for water bound in soil grains it is the energy to bake the soil at several hundred degrees. It is not a plant sizing.</p>
+    <p>
+      Water in the soil grains is excluded: it would mean moving more ground each day than any mine on Earth moves, with
+      a heat load sixty times the refinery. Ice-bearing soil at the grade measured at Cabeus is an open-pit mine the size
+      of a large terrestrial copper operation, worked at 40 K in permanent darkness. The requirement closes at a
+      plausible scale only on concentrated ice.
+    </p>
+    <h3>What a concentrated deposit demands</h3>
+    <table class="breakable">
+      <tr><th>Step</th><th>Requirement</th></tr>
+      <tr><td>The deposit</td><td>Ice at tens of percent or better, about 15 million cubic metres of it, within haul distance of the pads. Nothing measured so far establishes a body like that. The models that propose one put it tens to hundreds of metres down, as broken layers left by impacts or as a thick older layer from the Moon's volcanic period. The program is built on the expectation that one exists, and waits until that is shown.</td></tr>
+      <tr><td>Find</td><td>A seismic line and a gravity traverse. Ice stiffens soil, and sound crosses stiff ground two to three times faster, so a seismic survey sees the body and its thickness; ice is about half the density of rock, so gravity sees it independently. Radar is the weaker tool, because ice and dry soil look nearly alike to it. A source, a line of receivers, and a gravimeter on a rover fly first.</td></tr>
+      <tr><td>Prove</td><td>A hole to the layer. A reserve needs the grade, the thickness, the overburden, and what is frozen in with the water. The plume raised at Cabeus carried sulfur compounds, hydrocarbons, and carbon dioxide, so the purification plant is sized by what the hole finds. The deepest hole yet drilled on the Moon is about three metres.</td></tr>
+      <tr><td>Produce</td><td>Wells, not pits. The deposit is shallower than an oil well and within the range of water wells, mineral exploration holes, and polar ice cores. The method to adapt is the one polar stations use for their own supply: a heater lowered down a cased hole into the ice. Sulfur and heavy oil are produced the same way at industrial scale, with heat sent down one pipe and product up another. In vacuum the product can come up as vapor to a cold trap at the surface.</td></tr>
+      <tr><td>Adapt</td><td>Terrestrial drilling assumes a fluid to cool the bit, lift the cuttings, and hold the hole open, and the weight of the rig to press the bit down. At 40 K in vacuum there is no fluid, and the rig weighs a sixth as much. A warm bit in ice that cold melts it and freezes in. A melt cavity has to be sealed to hold liquid at all. Ice at 40 K does not creep, so a dry hole stays open. Each is a development item, and none has been demonstrated on the Moon.</td></tr>
+      <tr><td>Heat</td><td>Releasing the water takes 300 to 500 MW of heat at fleet cadence, beside a refinery of order 1.5 GW. Subliming ice needs only low-temperature heat, and electrolysis and liquefaction reject heat in quantity. Whether the refinery's reject heat can carry extraction decides whether extraction adds to the power plant or rides on it.</td></tr>
+    </table>
   </section>
 
   <hr>
@@ -411,7 +450,8 @@
       <tr><td>Berths</td><td>11 carried; about 5 in use if a berth visit is a cartridge swap only (Section 11)</td></tr>
       <tr><td>Engines over the campaign</td><td>~5,400–10,700; 800–1,600 t landed on the Moon</td></tr>
       <tr><td>Surface refinery</td><td>Of order 1.5 GW continuous</td></tr>
-      <tr><td>Cartridge pool, mining, and depot hardware</td><td>Not yet sized</td></tr>
+      <tr><td>Extraction heat</td><td>300–500 MW of low-temperature heat, in addition to the refinery unless its reject heat carries it (Section 7)</td></tr>
+      <tr><td>Cartridge pool, well field, and depot hardware</td><td>Not yet sized</td></tr>
     </table>
   </section>
 
@@ -439,7 +479,7 @@
   <section class="section">
     <h2>11. Open Items</h2>
     <p>
-      Rev B fixed the propellant decision. Rev C resized the campaign for the corrected shield mass and left the vehicle cycle as stated. Rev D has the cycle simulated (Section 5) and revises the rows below against it. The following do not yet
+      Rev B fixed the propellant decision. Rev C resized the campaign for the corrected shield mass and left the vehicle cycle as stated. Rev D has the cycle simulated (Section 5) and revises the rows below against it. Rev E sizes extraction against the forms the ice may take (Section 7) and adds the last three rows. The following do not yet
       close and are carried as open, not hidden.
     </p>
     <h3>Scope and assumptions for the fleet analysis</h3>
@@ -471,6 +511,9 @@
       <tr><td>Turnaround target</td><td>Closed to a target by Section 5: fluid couplings at the surface, 2.6 hours with cartridge swap and propellant transfer overlapped, 3.2 hour ceiling for eleven pads. Still open: whether a 2.6 hour turnaround is achievable in practice with the cargo and coupling hardware as designed. Fifteen pads recommended for margin. <strong>Rev D:</strong> simulated at the stated step times the target holds, 2.58 hours a pad with every launch in its slot. That shows the steps add up and the schedule closes; it does not show the steps can be done in those times, and no step was allowed to run long. The margin case, step times that vary and a pad out of service on eleven pads and on fifteen, is the next run.</td></tr>
       <tr><td>Airframe availability</td><td>Eighty-two sorties a day requires eighty-two airframes available every day. Airframes in engine swap or inspection are in addition to that number, not subtracted from it. The size of the maintenance rotation follows from engine-swap time and inspection intervals and is not yet set.</td></tr>
       <tr><td>Resource base</td><td>Shield water plus propellant water is about 14 million tonnes against polar ice estimates that span two orders of magnitude. Deposit assessment is the gate, and it is why the program is waiting.</td></tr>
+      <tr><td>Deposit form</td><td><strong>New in Rev E.</strong> The fill requires a concentrated deposit: ice at tens of percent or better, about 15 million cubic metres, within haul distance of the pads. No measurement establishes one. A seismic and gravity survey and a hole to the layer are what would.</td></tr>
+      <tr><td>Well field</td><td><strong>New in Rev E.</strong> Extraction is baselined as heated wells. Drilling tens to hundreds of metres at 40 K in vacuum without drilling fluid, the production rate of one well, and therefore the number of wells, are not established. The deepest lunar hole to date is about three metres.</td></tr>
+      <tr><td>Extraction heat</td><td><strong>New in Rev E.</strong> 300 to 500 MW of low-temperature heat at fleet cadence, an estimate from the heat to warm and sublime the ice. Whether the refinery's reject heat can supply it is open; if it cannot, it is added to the power plant.</td></tr>
     </table>
   </section>
 
@@ -478,6 +521,16 @@
 
   <section class="section">
     <h2>12. Changes From the Previous Revision</h2>
+    <h3>Rev D to Rev E</h3>
+    <table>
+      <tr><th>Item</th><th>Rev D</th><th>Rev E</th></tr>
+      <tr><td>Extraction method</td><td>Ice-bearing regolith excavated and heated by microwave or radiant rigs</td><td>A well field: cased wells through the overburden, heat sent downhole, vapor to a cold trap (Section 7)</td></tr>
+      <tr><td>Ground to be worked</td><td>Not stated</td><td>Stated for four forms of deposit, from ~9,000 t to ~15 million t a day; soil-grain water excluded</td></tr>
+      <tr><td>Deposit requirement</td><td>"Deposit assessment is the gate"</td><td>A concentrated deposit of about 15 million cubic metres at tens of percent ice or better, with the steps to find, prove, and produce it</td></tr>
+      <tr><td>Extraction heat</td><td>Not stated</td><td>300–500 MW, estimated; added to Section 9 and opened as an item</td></tr>
+      <tr><td>Process-flow figure</td><td>Excavation, thermal extraction</td><td>Well field, thermal extraction downhole</td></tr>
+      <tr><td>Delivery quantities</td><td></td><td>Unchanged</td></tr>
+    </table>
     <h3>Rev C to Rev D</h3>
     <table>
       <tr><th>Item</th><th>Rev C</th><th>Rev D</th></tr>
@@ -520,7 +573,7 @@
   </section>
 
   <div class="end-footer">
-    Aegis Station — Lunar Water Logistics · Architecture Reference · Rev D · Classification: Unrestricted<br>
+    Aegis Station — Lunar Water Logistics · Architecture Reference · Rev E · Classification: Unrestricted<br>
     contact@aegisstation.com · aegisstation.com
   </div>
 
