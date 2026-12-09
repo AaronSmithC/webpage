@@ -1059,6 +1059,7 @@
       <li><a href="#delivery">Delivery</a></li>
       <li><a href="#propellant">Propellant</a></li>
       <li><a href="#isru">ISRU</a></li>
+      <li><a href="#extraction">Extraction</a></li>
       <li><a href="#infrastructure">Infrastructure</a></li>
       <li><a href="#quantities">Quantities</a></li>
       <li><a href="#open">Open Items</a></li>
@@ -1252,14 +1253,14 @@
 
     <div class="cartridge-layout reveal">
       <div>
-        <div class="fig"><img src="isru_process_flow.svg" alt="ISRU process flow: ice from a permanently shadowed crater is excavated, thermally extracted, condensed and purified into a surface water buffer, then split between cartridge fill for the tanker and electrolysis plus liquefaction into LOX and LH2 for the tanker's own propellant"></div>
+        <div class="fig"><img src="isru_process_flow.svg" alt="ISRU process flow: buried ice beneath a permanently shadowed crater is reached by a well field, sublimed by heat sent downhole, condensed and purified into a surface water buffer, then split between cartridge fill for the tanker and electrolysis plus liquefaction into LOX and LH2 for the tanker's own propellant"></div>
         <div class="image-caption">
           <span class="caption-text">FIG. 02 — From ice in the crater to water in a cartridge and hydrolox in the tanker.</span>
           <span class="caption-ref">WL-ISRU-002</span>
         </div>
       </div>
       <div>
-        <p class="cartridge-intro">Ice-bearing regolith is excavated from permanently shadowed craters near the south pole and heated by microwave or radiant thermal rigs. The ice sublimes, is cold-trapped, condensed, and filtered to a single water grade that serves both cargo and propellant. An ambient surface buffer absorbs production swings and feeds two consumers: cartridge fill for the tanker, and pad-side electrolysis and liquefaction for the tanker's own propellant.</p>
+        <p class="cartridge-intro">The baseline is a well field. Cased wells are drilled through the dry overburden of a permanently shadowed crater near the south pole to the buried ice, and heat is sent down them. The ice sublimes, rises as vapor, is cold-trapped, condensed, and filtered to a single water grade that serves both cargo and propellant. An ambient surface buffer absorbs production swings and feeds two consumers: cartridge fill for the tanker, and pad-side electrolysis and liquefaction for the tanker's own propellant. What the deposit has to be for a well field to hold is in <a href="#extraction">the next section</a>.</p>
         <div class="cartridge-features">
           <div class="cartridge-feature">
             <div class="cartridge-feature-label">Deposit First</div>
@@ -1270,12 +1271,12 @@
             <div class="cartridge-feature-desc">The buffer is an ambient tank. Only the propellants split from it are cryogenic, and they are made metres from the vehicle that burns them.</div>
           </div>
           <div class="cartridge-feature">
-            <div class="cartridge-feature-label">Mining Rate Sizes the Node</div>
-            <div class="cartridge-feature-desc">For every tonne delivered to orbit, roughly another tonne and a quarter is split for propellant. The node mines about 8,300 t of water a day at fleet cadence.</div>
+            <div class="cartridge-feature-label">Production Rate Sizes the Node</div>
+            <div class="cartridge-feature-desc">For every tonne delivered to orbit, roughly another tonne and a quarter is split for propellant. The node produces about 8,300 t of water a day at fleet cadence.</div>
           </div>
           <div class="cartridge-feature">
             <div class="cartridge-feature-label">Refinery-Class Power</div>
-            <div class="cartridge-feature-desc">Polar solar with fission through the lunar night. Electrolysis and hydrogen liquefaction at fleet cadence are of order hundreds of megawatts continuous.</div>
+            <div class="cartridge-feature-desc">Polar solar with fission through the lunar night. Electrolysis and hydrogen liquefaction at fleet cadence are of order 1.5 GW continuous.</div>
           </div>
         </div>
       </div>
@@ -1283,11 +1284,108 @@
   </div>
 </section>
 
-<!-- 05 INFRASTRUCTURE -->
-<section class="mission-section" id="infrastructure">
+<!-- 05 EXTRACTION -->
+<section class="specs-section" id="extraction">
   <div class="page-wrap">
     <div class="section-header reveal">
       <span class="section-number">// 05</span>
+      <span class="section-title">What the Ice Has to Be</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="lead reveal">
+      <p>The node produces about 8,300 t of water a day, about 14 million tonnes over the fill. How much ground that is depends on one number the program does not yet have: the grade of the deposit. The four cases below are the forms lunar water is known or proposed to take, each sized to the same requirement.</p>
+    </div>
+
+    <div class="table-pair reveal">
+      <div class="cartridge-specs">
+        <div class="cartridge-specs-header">Water in soil grains · 560 ppm</div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Standing</span><span class="cartridge-spec-val">Measured in returned samples</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground per tonne of water</span><span class="cartridge-spec-val">~1,800 t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground per day</span><span class="cartridge-spec-val">~15 million t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground over the fill</span><span class="cartridge-spec-val">~25 billion t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Heat to release it</span><span class="cartridge-spec-val">~90 GW</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Result</span><span class="cartridge-spec-val">Excluded</span></div>
+      </div>
+      <div class="cartridge-specs">
+        <div class="cartridge-specs-header">Ice-bearing soil · 5.6%</div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Standing</span><span class="cartridge-spec-val">Measured once, at Cabeus</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground per tonne of water</span><span class="cartridge-spec-val">~18 t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground per day</span><span class="cartridge-spec-val">~150,000 t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground over the fill</span><span class="cartridge-spec-val">~250 million t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Heat to release it</span><span class="cartridge-spec-val">~470 MW</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Footprint</span><span class="cartridge-spec-val">~16 km² worked 10 m deep</span></div>
+      </div>
+      <div class="cartridge-specs">
+        <div class="cartridge-specs-header">Ice-rich layers · 30%</div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Standing</span><span class="cartridge-spec-val">Seen in surface patches from orbit</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground per tonne of water</span><span class="cartridge-spec-val">~3.3 t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground per day</span><span class="cartridge-spec-val">~28,000 t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground over the fill</span><span class="cartridge-spec-val">~47 million t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Heat to release it</span><span class="cartridge-spec-val">~330 MW</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Footprint</span><span class="cartridge-spec-val">~3 km² worked 10 m deep</span></div>
+      </div>
+      <div class="cartridge-specs">
+        <div class="cartridge-specs-header">Thick buried ice</div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Standing</span><span class="cartridge-spec-val">Modelled, not observed</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground per tonne of water</span><span class="cartridge-spec-val">~1.1 t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground per day</span><span class="cartridge-spec-val">~9,000 t</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Ground over the fill</span><span class="cartridge-spec-val">~15 million m³</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Heat to release it</span><span class="cartridge-spec-val">~310 MW</span></div>
+        <div class="cartridge-spec-row"><span class="cartridge-spec-key">Footprint</span><span class="cartridge-spec-val">~1.5 km² of a layer 10 m thick</span></div>
+      </div>
+    </div>
+    <p class="note reveal">Grades are the published values: 560 ppm predicted for polar soils from solar-wind hydrogen in returned grains, 5.6% at the LCROSS impact site, about 30% in the richest surface patches seen from orbit. Heat is the energy to warm the ground from 40 K and sublime the ice, with none recovered; for water bound in soil grains it is the energy to bake the soil at several hundred degrees. Sources and the case for each origin are in <a href="where-the-moons-water-came-from.html">Where the Moon&rsquo;s Water Came From</a>.</p>
+
+    <div class="lead reveal" style="margin-top:48px;">
+      <p>Water in the soil grains is excluded: it would mean moving more ground each day than any mine on Earth moves, with a heat load sixty times the refinery. Ice-bearing soil at the grade measured at Cabeus is an open-pit mine the size of a large terrestrial copper operation, worked at 40 K in permanent darkness. The requirement closes at a plausible scale only on concentrated ice.</p>
+    </div>
+
+    <div class="mission-grid reveal">
+      <div class="mission-card">
+        <div class="mission-card-accent"></div>
+        <div class="mission-card-num">THE REQUIREMENT</div>
+        <h3>A Concentrated Deposit</h3>
+        <p>The fill requires ice at tens of percent or better, about 15 million cubic metres of it, within haul distance of the pads. Nothing measured so far establishes a body like that. The models that propose one put it tens to hundreds of metres down, as broken layers left by impacts or as a thick older layer from the Moon&rsquo;s volcanic period. The program is built on the expectation that one exists, and waits until that is shown.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-card-accent"></div>
+        <div class="mission-card-num">FIND</div>
+        <h3>Seismic and Gravity</h3>
+        <p>On Earth a buried resource is found by sending sound into the ground and timing what comes back. Ice stiffens soil, and sound crosses stiff ground two to three times faster, so a seismic line sees the body and its thickness. Ice is also about half the density of rock, so a gravity traverse sees the same body independently. Radar is the weaker tool here: ice and dry soil look nearly alike to it. A source, a line of receivers and a gravimeter on a rover are what has to fly first. See the <a href="subsurface-ice-deposit-assessment.html">assessment capability</a>.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-card-accent"></div>
+        <div class="mission-card-num">PROVE</div>
+        <h3>A Hole to the Layer</h3>
+        <p>A survey gives a shape. A reserve needs a hole: the grade, the thickness, the overburden, and what is frozen in with the water. The plume raised at Cabeus carried sulfur compounds, hydrocarbons and carbon dioxide, so the purification plant is sized by what the hole finds. The same sample says where the water came from, which says how much more to expect. The deepest hole yet drilled on the Moon is about three metres.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-card-accent"></div>
+        <div class="mission-card-num">PRODUCE</div>
+        <h3>Wells, Not Pits</h3>
+        <p>At these depths the deposit is shallower than an oil well and within the range of water wells, mineral exploration holes and polar ice cores. The method to adapt is the one polar stations use for their own supply: lower a heater down a cased hole, melt a cavity in the ice, and bring the water up. Sulfur and heavy oil are produced the same way at industrial scale, with heat sent down one pipe and product up another. In vacuum the product can come up as vapor to a cold trap at the surface. The node becomes a well field.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-card-accent"></div>
+        <div class="mission-card-num">ADAPT</div>
+        <h3>What Earth&rsquo;s Rigs Assume</h3>
+        <p>Terrestrial drilling assumes a fluid to cool the bit, lift the cuttings and hold the hole open, and the weight of the rig to press the bit down. At 40 K in vacuum there is no fluid, and the rig weighs a sixth as much. A warm bit in ice that cold melts it and freezes in. A melt cavity has to be sealed to hold liquid at all. One thing helps: ice at 40 K does not creep, so a dry hole stays open. Each of these is a development item, and none has been demonstrated on the Moon.</p>
+      </div>
+      <div class="mission-card">
+        <div class="mission-card-accent"></div>
+        <div class="mission-card-num">HEAT</div>
+        <h3>A Third More Power, or None</h3>
+        <p>Releasing the water takes 300 to 500 MW of heat at fleet cadence, on top of a refinery of order 1.5 GW. Subliming ice needs only low-temperature heat, and electrolysis and liquefaction reject heat in quantity. Whether the refinery&rsquo;s reject heat can carry extraction is open, and it decides whether extraction adds to the power plant or rides on it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 INFRASTRUCTURE -->
+<section class="mission-section" id="infrastructure">
+  <div class="page-wrap">
+    <div class="section-header reveal">
+      <span class="section-number">// 06</span>
       <span class="section-title">Logistics Infrastructure</span>
       <div class="section-rule"></div>
     </div>
@@ -1333,11 +1431,11 @@
   </div>
 </section>
 
-<!-- 06 QUANTITIES -->
+<!-- 07 QUANTITIES -->
 <section class="specs-section" id="quantities">
   <div class="page-wrap">
     <div class="section-header reveal">
-      <span class="section-number">// 06</span>
+      <span class="section-number">// 07</span>
       <span class="section-title">What the Fill Takes</span>
       <div class="section-rule"></div>
     </div>
@@ -1361,11 +1459,11 @@
   </div>
 </section>
 
-<!-- 07 OPEN ITEMS -->
+<!-- 08 OPEN ITEMS -->
 <section class="mission-section" id="open">
   <div class="page-wrap">
     <div class="section-header reveal">
-      <span class="section-number">// 07</span>
+      <span class="section-number">// 08</span>
       <span class="section-title">What Does Not Yet Close</span>
       <div class="section-rule"></div>
     </div>
@@ -1408,11 +1506,11 @@
   </div>
 </section>
 
-<!-- 08 DOCUMENTS -->
+<!-- 09 DOCUMENTS -->
 <section class="doc-section" id="documents">
   <div class="page-wrap">
     <div class="section-header reveal">
-      <span class="section-number">// 08</span>
+      <span class="section-number">// 09</span>
       <span class="section-title">Documents and Related Pages</span>
       <div class="section-rule"></div>
     </div>
