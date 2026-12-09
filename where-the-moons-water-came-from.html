@@ -220,6 +220,64 @@
     font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.06em;
     color: var(--ink-dim);
   }
+
+  /* ---- Demo figure ---- */
+  figure.demo { margin: 2.6rem 0 3rem; }
+  figure.demo canvas {
+    display: block; width: 100%;
+    background: #080c12;
+    border: 1px solid var(--hair-soft); border-radius: 4px;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem;
+    margin-top: 0.8rem;
+  }
+  .controls button {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); background: var(--bg-panel);
+    border: 1px solid var(--hair); border-radius: 3px;
+    padding: 0.55rem 0.9rem; cursor: pointer;
+  }
+  .controls button:hover { border-color: var(--water); color: #fff; }
+  .controls label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.06em; color: var(--ink-dim);
+    display: flex; flex-direction: column; gap: 0.3rem; flex: 1 1 16rem;
+  }
+  .controls input[type=range] { width: 100%; accent-color: var(--water); }
+  .controls label b { color: var(--ink); font-weight: 500; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem;
+    letter-spacing: 0.04em; color: var(--ink-dim);
+  }
+  .stats b { color: var(--ink); font-weight: 500; }
+  .status {
+    margin-top: 0.8rem; min-height: 3.2em;
+    font-size: 0.98rem; line-height: 1.55; color: var(--ink);
+  }
+  figure.demo figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    line-height: 1.6; letter-spacing: 0.06em; color: var(--ink-dim);
+  }
+  .traps { display: flex; gap: 0.5rem; margin-top: 1.4rem; border-top: 1px solid var(--hair); }
+  .traps div {
+    flex: 1; height: 3.4rem; position: relative;
+    border: 1px solid var(--hair); border-top: 0; border-radius: 0 0 6px 6px;
+    background: #05070b;
+  }
+  .traps div.absent { border-style: dashed; background: transparent; opacity: 0.45; }
+  .traps div.layer::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0.5rem;
+    height: 0.4rem; background: #bfe6f7;
+  }
+  .trapends {
+    display: flex; justify-content: space-between; margin-top: 0.35rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.08em; color: var(--ink-dim);
+  }
 </style>
 </head>
 <body>
@@ -272,9 +330,37 @@
 
     <p>One source is not in doubt. The solar wind is mostly hydrogen nuclei, and with no atmosphere or global magnetic field in the way, it strikes the lunar soil directly. The hydrogen lodges in the outer skin of each grain and bonds with the oxygen in the mineral. That makes hydroxyl and water, continuously, everywhere the Sun reaches.</p>
 
+  <figure class="demo">
+    <canvas id="cGrain" role="img" aria-label="Animation of a single grain of lunar soil. Hydrogen nuclei from the solar wind arrive from the left, lodge in the outer skin of the grain, and turn into hydroxyl and water there. Now and then a water molecule leaves the grain."></canvas>
+    <div class="stats">
+      <span>Hydrogen lodged <b id="gH">0</b></span>
+      <span>Bonded with oxygen <b id="gW">0</b></span>
+      <span>Molecules that left <b id="gL">0</b></span>
+    </div>
+    <figcaption>One grain of soil in the solar wind. Hydrogen lodges in the outer 100 nanometers and bonds with oxygen in the mineral. The skin is drawn far thicker than it is. Illustration.</figcaption>
+  </figure>
+
     <p>Chang&rsquo;e-5 soil grains carry 1,116 to 2,516 parts per million of hydrogen in their outermost 100 nanometers, with an isotope signature that is almost purely solar. From those grains the authors predict about 560 parts per million of water in polar soils (Xu et al. 2022). Glass beads made by impacts soak up the same water, and may hold as much as 2.7 &times; 10<sup>14</sup> kg across the whole Moon (He et al. 2023).</p>
 
     <p>That is 270 billion tonnes, and it is spread through the soil of an entire world at a few hundred parts per million. Some of it migrates, molecule by molecule, until it lands somewhere cold enough to stay. The solar wind explains a thin, renewable film of water. It has not been shown to build a deposit.</p>
+
+  <figure class="demo">
+    <canvas id="cHop" role="img" aria-label="Animation of the Moon with the Sun to the left. Water molecules hop across the surface in long arcs. Some are destroyed by sunlight in flight. Those that land on the night side wait there until the Moon's rotation carries them back into daylight. A few land in the cold traps at the poles and stay."></canvas>
+    <div class="controls">
+      <button id="hopOne">Release one</button>
+      <button id="hopMany">Release 500</button>
+      <button id="hopClear">Clear</button>
+    </div>
+    <div class="stats">
+      <span>Released <b id="hRel">0</b></span>
+      <span>Lost to sunlight <b id="hLost">0</b></span>
+      <span>Still moving <b id="hMov">0</b></span>
+      <span>Held, north <b id="hN">0</b></span>
+      <span>Held, south <b id="hS">0</b></span>
+    </div>
+    <div class="status" id="hopMsg"></div>
+    <figcaption>A released molecule hops on its own. Sunlight breaks some apart in flight. One that lands in the dark waits for sunrise. One that lands in permanent shadow stays. Hop lengths and the loss rate are chosen to be legible, not computed. Illustration.</figcaption>
+  </figure>
 
     <h2><span class="num">03</span>The lucky shot</h2>
 
@@ -292,6 +378,26 @@
 
     <p>The second is a 2026 survey of exposed ice, made with ultraviolet starlight reflected from the shadowed floors. It reports that the older a shadow is, the larger the fraction of it that shows ice, and reads that as near-continuous accumulation at the south pole over about 1.5 billion years (Aharonson, Hayne and Sch&ouml;rghofer 2026). A single delivery would not sort itself by the age of the shadow.</p>
 
+  <figure class="demo">
+    <canvas id="cComet" role="img" aria-label="Animation of a comet striking the Moon. A cloud of vapor spreads around the Moon, most of it is lost, and part freezes into the polar cold traps. A slider sets when the impact happens. Early in the Moon's history there are no permanently shadowed regions to hold the vapor."></canvas>
+    <div class="controls">
+      <label><span>Impact: <b id="cWhen"></b></span>
+        <input type="range" id="cEra" min="0" max="40" value="25" aria-label="When the comet strikes, from 4 billion years ago to today">
+        <span id="cShadow"></span>
+      </label>
+      <button id="cGo">Impact</button>
+    </div>
+    <div class="stats">
+      <span>Vapor still moving <b id="cMov">0</b></span>
+      <span>Lost <b id="cLost">0</b></span>
+      <span>Held at the poles <b id="cHeld">0</b></span>
+    </div>
+    <div class="traps" id="cTraps" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="trapends"><span>Oldest shadows</span><span>Youngest shadows</span></div>
+    <div class="status" id="cMsg"></div>
+    <figcaption>The permanently shadowed area was negligible before 3.4 billion years ago and about half of today&rsquo;s 2.1 billion years ago (Sch&ouml;rghofer and Rufu 2023). Between those dates the trap size here is interpolated. Six cold traps of different ages are shown below the Moon. Illustration.</figcaption>
+  </figure>
+
     <p>Comets are not ruled out. The mix of elements in the LCROSS plume is best explained by cometary impacts (Mandt et al. 2022). The evidence is against one comet, not against comets.</p>
 
     <h2><span class="num">04</span>The steady rain</h2>
@@ -301,6 +407,15 @@
     <p>In the same period, large impacts elsewhere throw dry soil across the poles and bury whatever is there. One model follows both processes together and finds that the oldest cold traps end up in two zones: a gardened, ice-poor mantle near the surface, and ice-rich deposits of a billion tonnes or more buried far below it. The authors add that ice at great depth is hard to confirm (Cannon et al. 2020).</p>
 
     <p>A later model adds a complication. Ejecta does not settle gently. It churns the ground it lands on, and in most runs that breaks a large ice deposit into smaller layers. In that model the south polar craters Amundsen, Cabeus, and Cabeus B are the most likely to keep large deposits, at depths of up to 100 meters (Tai Udovicic et al. 2023).</p>
+
+  <figure class="demo">
+    <canvas id="cCol" role="img" aria-label="Animation of a slice of ground inside a polar cold trap building up over time. Thin layers of ice arrive. Blankets of dry ejecta from distant impacts land on top and churn what is beneath. Small impacts stir the surface. The run ends with dry, churned soil near the top and broken ice layers buried below."></canvas>
+    <div class="controls">
+      <button id="colAgain">Run again</button>
+      <span class="stats" style="margin:0"><span>Run <b id="colRun">1</b></span></span>
+    </div>
+    <figcaption>A slice of ground in one cold trap, from the day its shadow formed. Pale blue is ice. Gray is dry soil thrown in by impacts elsewhere. Each run is random, so each ends differently: the published models report outcomes over many runs (Cannon et al. 2020; Tai Udovicic et al. 2023). Not to scale. Illustration.</figcaption>
+  </figure>
 
     <p>There is one piece of indirect evidence from the surface. Small craters near the south pole are shallower than craters of the same size elsewhere, and the shallow ones sit where surface ice has been detected. The authors of that survey read it as buried thick ice (Rubanenko, Venkatraman and Paige 2019).</p>
 
@@ -324,7 +439,28 @@
       <li><strong>The one sample does not match.</strong> The study of the LCROSS plume concludes that its source &ldquo;could not be volcanic outgassing&rdquo; (Mandt et al. 2022). That result covers the top one to three meters of a trap less than a billion years old. It says nothing about what lies deeper, or in older ground.</li>
     </ol>
 
+  <figure class="demo">
+    <canvas id="cVol" role="img" aria-label="Animation of a volcanic eruption on the Moon. A slow release of gas leaves molecules hopping alone and mostly lost. A large eruption releases gas faster than it is lost and a thin atmosphere forms. Frost settles on the night side and at the poles. When the atmosphere thins away, only the frost in permanent shadow remains."></canvas>
+    <div class="controls">
+      <label><span>Eruption: <b id="vWhen"></b></span>
+        <input type="range" id="vEra" min="0" max="20" value="12" aria-label="When the eruption happens, from 4 to 2 billion years ago">
+        <span id="vShadow"></span>
+      </label>
+      <button id="vSmall">Slow release</button>
+      <button id="vBig">Large eruption</button>
+    </div>
+    <div class="status" id="vMsg"></div>
+    <figcaption>In the model, a typical eruption&rsquo;s atmosphere lasts about 2,500 years (Wilcoski, Hayne and Landis 2022). A separate study finds that only exceptional eruptions could raise one at all (Head et al. 2020). The slider is the second objection: most eruptions came before most of the shadow. Illustration.</figcaption>
+  </figure>
+
     <p>One observation keeps old water in play. The hydrogen at the two poles is not centered on the present poles. It is offset in opposite directions, as it would be if it had been laid down around an earlier spin axis, and the authors conclude that a large part of the polar hydrogen is ancient (Siegler et al. 2016). Old water would be buried water. Whether it came from volcanoes or from early impacts, that observation cannot say.</p>
+
+  <figure class="demo">
+    <canvas id="cWander" role="img" aria-label="Animation of the Moon's two polar regions seen from above. Hydrogen collects around each spin pole. The spin axis then shifts, and the hydrogen stays where it was laid down, so that today it sits off each pole, displaced in opposite directions."></canvas>
+    <div class="controls"><button id="wAgain">Replay</button></div>
+    <div class="status" id="wMsg"></div>
+    <figcaption>The hydrogen at the two poles is offset from the present poles in opposite directions, as it would be if it had been laid down around an earlier spin axis (Siegler et al. 2016). The size and direction of the shift are not drawn to measure. Illustration.</figcaption>
+  </figure>
 
     <h2><span class="num">06</span>What each source would leave</h2>
 
@@ -368,11 +504,19 @@
 
     <p>The proposed deposits lie tens to hundreds of meters down. The measurements stop far short of that.</p>
 
+  <figure class="demo">
+    <canvas id="cAll" role="img" aria-label="Animation of the ground beneath a polar cold trap, built from the bottom up. A thick layer of volcanic frost, then dry ejecta, then broken layers of impact ice, then a dry churned mantle, then patchy surface frost. Four instruments then reach down from the surface: infrared and ultraviolet to millimeters, neutrons to about a meter, LCROSS to one to three meters, radar to a few meters. Everything deeper is marked as proposed by models and not observed."></canvas>
+    <div class="controls"><button id="allAgain">Replay</button></div>
+    <div class="status" id="allMsg"></div>
+    <figcaption>What each source would leave in one column of polar ground, and how far down each kind of measurement has reached. Nothing below the dotted line has been observed. Not to scale. Illustration.</figcaption>
+  </figure>
+    <noscript>
     <figure class="art">
       <img src="lunar_polar_ice_cutaway.svg" width="860" height="760"
            alt="Cutaway of the ground beneath a permanently shadowed lunar crater. The top three meters are marked as measured: patchy surface frost, hydrogen in the top meter, and the one to three meters excavated by LCROSS. Everything below is marked as proposed by models and not observed: a dry churned mantle, broken ice layers between dry ejecta down to about 100 meters, and a thick older ice layer hundreds of meters down.">
       <figcaption>What has been measured and what the models propose beneath a polar cold trap. Nothing below the dotted line has been observed. Illustration, not to scale.</figcaption>
     </figure>
+    </noscript>
 
     <p>Infrared and ultraviolet instruments see the top millimeters. Neutron instruments see about a meter. LCROSS excavated one to three meters, at one place. Orbital radar reaches a few meters and responds mainly to clean ice. A 2026 study of Chandrayaan-2 radar data reports signs of possible subsurface ice in small craters that are shadowed twice over, and it remains tentative (Sinha et al. 2026).</p>
 
@@ -415,5 +559,752 @@
   </div>
 </footer>
 
+<script>
+(() => {
+  'use strict';
+  const TAU = Math.PI * 2, PI = Math.PI;
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MONO = "'IBM Plex Mono', monospace";
+  const $ = id => document.getElementById(id);
+  const setText = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function makeCanvas(id, aspectWide, aspectNarrow) {
+    const c = $(id), ctx = c.getContext('2d');
+    const o = { c, ctx, W: 0, H: 0, visible: false };
+    o.fit = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = c.clientWidth || 600;
+      const H = Math.round(W * (W < 560 ? aspectNarrow : aspectWide));
+      c.style.height = H + 'px';
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      o.W = W; o.H = H;
+    };
+    o.fit();
+    addEventListener('resize', o.fit);
+    return o;
+  }
+
+  function label(ctx, text, x, y, align, color) {
+    ctx.font = '10px ' + MONO;
+    ctx.textAlign = align || 'left';
+    ctx.fillStyle = color || 'rgba(138,148,163,0.9)';
+    ctx.fillText(text.toUpperCase(), x, y);
+  }
+
+  /* ================= Globe: Sun at left, north up ================= */
+  const norm = a => ((a % TAU) + TAU) % TAU;
+  const angDist = (a, b) => Math.abs(norm(a - b + PI) - PI);
+  const isDay = a => Math.sin(a) < 0;
+  const CRATERS = (() => { const r = rng(11), out = []; for (let i = 0; i < 26; i++) out.push([r() * TAU, Math.sqrt(r()) * 0.92, 0.02 + r() * r() * 0.11]); return out; })();
+
+  function Globe(cv) {
+    const WN = 0.075, WS = 0.12;
+    const g = {
+      cv, parts: [], sparks: [], paths: [], trapScale: 1, lossP: 0.13,
+      counts: { rel: 0, lost: 0, n: 0, s: 0 },
+      atm: 0, nightFrost: 0, looseFrost: 0, scalarN: 0, scalarS: 0,
+      onHero: null
+    };
+    g.geom = () => ({ cx: cv.W / 2, cy: cv.H / 2, R: Math.min(cv.W * 0.36, cv.H * 0.34) });
+    g.pos = (a, h) => { const q = g.geom(); const r = q.R * (1 + h); return [q.cx + r * Math.sin(a), q.cy - r * Math.cos(a)]; };
+    g.trapAt = a => {
+      if (g.trapScale <= 0) return null;
+      if (angDist(a, 0) < WN * g.trapScale) return 'n';
+      if (angDist(a, PI) < WS * g.trapScale) return 's';
+      return null;
+    };
+    g.clear = () => {
+      g.parts.length = 0; g.sparks.length = 0; g.paths.length = 0;
+      g.counts = { rel: 0, lost: 0, n: 0, s: 0 };
+      g.atm = g.nightFrost = g.looseFrost = g.scalarN = g.scalarS = 0;
+    };
+    g.release = (a, o) => {
+      const p = Object.assign({ a: norm(a), state: 'sit', wait: Math.random() * 0.4, hops: 0, t: 0 }, o || {});
+      g.parts.push(p); g.counts.rel++;
+      return p;
+    };
+    g.moving = () => { let n = 0; for (const p of g.parts) if (p.state !== 'trapped') n++; return n; };
+
+    function launch(p) {
+      let mag, step;
+      if (p.burst) {
+        step = (Math.random() * 2 - 1) * PI; mag = Math.abs(step);
+        p.lost = Math.random() < p.burst; p.burst = 0;
+      } else {
+        mag = (0.06 - Math.log(1 - Math.random()) * 0.2) * (0.35 + 0.65 * Math.abs(Math.sin(p.a)));
+        mag = Math.min(mag, 1);
+        step = (Math.random() < 0.5 ? -1 : 1) * mag;
+        p.lost = isDay(p.a) && Math.random() < g.lossP;
+      }
+      p.a0 = p.a; p.a1 = p.a + step;
+      p.h = Math.min(0.3, 0.025 + mag * 0.2);
+      p.dur = 0.35 + Math.min(mag, 1.4) * 1.3;
+      p.t = 0; p.state = 'fly'; p.hops++;
+      if (p.hero) g.paths.push({ a0: p.a0, a1: p.a1, h: p.h });
+    }
+
+    g.update = dt => {
+      let gone = false;
+      for (const p of g.parts) {
+        if (p.state === 'sit') {
+          p.wait -= dt;
+          if (p.wait <= 0) launch(p);
+        } else if (p.state === 'fly') {
+          p.t += dt / p.dur;
+          if (p.lost && p.t >= 0.5) {
+            const a = p.a0 + (p.a1 - p.a0) * 0.5;
+            g.sparks.push({ a, h: p.h, life: 1 });
+            p.state = 'gone'; gone = true; g.counts.lost++;
+            if (p.hero && g.onHero) g.onHero('lost', p);
+          } else if (p.t >= 1) {
+            p.a = norm(p.a1);
+            const tr = g.trapAt(p.a);
+            if (tr) {
+              p.state = 'trapped'; g.counts[tr]++;
+              if (p.hero && g.onHero) g.onHero(tr, p);
+            } else if (isDay(p.a)) {
+              p.state = 'sit'; p.wait = 0.05 + Math.random() * 0.2;
+              if (p.hero && g.onHero) g.onHero('day', p);
+            } else {
+              p.state = 'ride'; p.t = 0; p.dur = 1.6 + Math.random() * 1.4;
+              if (p.hero && g.onHero) g.onHero('night', p);
+            }
+          }
+        } else if (p.state === 'ride') {
+          p.t += dt / p.dur;
+          if (p.t >= 1) { p.a = norm(TAU - p.a); p.state = 'sit'; p.wait = 0.1 + Math.random() * 0.2; }
+        }
+      }
+      if (gone) g.parts = g.parts.filter(p => p.state !== 'gone');
+      for (const s of g.sparks) { s.life -= dt * 1.6; s.h += dt * 0.25; }
+      if (g.sparks.length && g.sparks[0].life <= 0) g.sparks = g.sparks.filter(s => s.life > 0);
+    };
+
+    function limbArc(ctx, q, a0, a1, r) { ctx.beginPath(); ctx.arc(q.cx, q.cy, r, a0 - PI / 2, a1 - PI / 2); }
+
+    g.draw = () => {
+      const { ctx, W, H } = cv, q = g.geom(), R = q.R;
+      ctx.clearRect(0, 0, W, H);
+
+      // sunlight
+      ctx.strokeStyle = 'rgba(240,225,170,0.22)'; ctx.lineWidth = 1;
+      const x1 = q.cx - R * 1.28;
+      if (x1 > 26) for (let i = -2; i <= 2; i++) {
+        const y = q.cy + i * R * 0.36;
+        ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(x1, y);
+        ctx.moveTo(x1 - 6, y - 3.5); ctx.lineTo(x1, y); ctx.lineTo(x1 - 6, y + 3.5); ctx.stroke();
+      }
+      label(ctx, 'Sunlight', 8, q.cy - R * 0.72 - 8, 'left', 'rgba(240,225,170,0.6)');
+      label(ctx, 'Day side', q.cx - R * 0.5, H - 10, 'center');
+      label(ctx, 'Night side', q.cx + R * 0.5, H - 10, 'center');
+      label(ctx, 'North pole', q.cx, q.cy - R * 1.14, 'center');
+      label(ctx, 'South pole', q.cx, q.cy + R * 1.14 + 8, 'center');
+
+      // thin atmosphere
+      if (g.atm > 0.01) {
+        const gr = ctx.createRadialGradient(q.cx, q.cy, R, q.cx, q.cy, R * 1.3);
+        gr.addColorStop(0, 'rgba(140,200,230,' + (0.5 * g.atm).toFixed(3) + ')');
+        gr.addColorStop(1, 'rgba(140,200,230,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(q.cx, q.cy, R * 1.3, 0, TAU); ctx.fill();
+      }
+
+      // disc
+      ctx.save();
+      ctx.beginPath(); ctx.arc(q.cx, q.cy, R, 0, TAU); ctx.clip();
+      const lg = ctx.createLinearGradient(q.cx - R, 0, q.cx + R, 0);
+      lg.addColorStop(0, '#c9ccd0'); lg.addColorStop(0.4, '#8f949c');
+      lg.addColorStop(0.5, '#3a404a'); lg.addColorStop(0.56, '#171c25'); lg.addColorStop(1, '#10141b');
+      ctx.fillStyle = lg; ctx.fillRect(q.cx - R, q.cy - R, 2 * R, 2 * R);
+      ctx.fillStyle = 'rgba(0,0,0,0.13)';
+      for (const c of CRATERS) { ctx.beginPath(); ctx.arc(q.cx + Math.sin(c[0]) * c[1] * R, q.cy - Math.cos(c[0]) * c[1] * R, c[2] * R, 0, TAU); ctx.fill(); }
+      ctx.restore();
+
+      // night-side and loose polar frost
+      ctx.lineCap = 'butt';
+      if (g.nightFrost > 0.01) {
+        ctx.strokeStyle = 'rgba(220,240,250,' + (0.85 * g.nightFrost).toFixed(3) + ')';
+        ctx.lineWidth = 1 + 2.5 * g.nightFrost; limbArc(ctx, q, 0.1, PI - 0.1, R + 1); ctx.stroke();
+      }
+      if (g.looseFrost > 0.01) {
+        ctx.strokeStyle = 'rgba(220,240,250,' + (0.85 * g.looseFrost).toFixed(3) + ')';
+        ctx.lineWidth = 1 + 2.5 * g.looseFrost;
+        limbArc(ctx, q, -0.2, 0.1, R + 1); ctx.stroke();
+        limbArc(ctx, q, PI - 0.1, PI + 0.25, R + 1); ctx.stroke();
+      }
+
+      // cold traps
+      if (g.trapScale > 0) {
+        const traps = [[0, WN, g.counts.n, g.scalarN], [PI, WS, g.counts.s, g.scalarS]];
+        for (const [a, w0, n, sc] of traps) {
+          const w = Math.max(0.012, w0 * g.trapScale);
+          ctx.strokeStyle = '#03050a'; ctx.lineWidth = 6;
+          limbArc(ctx, q, a - w, a + w, R - 2); ctx.stroke();
+          const th = Math.min(11, n * 0.07 + sc * 9);
+          if (th > 0.15) {
+            ctx.strokeStyle = '#c9ecfa'; ctx.lineWidth = th + 1.2;
+            limbArc(ctx, q, a - w, a + w, R - 1 + th / 2); ctx.stroke();
+          }
+        }
+      }
+
+      // hero path
+      if (g.paths.length) {
+        ctx.strokeStyle = 'rgba(159,214,240,0.3)'; ctx.lineWidth = 1;
+        for (const ph of g.paths) {
+          ctx.beginPath();
+          for (let i = 0; i <= 14; i++) {
+            const t = i / 14, [x, y] = g.pos(ph.a0 + (ph.a1 - ph.a0) * t, ph.h * 4 * t * (1 - t) + 0.012);
+            if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // molecules
+      for (const p of g.parts) {
+        let x, y, r = 1.5, col = '#9fd6f0';
+        if (p.state === 'fly') [x, y] = g.pos(p.a0 + (p.a1 - p.a0) * p.t, p.h * 4 * p.t * (1 - p.t) + 0.012);
+        else if (p.state === 'ride') {
+          x = q.cx + R * Math.sin(p.a) * Math.cos(PI * p.t); y = q.cy - R * Math.cos(p.a);
+          col = 'rgba(225,240,250,0.75)';
+        } else if (p.state === 'trapped') continue;
+        else [x, y] = g.pos(p.a, 0.012);
+        if (p.hero) { r = 3.2; col = '#ffffff'; }
+        ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+      }
+      for (const s of g.sparks) {
+        const [x, y] = g.pos(s.a, s.h);
+        ctx.strokeStyle = 'rgba(255,170,110,' + Math.max(0, s.life).toFixed(2) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(x, y, 1 + (1 - s.life) * 5, 0, TAU); ctx.stroke();
+      }
+    };
+    return g;
+  }
+
+  /* shadowed area against time, in billions of years ago */
+  const psr = t => t >= 3.4 ? 0 : t >= 2.1 ? 0.5 * (3.4 - t) / 1.3 : 0.5 + 0.5 * (2.1 - t) / 2.1;
+  const psrWords = t => t >= 3.4 ? 'negligible' : t > 2.1 ? 'less than half of today’s area'
+    : t === 2.1 ? 'about half of today’s area' : t > 0 ? 'more than half of today’s area' : 'today’s area';
+  const whenWords = t => t === 0 ? 'today' : t.toFixed(1) + ' billion years ago';
+
+  const demos = [];
+
+  /* ================= A. Grain ================= */
+  (() => {
+    const cv = makeCanvas('cGrain', 0.5, 0.8);
+    const r0 = rng(7);
+    const K = [2, 3, 4, 5, 7].map(k => ({ k, a: (r0() - 0.5) * 0.17, p: r0() * TAU }));
+    const rad = th => 1 + K.reduce((s, o) => s + o.a * Math.cos(o.k * th + o.p), 0);
+    const protons = [], fixed = [], leaving = [];
+    let nH = 0, nW = 0, nL = 0, acc = 0;
+    const geom = () => ({ cx: cv.W * 0.58, cy: cv.H * 0.5, r: Math.min(cv.W * 0.27, cv.H * 0.36) });
+    function blob(ctx, q, s) {
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const th = i / 120 * TAU, r = rad(th) * q.r * s;
+        const x = q.cx + r * Math.cos(th), y = q.cy + r * Math.sin(th);
+        if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+      ctx.closePath();
+    }
+    const update = dt => {
+      const q = geom(), left = -q.cx / q.r, span = cv.H / q.r;
+      acc += dt * 16;
+      while (acc > 1) { acc--; protons.push({ x: left - 0.1, y: (Math.random() - 0.5) * span, d: -1 }); }
+      for (const p of protons) {
+        const step = dt * 2.6; p.x += step;
+        if (p.d < 0) {
+          if (Math.hypot(p.x, p.y) < rad(Math.atan2(p.y, p.x))) p.d = 0.015 + Math.random() * 0.085;
+        } else { p.d -= step; if (p.d <= 0) { p.done = true; fixed.push({ x: p.x, y: p.y, age: 0 }); nH++; } }
+        if (p.x > (cv.W - q.cx) / q.r + 0.2) p.done = true;
+      }
+      for (let i = protons.length - 1; i >= 0; i--) if (protons[i].done) protons.splice(i, 1);
+      for (const f of fixed) { const was = f.age < 0.8; f.age += dt; if (was && f.age >= 0.8) nW++; }
+      while (fixed.length > 240) {
+        const f = fixed.shift(), m = Math.hypot(f.x, f.y) || 1;
+        leaving.push({ x: f.x, y: f.y, vx: f.x / m * 0.45, vy: f.y / m * 0.45 - 0.1, life: 1 }); nL++;
+      }
+      for (const l of leaving) { l.x += l.vx * dt; l.y += l.vy * dt; l.life -= dt / 3.5; }
+      while (leaving.length && leaving[0].life <= 0) leaving.shift();
+      setText($('gH'), nH); setText($('gW'), nW); setText($('gL'), nL);
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv, q = geom();
+      ctx.clearRect(0, 0, W, H);
+      blob(ctx, q, 1); ctx.fillStyle = '#57514a'; ctx.fill();
+      blob(ctx, q, 0.86); ctx.fillStyle = '#2b2927'; ctx.fill();
+      ctx.strokeStyle = 'rgba(240,225,170,0.55)'; ctx.lineWidth = 1;
+      for (const p of protons) {
+        const x = q.cx + p.x * q.r, y = q.cy + p.y * q.r;
+        ctx.beginPath(); ctx.moveTo(x - 9, y); ctx.lineTo(x, y); ctx.stroke();
+      }
+      for (const f of fixed) {
+        const k = Math.min(1, f.age / 0.8);
+        ctx.fillStyle = k < 1 ? 'rgba(245,230,170,0.95)' : '#8fd0ee';
+        ctx.beginPath(); ctx.arc(q.cx + f.x * q.r, q.cy + f.y * q.r, k < 1 ? 1.4 : 1.9, 0, TAU); ctx.fill();
+      }
+      for (const l of leaving) {
+        ctx.fillStyle = 'rgba(159,214,240,' + Math.max(0, l.life).toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(q.cx + l.x * q.r, q.cy + l.y * q.r, 2, 0, TAU); ctx.fill();
+      }
+      label(ctx, 'Solar wind: hydrogen nuclei', 10, 18, 'left', 'rgba(240,225,170,0.7)');
+      label(ctx, 'Grain interior', q.cx + q.r * 0.15, q.cy + 4, 'center');
+      // leader to the skin
+      const th = -0.5, rx = q.cx + rad(th) * q.r * 0.93 * Math.cos(th), ry = q.cy + rad(th) * q.r * 0.93 * Math.sin(th);
+      const lx = Math.min(W - 10, q.cx + q.r * 1.25), ly = Math.max(16, q.cy - q.r * 0.95);
+      ctx.strokeStyle = 'rgba(138,148,163,0.7)'; ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(lx, ly + 4); ctx.stroke();
+      label(ctx, 'Outer skin', lx, ly, 'right');
+    };
+    demos.push({ cv, update, draw, auto: true });
+  })();
+
+  /* ================= B. Hop ================= */
+  (() => {
+    const cv = makeCanvas('cHop', 0.62, 1.05), g = Globe(cv), msg = $('hopMsg');
+    const daySpot = () => 1.5 * PI + (Math.random() * 2 - 1) * 0.95;
+    g.onHero = (ev, p) => {
+      const n = p.hops + (p.hops === 1 ? ' hop' : ' hops');
+      if (ev === 'lost') msg.textContent = 'Broken apart by sunlight after ' + n + '.';
+      else if (ev === 'n') msg.textContent = 'Landed in permanent shadow at the north pole after ' + n + '. It stays.';
+      else if (ev === 's') msg.textContent = 'Landed in permanent shadow at the south pole after ' + n + '. It stays.';
+      else if (ev === 'night') msg.textContent = n + '. Landed in the dark. It waits for sunrise.';
+      else msg.textContent = n + '. Still in sunlight.';
+    };
+    const one = () => { g.paths.length = 0; for (const p of g.parts) p.hero = false; g.release(daySpot(), { hero: true }); msg.textContent = 'One molecule, released on the day side.'; };
+    $('hopOne').onclick = one;
+    $('hopMany').onclick = () => { for (let i = 0; i < 500; i++) g.release(daySpot(), { wait: Math.random() * 2.5 }); };
+    $('hopClear').onclick = () => { g.clear(); msg.textContent = ''; };
+    const update = dt => {
+      g.update(dt);
+      setText($('hRel'), g.counts.rel); setText($('hLost'), g.counts.lost); setText($('hMov'), g.moving());
+      setText($('hN'), g.counts.n); setText($('hS'), g.counts.s);
+    };
+    let started = false;
+    demos.push({ cv, update, draw: g.draw, onFirst: () => { if (!started && !REDUCE) { started = true; one(); } } });
+  })();
+
+  /* ================= C. Comet ================= */
+  (() => {
+    const cv = makeCanvas('cComet', 0.62, 1.05), g = Globe(cv), msg = $('cMsg');
+    const era = $('cEra'), boxes = [...$('cTraps').children], AGES = [3.2, 2.7, 2.1, 1.5, 0.9, 0.4];
+    let comet = null, flash = 0, hitAt = null;
+    const T = () => (40 - era.value) / 10;
+    function refresh() {
+      const t = T();
+      g.trapScale = psr(t);
+      $('cWhen').textContent = whenWords(t);
+      $('cShadow').textContent = 'Permanent shadow: ' + psrWords(t);
+      boxes.forEach((b, i) => { b.className = AGES[i] > t ? (hitAt === t ? 'layer' : '') : 'absent'; });
+    }
+    era.oninput = () => { hitAt = null; g.clear(); msg.textContent = ''; refresh(); };
+    $('cGo').onclick = () => {
+      g.clear(); hitAt = null; refresh();
+      comet = { a: 1.5 * PI + (Math.random() * 2 - 1) * 0.9, t: 0 };
+      msg.textContent = '';
+    };
+    const update = dt => {
+      if (comet) {
+        comet.t += dt / 0.7;
+        if (comet.t >= 1) {
+          for (let i = 0; i < 400; i++) g.release(comet.a, { burst: 0.5, wait: Math.random() * 0.25 });
+          g.atm = 1; flash = 1; hitAt = T(); comet.done = true;
+          const t = hitAt;
+          msg.textContent = t >= 3.4
+            ? 'There is no permanent shadow yet. The vapor has nowhere to stay, and all of it is lost.'
+            : 'The traps that existed each take one layer, all of the same age. The 2026 survey found something else: the older the shadow, the more of it shows ice.';
+          refresh();
+        }
+        if (comet.done) comet = null;
+      }
+      g.atm *= Math.exp(-dt / 3); flash = Math.max(0, flash - dt * 2.5);
+      g.update(dt);
+      setText($('cMov'), g.moving()); setText($('cLost'), g.counts.lost); setText($('cHeld'), g.counts.n + g.counts.s);
+    };
+    const draw = () => {
+      g.draw();
+      const { ctx } = cv, q = g.geom();
+      if (comet) {
+        const [x0, y0] = g.pos(comet.a, 1.3 * (1 - comet.t)), [x1, y1] = g.pos(comet.a, 1.3 * (1 - comet.t) + 0.35);
+        const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+        gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(1, 'rgba(159,214,240,0)');
+        ctx.strokeStyle = gr; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+      if (flash > 0 && g.lastHit != null) {
+        const [x, y] = g.pos(g.lastHit, 0);
+        ctx.fillStyle = 'rgba(255,255,255,' + flash.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(x, y, q.R * 0.25 * (1.2 - flash), 0, TAU); ctx.fill();
+      }
+      if (comet) g.lastHit = comet.a;
+    };
+    refresh();
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= D. Column ================= */
+  (() => {
+    const cv = makeCanvas('cCol', 0.52, 0.95);
+    const COLS = 110, ROWS = 64, DUR = 24;
+    const ICE = [182, 224, 243];
+    const palette = [];
+    for (let s = 0; s < 6; s++) for (let k = 0; k < 20; k++) {
+      const f = Math.pow(k / 19, 0.8), b = [50 + s * 6, 54 + s * 6, 62 + s * 6];
+      palette.push('rgb(' + b.map((v, i) => Math.round(v + (ICE[i] - v) * f)).join(',') + ')');
+    }
+    let cols, rand, T, done, run = 0, fx;
+    function reset() {
+      run++; rand = rng(run * 7919 + 13);
+      cols = Array.from({ length: COLS }, () => []); T = 0; done = false; fx = [];
+      setText($('colRun'), run);
+    }
+    function ice() {
+      const ph = rand() * TAU;
+      for (let x = 0; x < COLS; x++)
+        if (0.5 + 0.5 * Math.sin(x * 0.09 + ph) + 0.25 * Math.sin(x * 0.31 + ph * 3) > 0.28) { cols[x].push(0.82 + rand() * 0.15); cols[x].push(0.82 + rand() * 0.15); }
+      fx.push({ type: 'ice', life: 1, xs: Array.from({ length: 14 }, () => rand()) });
+    }
+    function ejecta() {
+      const shade = 1 + Math.floor(rand() * 5), base = 2 + rand() * 6, p1 = rand() * TAU, p2 = rand() * TAU;
+      for (let x = 0; x < COLS; x++) {
+        const col = cols[x];
+        const th = Math.max(1, Math.round(base * (1 + 0.15 * Math.sin(x * 0.07 + p1))));
+        const m = Math.min(col.length, Math.round(th * 0.9));
+        const o = Math.round(m * (0.5 + 0.5 * Math.sin(x * 0.16 + p2)));
+        const th1 = Math.round(th * 0.45);
+        const lifted = o ? col.splice(col.length - o, o) : [];
+        for (let i = 0; i < th1; i++) col.push(shade);
+        for (const c of lifted) { const s = Math.floor(c); col.push(s + (c - s) * 0.8); }
+        for (let i = th1; i < th; i++) col.push(shade);
+      }
+      fx.push({ type: 'ejecta', life: 1 });
+    }
+    function small() {
+      const x0 = Math.floor(rand() * COLS), r = 2 + Math.floor(rand() * rand() * 8);
+      const bowl = []; let sum = 0, n = 0;
+      for (let dx = -r; dx <= r; dx++) {
+        const x = x0 + dx; if (x < 0 || x >= COLS) continue;
+        const col = cols[x], d = Math.min(col.length, 1 + Math.round(r * 0.7 * (1 - (dx / r) * (dx / r))));
+        for (let i = col.length - d; i < col.length; i++) { sum += col[i] - Math.floor(col[i]); n++; }
+        bowl.push([col, d]);
+      }
+      if (!n) return;
+      const mean = sum / n * 0.5;
+      for (const [col, d] of bowl) for (let i = col.length - d; i < col.length; i++) col[i] = Math.floor(col[i]) + mean;
+      fx.push({ type: 'hit', life: 1, x: x0, r });
+    }
+    function step(dt) {
+      if (done) return;
+      T += dt / DUR; if (T >= 1) { T = 1; done = true; }
+      if (rand() < dt * (1.4 - 1.3 * T)) ice();
+      if (rand() < dt * 0.42) ejecta();
+      let n = dt * 5; while (n > 0) { if (rand() < n) small(); n--; }
+    }
+    const update = dt => {
+      step(dt);
+      for (const f of fx) f.life -= dt * (f.type === 'ejecta' ? 1.6 : 3);
+      fx = fx.filter(f => f.life > 0);
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv;
+      ctx.clearRect(0, 0, W, H);
+      const groundY = H - 44, sky = 26, ch = (groundY - sky) / ROWS, cw = W / COLS;
+      let top = 0;
+      for (let x = 0; x < COLS; x++) {
+        const col = cols[x]; if (col.length > top) top = col.length;
+        for (let i = 0; i < col.length; i++) {
+          const c = col[i], s = Math.floor(c), f = c - s;
+          ctx.fillStyle = palette[s * 20 + Math.min(19, Math.round(f * 19))];
+          ctx.fillRect(x * cw, groundY - (i + 1) * ch, cw + 0.6, ch + 0.6);
+        }
+      }
+      ctx.fillStyle = '#191d25'; ctx.fillRect(0, groundY, W, 12);
+      const topY = groundY - top * ch;
+      for (const f of fx) {
+        if (f.type === 'ejecta') {
+          const gr = ctx.createLinearGradient(0, topY - 46, 0, topY + 6);
+          gr.addColorStop(0, 'rgba(170,150,120,0)'); gr.addColorStop(1, 'rgba(170,150,120,' + (0.5 * f.life).toFixed(2) + ')');
+          ctx.fillStyle = gr; ctx.fillRect(0, topY - 46, W, 52);
+        } else if (f.type === 'hit') {
+          const y = groundY - cols[f.x].length * ch;
+          ctx.fillStyle = 'rgba(255,240,210,' + (0.8 * f.life).toFixed(2) + ')';
+          ctx.beginPath(); ctx.arc((f.x + 0.5) * cw, y, f.r * cw * (1.1 - f.life * 0.6), PI, TAU); ctx.fill();
+        } else {
+          ctx.strokeStyle = 'rgba(182,224,243,' + (0.6 * f.life).toFixed(2) + ')'; ctx.lineWidth = 1;
+          for (const u of f.xs) { const y = topY - 8 - 30 * f.life; ctx.beginPath(); ctx.moveTo(u * W, y); ctx.lineTo(u * W, y + 9); ctx.stroke(); }
+        }
+      }
+      // time bar
+      const by = H - 12, bx0 = 12, bx1 = W - 12;
+      ctx.strokeStyle = 'rgba(217,225,234,0.15)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(bx0, by); ctx.lineTo(bx1, by); ctx.stroke();
+      ctx.strokeStyle = '#6fb6d8'; ctx.beginPath(); ctx.moveTo(bx0, by); ctx.lineTo(bx0 + (bx1 - bx0) * T, by); ctx.stroke();
+      label(ctx, 'Shadow forms', bx0, by - 8, 'left'); label(ctx, 'Today', bx1, by - 8, 'right');
+    };
+    reset();
+    if (REDUCE) while (!done) step(0.03);
+    $('colAgain').onclick = () => { reset(); if (REDUCE) while (!done) step(0.03); };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= E. Volcano ================= */
+  (() => {
+    const cv = makeCanvas('cVol', 0.62, 1.05), g = Globe(cv), msg = $('vMsg'), era = $('vEra');
+    const VENT = 5.0;
+    const haze = Array.from({ length: 140 }, () => ({ a: Math.random() * TAU, h: 0.02 + Math.random() * 0.2, w: (Math.random() - 0.5) * 0.5 }));
+    let mode = null, t = 0, emitted = 0;
+    const T = () => 4 - era.value / 10;
+    function refresh() {
+      const tt = T(); g.trapScale = psr(tt);
+      $('vWhen').textContent = whenWords(tt);
+      $('vShadow').textContent = 'Permanent shadow: ' + psrWords(tt);
+    }
+    era.oninput = () => { mode = null; g.clear(); msg.textContent = ''; refresh(); };
+    $('vSmall').onclick = () => { g.clear(); mode = 'small'; t = 0; emitted = 0; msg.textContent = 'Too little gas for the molecules to collide. Each one hops alone, and most are lost.'; };
+    $('vBig').onclick = () => { g.clear(); mode = 'big'; t = 0; msg.textContent = 'Gas is released faster than the Moon can lose it. The molecules collide, and for a time there is an atmosphere.'; };
+    const update = dt => {
+      t += dt;
+      if (mode === 'small') {
+        while (t < 4.5 && emitted < t * 12) { g.release(VENT, { wait: 0 }); emitted++; }
+      } else if (mode === 'big') {
+        if (t < 5) g.atm += dt * (1 - g.atm) * 0.9; else g.atm *= Math.exp(-dt / 2.6);
+        if (g.atm > 0.2) {
+          g.nightFrost = Math.min(1, g.nightFrost + dt * 0.3);
+          g.looseFrost = Math.min(1, g.looseFrost + dt * 0.3);
+          g.scalarN += dt * 0.06 * g.trapScale; g.scalarS += dt * 0.12 * g.trapScale;
+          if (t >= 5) msg.textContent = 'The eruption has ended and the atmosphere is thinning. In the model it lasts about 2,500 years.';
+        } else if (t > 5) {
+          g.nightFrost *= Math.exp(-dt / 1.4); g.looseFrost *= Math.exp(-dt / 1.4);
+          msg.textContent = g.trapScale > 0
+            ? 'The atmosphere is gone, and the frost in sunlit places has gone with it. The frost in the cold traps stays.'
+            : 'The atmosphere is gone. There is no permanent shadow yet, so the polar frost goes too, unless something buries it first.';
+        }
+        for (const hz of haze) hz.a += hz.w * dt;
+      }
+      g.update(dt);
+    };
+    const draw = () => {
+      g.draw();
+      const { ctx } = cv, q = g.geom();
+      if (mode === 'big' && g.atm > 0.02) {
+        ctx.fillStyle = 'rgba(190,225,245,' + (0.7 * g.atm).toFixed(2) + ')';
+        const n = Math.round(haze.length * Math.min(1, g.atm * 1.2));
+        for (let i = 0; i < n; i++) { const [x, y] = g.pos(haze[i].a, haze[i].h); ctx.beginPath(); ctx.arc(x, y, 1.2, 0, TAU); ctx.fill(); }
+      }
+      const erupting = (mode === 'big' && t < 5) || (mode === 'small' && t < 4.5);
+      const [vx, vy] = g.pos(VENT, 0);
+      if (erupting) {
+        const big = mode === 'big' ? 1 : 0.45, [px, py] = g.pos(VENT, 0.3 * big);
+        const gr = ctx.createRadialGradient(vx, vy, 0, vx, vy, q.R * 0.34 * big);
+        gr.addColorStop(0, 'rgba(255,170,90,0.9)'); gr.addColorStop(0.3, 'rgba(255,120,60,0.35)'); gr.addColorStop(1, 'rgba(255,120,60,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc((vx + px) / 2, (vy + py) / 2, q.R * 0.34 * big, 0, TAU); ctx.fill();
+      }
+      ctx.fillStyle = erupting ? '#ffd9a0' : '#5a3a2a';
+      ctx.beginPath(); ctx.arc(vx, vy, 3, 0, TAU); ctx.fill();
+    };
+    refresh();
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= F. Polar wander ================= */
+  (() => {
+    const cv = makeCanvas('cWander', 0.5, 1.9), msg = $('wMsg'), DUR = 11;
+    const r = rng(5), mk = () => Array.from({ length: 20 }, () => [r() * TAU, Math.sqrt(r()) * 0.95, 0.03 + r() * r() * 0.14]);
+    const discs = [{ name: 'North polar region', off: [-0.3, -0.18], cr: mk() }, { name: 'South polar region', off: [0.3, 0.18], cr: mk() }];
+    let t = REDUCE ? DUR : 0;
+    $('wAgain').onclick = () => { t = 0; };
+    const clamp = v => Math.max(0, Math.min(1, v)), smooth = v => v * v * (3 - 2 * v);
+    const update = dt => {
+      t = Math.min(DUR, t + dt);
+      setText(msg, t < 4.3 ? 'Hydrogen collects around the spin pole, where the ground is coldest.'
+        : t < 8.6 ? 'The spin axis shifts. The ground keeps what it already holds.'
+        : 'Today the hydrogen sits off the pole, displaced in opposite directions at the two ends of the Moon.');
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv, narrow = W < 560;
+      ctx.clearRect(0, 0, W, H);
+      const R = narrow ? Math.min(W * 0.4, H * 0.21) : Math.min(W * 0.21, H * 0.4);
+      const grow = clamp(t / 4), move = smooth(clamp((t - 4.5) / 4));
+      discs.forEach((d, i) => {
+        const cx = narrow ? W / 2 : W * (i ? 0.73 : 0.27), cy = narrow ? H * (i ? 0.76 : 0.27) : H * 0.52;
+        const ox = cx + d.off[0] * R, oy = cy + d.off[1] * R;
+        const px = cx + d.off[0] * R * (1 - move), py = cy + d.off[1] * R * (1 - move);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip();
+        ctx.fillStyle = '#2a3039'; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        for (const c of d.cr) { ctx.beginPath(); ctx.arc(cx + Math.sin(c[0]) * c[1] * R, cy - Math.cos(c[0]) * c[1] * R, c[2] * R, 0, TAU); ctx.fill(); }
+        if (grow > 0) {
+          const rr = R * 0.5 * Math.sqrt(grow), gr = ctx.createRadialGradient(ox, oy, 0, ox, oy, rr);
+          const a = 0.85 * grow * (1 - 0.2 * move);
+          gr.addColorStop(0, 'rgba(150,210,238,' + a.toFixed(2) + ')'); gr.addColorStop(0.55, 'rgba(111,182,216,' + (a * 0.55).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(111,182,216,0)');
+          ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(ox, oy, rr, 0, TAU); ctx.fill();
+        }
+        ctx.strokeStyle = 'rgba(217,225,234,0.28)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+        for (const k of [0.33, 0.66, 1.0, 1.33]) { ctx.beginPath(); ctx.arc(px, py, R * k, 0, TAU); ctx.stroke(); }
+        ctx.setLineDash([]);
+        ctx.restore();
+        ctx.strokeStyle = 'rgba(217,225,234,0.25)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+        if (move > 0.08) {
+          ctx.strokeStyle = 'rgba(217,225,234,0.6)'; ctx.setLineDash([2, 3]);
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(px, py); ctx.stroke(); ctx.setLineDash([]);
+          ctx.beginPath(); ctx.arc(ox, oy, 4, 0, TAU); ctx.stroke();
+          label(ctx, 'Earlier pole', ox, oy + (d.off[1] < 0 ? -10 : 18), 'center', 'rgba(217,225,234,0.8)');
+        }
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(px - 7, py); ctx.lineTo(px + 7, py); ctx.moveTo(px, py - 7); ctx.lineTo(px, py + 7); ctx.stroke();
+        label(ctx, move > 0.9 ? 'Spin pole today' : 'Spin pole', px, py + (d.off[1] < 0 ? 22 : -13), 'center', '#ffffff');
+        label(ctx, d.name, cx, cy - R - 12, 'center');
+      });
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= G. Closing column ================= */
+  (() => {
+    const cv = makeCanvas('cAll', 0.72, 1.5), msg = $('allMsg'), DUR = 21;
+    const r = rng(23);
+    const lenses = Array.from({ length: 16 }, (_, i) => ({ d: (i + r() * 0.8) / 16.5, x: r() * 0.85, w: 0.12 + r() * 0.3, h: 0.3 + r() * 0.5 }));
+    const frost = Array.from({ length: 7 }, () => [r(), 0.02 + r() * 0.05]);
+    const strata = Array.from({ length: 26 }, () => [r(), r() * TAU]);
+    const TOOLS = [['Infrared, UV', 'millimeters', 0.03], ['Neutrons', 'about 1 m', 0.36], ['LCROSS', '1 to 3 m', 1], ['Radar', 'a few m', 1]];
+    let t = REDUCE ? DUR : 0;
+    $('allAgain').onclick = () => { t = 0; };
+    const clamp = v => Math.max(0, Math.min(1, v)), ph = (a, b) => clamp((t - a) / (b - a));
+    const update = dt => {
+      t = Math.min(DUR, t + dt);
+      setText(msg, t < 3 ? 'Four to two billion years ago. In one model, eruptions lay down thick frost at the poles. It survives only if it is buried before it is lost.'
+        : t < 9 ? 'Since then. Impacts deliver ice a little at a time, and ejecta from impacts elsewhere buries it and breaks it into layers.'
+        : t < 12.5 ? 'Near the surface the soil is churned and dry. On top there is patchy frost, and a thin film of water made by the solar wind.'
+        : t < 16.5 ? 'What has been measured: millimeters, a meter, one to three meters at one place, a few meters by radar.'
+        : t < 18.5 ? 'Everything deeper is proposed by models. None of it has been observed.'
+        : 'A seismic survey could reach that depth. No seismometer has ever operated near a lunar pole.');
+    };
+    function band(ctx, x0, x1, yTop, yBot, p, color) {
+      if (p <= 0) return;
+      ctx.fillStyle = color; ctx.fillRect(x0, yBot - (yBot - yTop) * p, x1 - x0, (yBot - yTop) * p);
+    }
+    function tag(ctx, text, x, y, color) {
+      ctx.font = '10px ' + MONO; ctx.textAlign = 'left';
+      const w = ctx.measureText(text.toUpperCase()).width;
+      ctx.fillStyle = 'rgba(8,12,18,0.78)'; ctx.fillRect(x - 5, y - 11, w + 10, 15);
+      ctx.fillStyle = color || '#d9e1ea'; ctx.fillText(text.toUpperCase(), x, y);
+    }
+    const draw = () => {
+      const { ctx, W, H } = cv;
+      ctx.clearRect(0, 0, W, H);
+      const yS = 64, yB = H - 34, h = yB - yS, Y = f => yS + h * f;
+      const zone = 0.2;                       // top three meters, enlarged
+      // bottom up
+      band(ctx, 0, W, Y(0.93), yB, 1, '#14171d');
+      const pV = ph(0.3, 3);
+      band(ctx, 0, W, Y(0.72), Y(0.93), pV, '#a9d3e8');
+      const pE = ph(3, 4.5);
+      band(ctx, 0, W, Y(0.66), Y(0.72), pE, '#3b4048');
+      const pL = ph(4.5, 9);
+      band(ctx, 0, W, Y(0.36), Y(0.66), pL, '#434851');
+      const lTop = Y(0.36), lBot = Y(0.66), lh = lBot - lTop;
+      ctx.fillStyle = '#b6e0f3';
+      for (const L of lenses) {
+        if (1 - L.d > pL) continue;
+        const hh = lh / 16.5 * L.h, y = lTop + L.d * (lh - hh);
+        ctx.beginPath(); ctx.ellipse((L.x + L.w / 2) * W, y + hh / 2, L.w * W / 2, hh / 2 + 1, 0, 0, TAU); ctx.fill();
+      }
+      const pM = ph(9, 10.5);
+      band(ctx, 0, W, yS, Y(0.36), pM, '#4b5059');
+      if (pM > 0) {
+        ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = 1;
+        for (const [f, p0] of strata) {
+          const y = Y(0.36) - (Y(0.36) - yS) * f; if (f > pM) continue;
+          ctx.beginPath(); for (let x = 0; x <= W; x += 12) { const yy = y + Math.sin(x * 0.03 + p0) * 3; if (x) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); } ctx.stroke();
+        }
+      }
+      const pF = ph(10.5, 12);
+      if (pF > 0) {
+        ctx.fillStyle = 'rgba(201,236,250,' + pF.toFixed(2) + ')';
+        for (const [x, w] of frost) ctx.fillRect(x * W, yS - 1, w * W, 3);
+        ctx.strokeStyle = 'rgba(111,182,216,' + (0.7 * pF).toFixed(2) + ')'; ctx.setLineDash([1, 3]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, yS + 3); ctx.lineTo(W, yS + 3); ctx.stroke(); ctx.setLineDash([]);
+      }
+      // unobserved
+      const pD = ph(16.5, 17.5), yD = Y(zone);
+      if (pD > 0) {
+        ctx.fillStyle = 'rgba(8,12,18,' + (0.36 * pD).toFixed(2) + ')'; ctx.fillRect(0, yD, W, yB - yD);
+        ctx.strokeStyle = 'rgba(255,255,255,' + pD.toFixed(2) + ')'; ctx.setLineDash([2, 5]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, yD); ctx.lineTo(W * pD, yD); ctx.stroke(); ctx.setLineDash([]);
+        if (pD >= 1) {
+          ctx.font = '10px ' + MONO; ctx.textAlign = 'left';
+          const a = 'MEASURED: THE TOP THREE METERS', b = 'PROPOSED BY MODELS, NOT OBSERVED: TENS TO HUNDREDS OF METERS', bs = 'NOT OBSERVED: TO HUNDREDS OF METERS';
+          const bb = ctx.measureText(b).width < W - 24 ? b : bs;
+          for (const [s, y] of [[a, yD - 7], [bb, yD + 15]]) {
+            const w = ctx.measureText(s).width;
+            ctx.fillStyle = 'rgba(8,12,18,0.78)'; ctx.fillRect(7, y - 11, w + 10, 15);
+            ctx.fillStyle = '#ffffff'; ctx.fillText(s, 12, y);
+          }
+        }
+      }
+      // layer names
+      if (pV > 0.6) tag(ctx, 'Volcanic frost, if buried in time', 12, Y(0.83) + 4);
+      if (pL > 0.6) tag(ctx, 'Impact ice between dry ejecta, broken up', 12, Y(0.51) + 4);
+      if (pM > 0.6) tag(ctx, 'Dry, churned soil', 12, Y(0.31) + 4);
+      // instruments
+      TOOLS.forEach((T, i) => {
+        const p = ph(12.5 + i * 0.9, 13.4 + i * 0.9); if (p <= 0) return;
+        const x = W * (0.14 + i * 0.24), depth = Math.max(3, (yD - yS) * T[2]) * p;
+        ctx.strokeStyle = '#f0e1aa'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x, yS - 12); ctx.lineTo(x, yS + depth); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x - 5, yS + depth); ctx.lineTo(x + 5, yS + depth); ctx.stroke();
+        label(ctx, T[0], x, yS - 34, 'center', '#f0e1aa'); label(ctx, T[1], x, yS - 21, 'center', 'rgba(240,225,170,0.75)');
+      });
+      // seismic
+      const pS = ph(18.5, 21);
+      if (pS > 0) {
+        ctx.save(); ctx.beginPath(); ctx.rect(0, yS, W, yB - yS); ctx.clip();
+        for (let k = 0; k < 4; k++) {
+          const rr = h * 1.1 * ((pS * 1.6 + k * 0.22) % 1.1), a = Math.max(0, 0.7 * (1 - rr / (h * 1.1))) * Math.sin(PI * pS);
+          ctx.strokeStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(W * 0.5, yS, rr, 0, PI); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      // surface line and time bar
+      ctx.strokeStyle = 'rgba(217,225,234,0.35)'; ctx.lineWidth = 1;
+      if (pM >= 1) { ctx.beginPath(); ctx.moveTo(0, yS); ctx.lineTo(W, yS); ctx.stroke(); }
+      const by = H - 12, bx0 = 12, bx1 = W - 12, tb = clamp(t / 12);
+      ctx.strokeStyle = 'rgba(217,225,234,0.15)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(bx0, by); ctx.lineTo(bx1, by); ctx.stroke();
+      ctx.strokeStyle = '#6fb6d8'; ctx.beginPath(); ctx.moveTo(bx0, by); ctx.lineTo(bx0 + (bx1 - bx0) * tb, by); ctx.stroke();
+      label(ctx, '4 billion years ago', bx0, by - 8, 'left'); label(ctx, 'Today', bx1, by - 8, 'right');
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= Loop ================= */
+  const io = new IntersectionObserver(es => {
+    for (const e of es) {
+      const d = demos.find(d => d.cv.c === e.target);
+      d.cv.visible = e.isIntersecting;
+      if (e.isIntersecting && d.onFirst) { d.onFirst(); d.onFirst = null; }
+    }
+  }, { rootMargin: '100px' });
+  demos.forEach(d => io.observe(d.cv.c));
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const d of demos) if (d.cv.visible) { if (!(REDUCE && d.auto)) d.update(dt); d.draw(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
