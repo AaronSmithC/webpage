@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Water or Cryogens: Supplying a LEO Hydrolox Depot — Aegis Station</title>
-<meta name="description" content="A first-order trade for a hydrogen-oxygen propellant depot in low Earth orbit: launch finished cryogens, or launch water and split it in orbit. Mass balance, power, storage time, transfer, and what decides it. A strategic note from Aegis Station.">
+<meta name="description" content="A first-order trade for a hydrogen-oxygen propellant depot in low Earth orbit: launch finished cryogens, or launch water and split it in orbit. Mass balance, power, storage time, transfer, what decides it, and what changes when hydrogen and methane ships share the depot. A strategic note from Aegis Station.">
 <meta property="og:title" content="Water or Cryogens: Supplying a LEO Hydrolox Depot — Aegis Station">
-<meta property="og:description" content="Launch finished cryogens, or launch water and split it in orbit. The mass balance, the power plant, the storage break-even, and the cooling comparison that decides it.">
+<meta property="og:description" content="Launch finished cryogens, or launch water and split it in orbit. The mass balance, the power plant, the storage break-even, the cooling comparison that decides it, and the mixed-traffic case.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://aegisstation.com/leo-hydrolox-depot-trade.html">
 <meta property="og:image" content="https://aegisstation.com/images/moon-is-for-hero.jpg">
@@ -218,7 +218,7 @@
   <div class="wrap">
     <div class="eyebrow">Orbital Logistics</div>
     <h1>Water or Cryogens: Supplying a LEO Hydrolox Depot</h1>
-    <p class="dek">A hydrogen-oxygen depot in low Earth orbit can be stocked two ways: launch the propellant finished, or launch water and split it in orbit. <strong>Supplied from Earth, the finished cryogens win, and the reason is cooling, not mass.</strong></p>
+    <p class="dek">A hydrogen-oxygen depot in low Earth orbit can be stocked two ways: launch the propellant finished, or launch water and split it in orbit. <strong>For hydrogen ships alone the finished cryogens win, and the reason is cooling, not mass. With methane ships in the traffic, the mass argument against water goes away.</strong></p>
   </div>
 </header>
 
@@ -351,7 +351,38 @@
 
     <p>What water offers in low Earth orbit is operational. The tanker is inert, so it can fly on any launcher, wait on any pad, and approach the depot as a low-hazard visitor. The stock does not degrade while a customer slips. Those are real advantages, and they are bought with a power plant of 150 kW and a liquefier that has not flown.</p>
 
-    <h2><span class="num">08</span>What else is in the trade</h2>
+    <h2><span class="num">08</span>Mixed traffic</h2>
+
+    <p>The trade so far has one kind of customer. The ships now being built to go to the Moon by way of a fill in low Earth orbit are of two kinds. Blue Origin&rsquo;s lander and the transporter that fuels it burn hydrogen and oxygen. SpaceX&rsquo;s Starship burns methane and oxygen. A depot on that route would see both, and they want complementary things.</p>
+
+    <p>Oxygen is the common product. It is 86% of what a hydrogen ship loads and 78% of what a methane ship loads, and it is the easy cryogen to hold. Hydrogen is a second product for one kind of customer. Methane is the other kind&rsquo;s own business.</p>
+
+    <p>That changes the mass balance of section 02. Water gives about eight kilograms of oxygen for each kilogram of hydrogen, and a hydrogen ship takes six of them. The other two go to the methane ship. The water is used completely when oxygen sold on its own comes to a little over a quarter of the hydrolox sold, about 28% by mass.</p>
+
+    <table class="flows">
+      <thead>
+        <tr><th>Per 100 t of hydrolox sold</th><th class="n">t</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Water split</td><td class="n">127.7</td></tr>
+        <tr><td>Hydrogen, to the hydrogen ship</td><td class="n">14.3</td></tr>
+        <tr><td>Oxygen, to the hydrogen ship</td><td class="n">85.7</td></tr>
+        <tr><td>Oxygen, to a methane ship</td><td class="n">27.7</td></tr>
+        <tr class="total"><td>Left over</td><td class="n">0</td></tr>
+      </tbody>
+    </table>
+
+    <p>Past that point the balance tips the other way. A methane fleet&rsquo;s appetite for oxygen is far larger than 28% of any likely hydrogen traffic, and oxygen beyond the balance is better launched as oxygen than split from water, since splitting more water for it would leave hydrogen with no buyer. So a depot for mixed traffic stocks launched oxygen as its bulk product and splits water only as far as its hydrogen customers require.</p>
+
+    <div class="pull">Launch the oxygen. Split water for the hydrogen. The methane ship takes what the hydrogen ship leaves.</div>
+
+    <p>The rule for when to split is the one <a href="lunet.html">LUNET</a>, the node network on this site, is built around: water is the buffer, oxygen is inventory, and hydrogen is a short-dwell commodity made near its use. In orbit that means starting the plant when a hydrogen ship is due and banking the oxygen that comes with it. Hydrogen then spends days in a tank instead of months, which takes the hardest storage problem off the table.</p>
+
+    <p>It is paid for in plant. Filling 20 tonnes of hydrolox in 30 days, on the assumptions of section 04, draws about 360 kW while the fill runs, against 150 kW for the same plant working steadily through the year. Making hydrogen to order trades time in the tank for size of liquefier, and the cooling comparison of section 07 still stands: the liquefier is the larger 20 K machine. What mixed traffic removes is the penalty on lift. With the spare oxygen sold, water and launched cryogens deliver the same propellant for the same mass, and the choice for the hydrogen is between a small cooler that holds it and a large plant that makes it when asked.</p>
+
+    <p>Both operators plan to carry their own propellant on their own tankers. A depot they do not own earns its place as shared infrastructure once departures are regular: a buffer between launches that come in bursts and windows that do not move, in a plane that more than one fleet uses.</p>
+
+    <h2><span class="num">09</span>What else is in the trade</h2>
 
     <ul class="recs">
       <li><strong>The orbit plane.</strong> A depot serves the plane it is in, and that plane precesses. Customers launch into it, on its windows.</li>
@@ -360,16 +391,16 @@
       <li><strong>Hydrogen itself.</strong> It leaks, it embrittles, and its low density means a large tank area for every kilogram stored.</li>
       <li><strong>Use of the boil-off.</strong> Vented hydrogen can hold the orbit and cool the oxygen tank on its way out, which softens the storage penalty in the ground-made case.</li>
       <li><strong>Electrolysis without gravity.</strong> It has flown at kilograms a day for crew oxygen. A depot needs hundreds of kilograms a day, with gas and liquid separated and the gases dried before they are chilled.</li>
-      <li><strong>Demand.</strong> Hydrogen-oxygen customers in low orbit are few. Most refuelling now planned is methane.</li>
+      <li><strong>Demand.</strong> Hydrogen customers in low orbit are few, and both kinds of operator now plan to supply themselves. Section 08 is the case that they do not.</li>
     </ul>
 
-    <h2><span class="num">09</span>Why the answer changes at the Moon</h2>
+    <h2><span class="num">10</span>Why the answer changes at the Moon</h2>
 
     <p>The same arithmetic, run where the water starts on the Moon, comes out the other way, and for reasons this note has already met. The water does not pay Earth launch. The Earth is not filling half the sky with heat. The oxygen and the hydrogen both have buyers in the vehicles that work there. And the plant that splits water is the one the rest of the <a href="waterlogistics.html">water chain</a> is built to feed.</p>
 
-    <p>A water-splitting depot in low Earth orbit would probably be the lunar depot built in the wrong place first. It could be worth building there as a rehearsal, since every one of its parts would be the same. As a way to put hydrogen and oxygen in low orbit from the ground, it is not the cheaper one.</p>
+    <p>A water-splitting depot in low Earth orbit would probably be the lunar depot built in the wrong place first. It could be worth building there as a rehearsal, since every one of its parts would be the same. For hydrogen ships alone it is probably not the cheaper way to put propellant in low orbit from the ground. With methane ships taking the spare oxygen it gives up nothing in lift, and what remains is the plant against the hold.</p>
 
-    <p class="note">First-order figures, December 2026. Assumed: mixture ratio 6.0; electrolysis 55 kWh per kg of hydrogen; liquefaction 25 kWh per kg of hydrogen and 1 kWh per kg of oxygen; 5 kW each for tank cooling and housekeeping; 62% of the orbit in sunlight; 90% through the batteries; 250 W/m&sup2; of array; 250 to 350 W/m&sup2; of radiator; about 1 MJ/kg removed at 20 K in liquefaction. Tank heat leak, cooler efficiency, drag, and cost are not modelled. The break-even table counts hydrogen boil-off only.</p>
+    <p class="note">First-order figures, December 2026. Assumed: mixture ratio 6.0; electrolysis 55 kWh per kg of hydrogen; liquefaction 25 kWh per kg of hydrogen and 1 kWh per kg of oxygen; 5 kW each for tank cooling and housekeeping; 62% of the orbit in sunlight; 90% through the batteries; 250 W/m&sup2; of array; 250 to 350 W/m&sup2; of radiator; about 1 MJ/kg removed at 20 K in liquefaction. Tank heat leak, cooler efficiency, drag, and cost are not modelled. The break-even table counts hydrogen boil-off only. The 30-day fill in section 08 uses the same energy figures and a methane-oxygen mixture ratio of 3.6. Vehicle propellants are as their builders have published them; fill sizes and flight counts are not used.</p>
 
   </div>
 </main>
