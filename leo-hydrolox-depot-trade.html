@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water or Cryogens: Supplying a LEO Hydrolox Depot — Aegis Station</title>
+<meta name="description" content="A first-order trade for a hydrogen-oxygen propellant depot in low Earth orbit: launch finished cryogens, or launch water and split it in orbit. Mass balance, power, storage time, transfer, and what decides it. A strategic note from Aegis Station.">
+<meta property="og:title" content="Water or Cryogens: Supplying a LEO Hydrolox Depot — Aegis Station">
+<meta property="og:description" content="Launch finished cryogens, or launch water and split it in orbit. The mass balance, the power plant, the storage break-even, and the cooling comparison that decides it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aegisstation.com/leo-hydrolox-depot-trade.html">
+<meta property="og:image" content="https://aegisstation.com/images/moon-is-for-hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e15;
+    --bg-panel:  #0e141d;
+    --ink:       #d9e1ea;
+    --ink-dim:   #8a94a3;
+    --water:     #6fb6d8;
+    --water-deep:#3f7f9e;
+    --hair:      rgba(217, 225, 234, 0.12);
+    --hair-soft: rgba(217, 225, 234, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 1.14rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--water); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---- Masthead strip ---- */
+  .masthead {
+    border-bottom: 1px solid var(--hair);
+    background: rgba(10, 14, 21, 0.9);
+  }
+  .masthead .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 3.4rem;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand a { color: var(--ink); }
+  .brand a:hover { color: var(--water); }
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Hero ---- */
+  header.hero {
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(63, 127, 158, 0.16), transparent 60%),
+      var(--bg);
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  header.hero .wrap { padding-top: 5rem; padding-bottom: 3.2rem; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--water); margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: #eef3f8;
+  }
+  .dek {
+    margin-top: 1.6rem;
+    font-size: 1.2rem; line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 34rem;
+  }
+  .dek strong { color: var(--ink); font-weight: 500; }
+
+  /* ---- Body ---- */
+  main .wrap { padding-top: 3.5rem; padding-bottom: 2rem; }
+
+  main p { margin-bottom: 1.5rem; }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em;
+    color: #eef3f8;
+    margin: 3.2rem 0 1.3rem;
+    padding-top: 0.4rem;
+  }
+  h2 .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; font-weight: 400;
+    color: var(--water-deep);
+    letter-spacing: 0.1em;
+    margin-right: 0.8rem;
+    vertical-align: 0.28em;
+  }
+
+  em { color: var(--ink); font-style: italic; }
+
+  .pull {
+    margin: 3rem 0;
+    padding: 1.6rem 0 1.6rem 1.6rem;
+    border-left: 2px solid var(--water);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: 1.55rem; line-height: 1.35; letter-spacing: -0.01em;
+    color: #eef3f8;
+  }
+
+  ol.recs, ul.recs {
+    margin: 0 0 1.8rem 1.4rem;
+    padding: 0;
+  }
+  ol.recs li, ul.recs li {
+    margin-bottom: 0.9rem;
+    padding-left: 0.3rem;
+  }
+  ol.recs li strong, ul.recs li strong { color: #eef3f8; font-weight: 500; }
+
+  .note {
+    margin-top: 2.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--hair-soft);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem; line-height: 1.7; letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    margin-top: 3rem;
+    border-top: 1px solid var(--hair);
+    background: var(--bg-panel);
+  }
+  footer .wrap { padding-top: 2.4rem; padding-bottom: 4rem; }
+  .sig {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink); font-size: 0.98rem; font-weight: 500;
+  }
+  .sig span { color: var(--ink-dim); font-weight: 400; }
+  .backrow {
+    margin-top: 1.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; gap: 1.4rem; flex-wrap: wrap;
+  }
+  .backrow a { color: var(--ink-dim); }
+  .backrow a:hover { color: var(--water); }
+
+  @media (max-width: 600px) {
+    body { font-size: 1.06rem; }
+    header.hero .wrap { padding-top: 3.5rem; padding-bottom: 2.4rem; }
+    .pull { font-size: 1.3rem; }
+    h2 .num { display: block; margin: 0 0 0.3rem; }
+  }
+
+  table.flows {
+    width: 100%; border-collapse: collapse;
+    margin: 1.6rem 0 2.2rem;
+    font-size: 0.93rem; line-height: 1.5;
+  }
+  table.flows th, table.flows td {
+    text-align: left; vertical-align: top;
+    padding: 0.7rem 0.8rem 0.7rem 0;
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  table.flows th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-dim); font-weight: 400;
+    border-bottom: 1px solid var(--hair);
+  }
+  table.flows td:first-child { color: #eef3f8; font-weight: 500; }
+  table.flows td.n, table.flows th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.flows td.dim { color: var(--ink-dim); font-size: 0.86rem; }
+  table.flows tr.total td { border-top: 1px solid var(--hair); color: #eef3f8; font-weight: 500; }
+  @media (max-width: 600px) {
+    table.flows { font-size: 0.86rem; }
+    table.flows th, table.flows td { padding-right: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Aegis Station</a></div>
+    <div class="kicker">Strategic Note</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Orbital Logistics</div>
+    <h1>Water or Cryogens: Supplying a LEO Hydrolox Depot</h1>
+    <p class="dek">A hydrogen-oxygen depot in low Earth orbit can be stocked two ways: launch the propellant finished, or launch water and split it in orbit. <strong>Supplied from Earth, the finished cryogens win, and the reason is cooling, not mass.</strong></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p>The depot on this site sits in lunar orbit and is fed with lunar water. Its <a href="lunar_orbital_depot.html">technical page</a> and its <a href="lunar-orbital-propellant-depot.html">capability note</a> take orbital electrolysis as given, because at the Moon the water is already there and launch cost drops out of the equation. This note asks the same question one step closer to home, where that assumption does not hold. In low Earth orbit every kilogram comes up from the ground, and the propellant could be made on the ground before it leaves.</p>
+
+    <p>What follows is a first-order trade. The arithmetic is typed out and the assumptions are stated. There is no thermal model, no sized hardware, and no cost model behind it.</p>
+
+    <h2><span class="num">01</span>The two ways to stock it</h2>
+
+    <table class="flows">
+      <thead>
+        <tr><th></th><th>Made on the ground</th><th>Split in orbit</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>What launches</td>
+          <td>Liquid hydrogen and liquid oxygen. Bulk density about 360 kg/m&sup3;, and boiling from the pad onward.</td>
+          <td>Water. 1,000 kg/m&sup3;, inert, indifferent to a slipped launch date.</td>
+        </tr>
+        <tr>
+          <td>What is stored</td>
+          <td>The whole stock is cryogenic. Hydrogen at 20 K is the hard part.</td>
+          <td>The stock is water. Only a working buffer is cryogenic.</td>
+        </tr>
+        <tr>
+          <td>What the depot carries</td>
+          <td>Tanks, insulation, coolers.</td>
+          <td>All of that, plus electrolysers, dryers, liquefiers, and the arrays and radiators to run them.</td>
+        </tr>
+        <tr>
+          <td>Cryogenic transfers</td>
+          <td>Two: tanker to depot, depot to customer.</td>
+          <td>One, after a water transfer that is routine.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2><span class="num">02</span>The mass balance</h2>
+
+    <p>Water is one part hydrogen to eight parts oxygen by mass. A hydrogen-oxygen engine burns nearer one to six. The <a href="lunar_tanker_fleet.html">tanker</a> on this site assumes 6. So water arrives short of hydrogen for the engine it feeds, and because hydrogen is the limiting ingredient, every missing kilogram of it leaves six kilograms of oxygen with nothing to burn.</p>
+
+    <table class="flows">
+      <thead>
+        <tr><th>Per tonne of water launched</th><th class="n">kg</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hydrogen out</td><td class="n">112</td></tr>
+        <tr><td>Oxygen out</td><td class="n">888</td></tr>
+        <tr><td>Oxygen burned at 6:1</td><td class="n">671</td></tr>
+        <tr><td>Hydrolox propellant</td><td class="n">783</td></tr>
+        <tr><td>Oxygen left over</td><td class="n">217</td></tr>
+      </tbody>
+    </table>
+
+    <p>A tonne of hydrolox delivered therefore takes 1.28 tonnes of water launched. At 5.5:1 the leftover rises from 22% to 27%. Adding 36 kg of launched liquid hydrogen to each tonne of water would use every kilogram of oxygen, at the price of flying a cryogenic hydrogen tanker after all.</p>
+
+    <h2><span class="num">03</span>Is the leftover oxygen waste?</h2>
+
+    <p>Hauling the oxygen is not the waste. Oxygen is 86% of hydrolox propellant by mass and has to come up one way or the other, and water is the densest way to launch hydrogen there is: 112 kg of it in a cubic metre, against 71 for the liquid.</p>
+
+    <p>Nor is the leftover waste if it sells. Oxygen is a consumable everywhere beyond the atmosphere. Anything leaving low orbit on chemical propulsion needs oxidiser, and a methane-oxygen vehicle burning at about 3.6:1 is 78% oxygen by mass. Liquid oxygen is also the easy cryogen to keep: it sits at 90 K, where holding it without loss is a modest cooling job. A depot that sells hydrolox to some customers and oxygen alone to others uses all of its water, and the 28% penalty on lift disappears.</p>
+
+    <div class="pull">The leftover oxygen is inventory, not waste, provided a customer comes to the orbit it is in.</div>
+
+    <p>Three conditions sit on that.</p>
+
+    <ul class="recs">
+      <li><strong>It has to be where the customer is.</strong> A depot is in one orbit plane. Oxygen in low Earth orbit serves departures from that orbit. Carrying it out to the Moon costs most of its own mass in propellant.</li>
+      <li><strong>The buyer has to exist.</strong> Selling oxygen alone needs vehicles that launch with their fuel aboard and tanks meant to be topped off in orbit.</li>
+      <li><strong>Further out, hydrogen is the scarce one.</strong> Lunar regolith is more than 40% oxygen by mass and lunar water is 89%. Oxygen is what cislunar space will have most of. It is why the depot page calls hydrogen a product and not a byproduct.</li>
+    </ul>
+
+    <h2><span class="num">04</span>The power plant</h2>
+
+    <p>Take a depot that delivers 100 tonnes of hydrolox a year at 6:1. That is 128 tonnes of water in, 14.3 tonnes of hydrogen and 85.7 of oxygen out as propellant, and 274 kg a day.</p>
+
+    <table class="flows">
+      <thead>
+        <tr><th>Load</th><th>Assumed</th><th class="n">MWh / yr</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Electrolysis</td><td class="dim">55 kWh per kg of hydrogen</td><td class="n">786</td></tr>
+        <tr><td>Hydrogen liquefaction</td><td class="dim">25 kWh per kg, an allowance for a small liquefier in orbit, about twice a large plant on the ground</td><td class="n">357</td></tr>
+        <tr><td>Oxygen liquefaction</td><td class="dim">1 kWh per kg, the burned share only</td><td class="n">86</td></tr>
+        <tr><td>Keeping the tanks cold</td><td class="dim">5 kW</td><td class="n">44</td></tr>
+        <tr><td>Housekeeping</td><td class="dim">5 kW</td><td class="n">44</td></tr>
+        <tr class="total"><td>Total</td><td></td><td class="n">1,316</td></tr>
+      </tbody>
+    </table>
+
+    <p>That is 150 kW around the clock, or 13 kWh for each kilogram of propellant. With the orbit in sunlight 62% of the time and 10% lost through the batteries, the array is about 270 kW, on the order of 1,100 m&sup2; at 250 W/m&sup2;. Of the energy put in, about 64 kW leaves as chemical energy in the propellant and about 86 kW has to be radiated away, which is 250 to 350 m&sup2; of radiator at 250 to 350 W/m&sup2;. Liquefying the leftover oxygen for sale adds 28 MWh a year, about 2%.</p>
+
+    <p>The plant makes propellant slowly and customers take it all at once. A 20-tonne fill is 73 days of production. So the depot that splits water still stores cryogens; it stores fewer of them, for a time set by how large the plant is.</p>
+
+    <h2><span class="num">05</span>Storage time</h2>
+
+    <p>Low Earth orbit is a poor place to keep anything cold. The Earth fills half the sky and radiates heat that a sunshield does not block. In the ground-made case the whole stock sits in that environment as a cryogen, and hydrogen that boils away takes six times its mass in oxygen out of use, so a loss of some percentage of the hydrogen is a loss of the same percentage of the propellant.</p>
+
+    <p>Water gives up 22% of its mass at the start, if the leftover oxygen finds no buyer. Launched cryogens catch up with that loss after a dwell that depends on how fast the hydrogen boils:</p>
+
+    <table class="flows">
+      <thead>
+        <tr><th>Hydrogen boil-off, uncooled</th><th class="n">Dwell to break even</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1% a day</td><td class="n">24 days</td></tr>
+        <tr><td>0.3% a day</td><td class="n">81 days</td></tr>
+        <tr><td>0.1% a day</td><td class="n">244 days</td></tr>
+      </tbody>
+    </table>
+
+    <p>With coolers holding the hydrogen at zero loss, launched cryogens never fall behind on lift. The table leaves out chilldown losses and the heavier tankage of a cryogenic tanker, both of which favour water a little.</p>
+
+    <h2><span class="num">06</span>Transfer</h2>
+
+    <p>Either depot hands a cryogen to a customer in weightlessness, and the list of what that takes is the same for both: the liquid has to be found, by settling the tank under a small acceleration or by a capillary acquisition device; the line and the receiving tank have to be chilled, which spends propellant each time; the tank has to be filled without venting liquid; and the quantity has to be gauged without gravity to say where the surface is. Gauging is also the custody question. A depot that sells propellant produces a number that supplier and customer both accept, which is the requirement the <a href="lunar-orbital-propellant-depot.html">capability note</a> writes as custody-transfer metering.</p>
+
+    <p>The difference is the count. The ground-made case does all of that twice, once to fill the depot and once to empty it, and pays the chilldown twice. The water case does it once, after a water transfer of a kind spacecraft already do.</p>
+
+    <h2><span class="num">07</span>What decides it</h2>
+
+    <p>Liquefying 14.3 tonnes of hydrogen a year means removing, at the cold end alone, about a megajoule from every kilogram: the latent heat and the heat of ortho-para conversion. That is on the order of 450 W of cooling at 20 K, continuously. Keeping an insulated tank of launched hydrogen from boiling is a matter of intercepting its heat leak, which for a depot of this size is tens of watts at the same temperature.</p>
+
+    <div class="pull">A depot that can liquefy its own hydrogen could keep launched hydrogen cold ten times over.</div>
+
+    <p>The hard technology in either depot is cooling at 20 K, and splitting water in orbit needs about ten times as much of it as storing what was liquefied on the ground. With that cooling in hand, the ground-made depot loses nothing in storage and carries no penalty on lift. Supplied from Earth, it is the simpler machine and the lighter one.</p>
+
+    <p>What water offers in low Earth orbit is operational. The tanker is inert, so it can fly on any launcher, wait on any pad, and approach the depot as a low-hazard visitor. The stock does not degrade while a customer slips. Those are real advantages, and they are bought with a power plant of 150 kW and a liquefier that has not flown.</p>
+
+    <h2><span class="num">08</span>What else is in the trade</h2>
+
+    <ul class="recs">
+      <li><strong>The orbit plane.</strong> A depot serves the plane it is in, and that plane precesses. Customers launch into it, on its windows.</li>
+      <li><strong>Drag.</strong> A thousand square metres of array and large tanks at low altitude cost propellant to keep up. Higher orbits cost tanker payload and add debris exposure.</li>
+      <li><strong>Debris and micrometeoroids.</strong> Large, thin, cold tanks, parked for years.</li>
+      <li><strong>Hydrogen itself.</strong> It leaks, it embrittles, and its low density means a large tank area for every kilogram stored.</li>
+      <li><strong>Use of the boil-off.</strong> Vented hydrogen can hold the orbit and cool the oxygen tank on its way out, which softens the storage penalty in the ground-made case.</li>
+      <li><strong>Electrolysis without gravity.</strong> It has flown at kilograms a day for crew oxygen. A depot needs hundreds of kilograms a day, with gas and liquid separated and the gases dried before they are chilled.</li>
+      <li><strong>Demand.</strong> Hydrogen-oxygen customers in low orbit are few. Most refuelling now planned is methane.</li>
+    </ul>
+
+    <h2><span class="num">09</span>Why the answer changes at the Moon</h2>
+
+    <p>The same arithmetic, run where the water starts on the Moon, comes out the other way, and for reasons this note has already met. The water does not pay Earth launch. The Earth is not filling half the sky with heat. The oxygen and the hydrogen both have buyers in the vehicles that work there. And the plant that splits water is the one the rest of the <a href="waterlogistics.html">water chain</a> is built to feed.</p>
+
+    <p>A water-splitting depot in low Earth orbit would probably be the lunar depot built in the wrong place first. It could be worth building there as a rehearsal, since every one of its parts would be the same. As a way to put hydrogen and oxygen in low orbit from the ground, it is not the cheaper one.</p>
+
+    <p class="note">First-order figures, December 2026. Assumed: mixture ratio 6.0; electrolysis 55 kWh per kg of hydrogen; liquefaction 25 kWh per kg of hydrogen and 1 kWh per kg of oxygen; 5 kW each for tank cooling and housekeeping; 62% of the orbit in sunlight; 90% through the batteries; 250 W/m&sup2; of array; 250 to 350 W/m&sup2; of radiator; about 1 MJ/kg removed at 20 K in liquefaction. Tank heat leak, cooler efficiency, drag, and cost are not modelled. The break-even table counts hydrogen boil-off only.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">A.S. <span>&mdash; Principal Architect, Aegis Station</span></div>
+    <div class="backrow">
+      <a href="lunar_orbital_depot.html">Lunar Orbital Depot</a>
+      <a href="lunar-orbital-propellant-depot.html">Propellant Depot (LOPD)</a>
+      <a href="waterlogistics.html">Water Logistics</a>
+      <a href="lunar_tanker_fleet.html">Tanker Fleet</a>
+      <a href="index.html">&larr; Home</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
