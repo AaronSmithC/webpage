@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Power and the Pipe — Aegis Station</title>
+<meta name="description" content="A lunar water refinery needs about two gigawatts where the Sun barely rises. Four ways to supply it: reactors at the pole, solar fields with lines to the pole, and a pipe that takes the water to the daylight.">
+<meta property="og:title" content="The Power and the Pipe — Aegis Station">
+<meta property="og:description" content="A lunar water refinery needs about two gigawatts where the Sun barely rises. Four ways to supply it: reactors at the pole, solar fields with lines to the pole, and a pipe that takes the water to the daylight.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aegisstation.com/the-power-and-the-pipe.html">
+<meta property="og:image" content="https://aegisstation.com/images/moon-water-crater-rim.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e15;
+    --bg-panel:  #0e141d;
+    --ink:       #d9e1ea;
+    --ink-dim:   #8a94a3;
+    --water:     #6fb6d8;
+    --water-deep:#3f7f9e;
+    --hair:      rgba(217, 225, 234, 0.12);
+    --hair-soft: rgba(217, 225, 234, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 1.14rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--water); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---- Masthead strip ---- */
+  .masthead {
+    border-bottom: 1px solid var(--hair);
+    background: rgba(10, 14, 21, 0.9);
+  }
+  .masthead .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 3.4rem;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand a { color: var(--ink); }
+  .brand a:hover { color: var(--water); }
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Hero ---- */
+  header.hero {
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(63, 127, 158, 0.16), transparent 60%),
+      var(--bg);
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  header.hero .wrap { padding-top: 5rem; padding-bottom: 3.2rem; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--water); margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: #eef3f8;
+  }
+  .dek {
+    margin-top: 1.6rem;
+    font-size: 1.2rem; line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 34rem;
+  }
+  .dek strong { color: var(--ink); font-weight: 500; }
+
+  /* ---- Body ---- */
+  main .wrap { padding-top: 3.5rem; padding-bottom: 2rem; }
+
+  main p { margin-bottom: 1.5rem; }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em;
+    color: #eef3f8;
+    margin: 3.2rem 0 1.3rem;
+    padding-top: 0.4rem;
+  }
+  h2 .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; font-weight: 400;
+    color: var(--water-deep);
+    letter-spacing: 0.1em;
+    margin-right: 0.8rem;
+    vertical-align: 0.28em;
+  }
+
+  em { color: var(--ink); font-style: italic; }
+
+  .pull {
+    margin: 3rem 0;
+    padding: 1.6rem 0 1.6rem 1.6rem;
+    border-left: 2px solid var(--water);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: 1.55rem; line-height: 1.35; letter-spacing: -0.01em;
+    color: #eef3f8;
+  }
+
+  ol.recs {
+    margin: 0 0 1.8rem 1.4rem;
+    padding: 0;
+  }
+  ol.recs li {
+    margin-bottom: 0.9rem;
+    padding-left: 0.3rem;
+  }
+  ol.recs li strong { color: #eef3f8; font-weight: 500; }
+
+  .note {
+    margin-top: 2.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--hair-soft);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem; line-height: 1.7; letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    margin-top: 3rem;
+    border-top: 1px solid var(--hair);
+    background: var(--bg-panel);
+  }
+  footer .wrap { padding-top: 2.4rem; padding-bottom: 4rem; }
+  .sig {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink); font-size: 0.98rem; font-weight: 500;
+  }
+  .sig span { color: var(--ink-dim); font-weight: 400; }
+  .backrow {
+    margin-top: 1.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; gap: 1.4rem; flex-wrap: wrap;
+  }
+  .backrow a { color: var(--ink-dim); }
+  .backrow a:hover { color: var(--water); }
+
+  @media (max-width: 600px) {
+    body { font-size: 1.06rem; }
+    header.hero .wrap { padding-top: 3.5rem; padding-bottom: 2.4rem; }
+    .pull { font-size: 1.3rem; }
+    h2 .num { display: block; margin: 0 0 0.3rem; }
+  }
+
+  table.flows {
+    width: 100%; border-collapse: collapse;
+    margin: 1.6rem 0 2.2rem;
+    font-size: 0.93rem; line-height: 1.5;
+  }
+  table.flows th, table.flows td {
+    text-align: left; vertical-align: top;
+    padding: 0.7rem 0.8rem 0.7rem 0;
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  table.flows th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-dim); font-weight: 400;
+    border-bottom: 1px solid var(--hair);
+  }
+  table.flows td:first-child { color: #eef3f8; font-weight: 500; white-space: nowrap; }
+  table.flows td:last-child { color: var(--ink-dim); font-size: 0.86rem; }
+  @media (max-width: 600px) {
+    table.flows, table.flows thead, table.flows tbody, table.flows tr, table.flows th, table.flows td { display: block; }
+    table.flows thead { display: none; }
+    table.flows tr { padding: 0.9rem 0; border-bottom: 1px solid var(--hair-soft); }
+    table.flows td { border: 0; padding: 0.2rem 0; }
+    table.flows td:first-child { white-space: normal; }
+  }
+  ol.recs li a, p.note a { color: var(--water); }
+  .wrap-wide { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+  figure.art { margin: 0; }
+  main figure.art { margin: 2.6rem 0 3rem; }
+  .hero-art { border-bottom: 1px solid var(--hair-soft); padding: 3rem 0; background: var(--bg); }
+  figure.art img, figure.art svg {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--hair-soft);
+    border-radius: 4px;
+  }
+  figure.art figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+
+  figure.art svg text { font-family: 'IBM Plex Mono', monospace; }
+  /* ---- Demo figure ---- */
+  figure.demo { margin: 2.6rem 0 3rem; }
+  figure.demo canvas {
+    display: block; width: 100%;
+    background: #080c12;
+    border: 1px solid var(--hair-soft); border-radius: 4px;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem;
+    margin-top: 0.8rem;
+  }
+  .controls button {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); background: var(--bg-panel);
+    border: 1px solid var(--hair); border-radius: 3px;
+    padding: 0.55rem 0.9rem; cursor: pointer;
+  }
+  .controls button:hover { border-color: var(--water); color: #fff; }
+  .controls label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.06em; color: var(--ink-dim);
+    display: flex; flex-direction: column; gap: 0.3rem; flex: 1 1 16rem;
+  }
+  .controls input[type=range] { width: 100%; accent-color: var(--water); }
+  .controls label b { color: var(--ink); font-weight: 500; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem;
+    letter-spacing: 0.04em; color: var(--ink-dim);
+  }
+  .stats b { color: var(--ink); font-weight: 500; }
+  .status {
+    margin-top: 0.8rem; min-height: 3.2em;
+    font-size: 0.98rem; line-height: 1.55; color: var(--ink);
+  }
+  figure.demo figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    line-height: 1.6; letter-spacing: 0.06em; color: var(--ink-dim);
+  }
+  .controls button[aria-pressed="true"] { border-color: var(--water); color: #fff; background: rgba(111, 182, 216, 0.14); }
+  .controls button:disabled { opacity: 0.4; cursor: default; }
+  .controls .group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Aegis Station</a></div>
+    <div class="kicker">Strategic Note</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Lunar Water</div>
+    <h1>The Power and the Pipe</h1>
+    <p class="dek">The ice is at the pole, where the Sun barely rises. The refinery that turns it into propellant needs about two gigawatts. <strong>Either the power is made at the pole, or it is brought there, or the water is taken to it.</strong> This note sets out what each would demand.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p><a href="waterlogistics.html">Lunar Water Logistics</a> states the load. The refinery beside the launch pads draws of order 1.5 GW, continuously, for electrolysis and for liquefying hydrogen and oxygen. Releasing the water from the ground takes another 300 to 500 MW of heat. The page&rsquo;s baseline for supplying it is one line: polar solar, with fission through the lunar night.</p>
+
+    <p>This note looks at that line and at the alternatives to it. The loads are the water page&rsquo;s. The lengths, areas, and masses below are this note&rsquo;s arithmetic on a smooth Moon, and real terrain will move them. Where a figure comes from someone else, the source is given.</p>
+
+    <h2><span class="num">01</span>Two loads in two places</h2>
+
+    <p>The heat is needed at the wells, on the floor of a permanently shadowed crater. The electricity is needed at the refinery, and the refinery is beside the pads. That is deliberate. Hydrogen is made a few meters from the tanker and burned within hours, so that nobody has to store it. The pads launch 82 times a day, around the clock.</p>
+
+    <p>So the refinery does not get to stop for the night. Whatever supplies it has to supply it all month.</p>
+
+    <p>One number sizes everything solar. Sunlight delivers about 1,360 watts per square meter, and a good panel facing it squarely returns about 400. Two gigawatts is five square kilometers of panel, held facing the Sun.</p>
+
+    <h2><span class="num">02</span>Sunlight at the pole</h2>
+
+    <p>The Moon&rsquo;s axis is tilted about a degree and a half, so at the pole the Sun circles the horizon and never climbs above it by more than that. Most ground is in shadow most of the time. A few high points are not. One spot on the rim of Shackleton crater is lit 86% of the year, and two areas less than 10 kilometers apart are lit, between them, 94% (Bussey et al. 2010). On the ridge between Shackleton and de Gerlache, a point 10 meters above the ground is lit more than 95% of the time, with dark spells of three to five days (Gl&auml;ser et al. 2014).</p>
+
+    <p>A panel there stands upright on a mast and turns to follow the Sun around. These are being built: arrays on masts up to 20 meters tall, in units of 10 to 50 kilowatts, and a cable to carry the power away from them. From a lit rim to the floor of the crater beside it is on the order of ten kilometers.</p>
+
+    <p>That is the right supply for everything in <a href="what-has-to-be-flown.html">What Has to Be Flown</a>. A survey needs kilowatts and a drill needs tens of kilowatts. It is not a supply for the refinery. The lit ground is a handful of patches a few hundred meters across. Five square kilometers of panel standing 20 meters tall is a wall 250 kilometers long, and with the Sun a degree and a half up, each mast shades the ground for 750 meters behind it.</p>
+
+    <h2><span class="num">03</span>Reactors at the pole</h2>
+
+    <p>At refinery scale, &ldquo;fission through the night&rdquo; becomes fission for nearly all of it. A reactor does not care about terrain or season, it sits where the load is, and nothing has to be carried far.</p>
+
+    <p>The unit now being sought for the Moon is 100 kilowatts, to be ready for launch around 2030. Two gigawatts is twenty thousand of those. The requirement is reactors of hundreds of megawatts each, on the lunar surface, rejecting two to three times their electrical output as heat with nothing but radiators to do it. No reactor of any size has run on the Moon.</p>
+
+    <p>One thing favors this arrangement that favors no other. Subliming ice needs only low-temperature heat, and a power plant beside the wells throws away several times the 300 to 500 MW the wells need. The water page leaves open whether extraction adds a third to the power plant or rides on its waste heat. With the plant at the pole, it can ride.</p>
+
+    <h2><span class="num">04</span>Power brought to the pole</h2>
+
+    <p>Sunlight is easier away from the pole, and a power line can carry it back.</p>
+
+    <p><strong>Fields close to the pole.</strong> Two fields on opposite sides of the pole take turns in daylight. At 85 degrees of latitude each is 150 kilometers from the pole. Each has to carry the whole load alone, so the array is built twice. The Sun reaches about five degrees there, which still means upright arrays that turn, spaced more than 200 meters apart.</p>
+
+    <p>Two fields leave a gap. In polar winter the Sun rides a degree and a half lower all month, and on a smooth Moon each field at 85 degrees is lit only about 40% of the time. Around each handover both are dark together for about three days, twice a month. Three fields spaced evenly around the pole close the gap. Each is still alone in the light for part of every month, so the array is built three times.</p>
+
+    <p><strong>Flat fields farther out.</strong> At lower latitude the Sun climbs high enough that panels can lie flat on the ground, with no masts, no tracking, and no spacing. That is the easiest array there is to build. A flat panel&rsquo;s output is zero at sunrise and sunset, so two fields are not enough. Three fields 120 degrees apart hold between 87% and 100% of one field&rsquo;s noon output all month, and each has to peak at about 2.3 GW.</p>
+
+  <figure class="demo">
+    <canvas id="cFields" role="img" aria-label="Animation of the lunar south pole seen from above, with the line between day and night turning through a month. Solar fields around the pole light up and go dark in turn. A chart beside the map shows the power from all fields through the month against the load. With two fields near the pole in winter, the power falls to nothing for about three days around each handover. With three fields it never does."></canvas>
+    <div class="controls">
+      <div class="group" role="group" aria-label="Where the fields are">
+        <button id="fldNear">Near the pole, turning</button>
+        <button id="fldFar">At 60&deg;, flat</button>
+      </div>
+      <div class="group" role="group" aria-label="How many fields">
+        <button id="fldTwo">Two fields</button>
+        <button id="fldThree">Three fields</button>
+      </div>
+      <div class="group" role="group" aria-label="Season at the pole">
+        <button id="fldWin">Winter</button>
+        <button id="fldSum">Summer</button>
+      </div>
+    </div>
+    <div class="stats">
+      <span>In the light now <b id="fldLit"></b></span>
+      <span>Short of the load <b id="fldShort"></b></span>
+    </div>
+    <div class="status" id="fldMsg"></div>
+    <figcaption>The pole from above through one month, and the power the fields deliver between them. Near the pole each field is sized to carry the whole load. At 60 degrees each is sized so that three hold it. A smooth Moon is assumed, with no hills and no horizon glow. Illustration, not a simulation.</figcaption>
+  </figure>
+
+    <table class="flows">
+      <thead>
+        <tr><th>Fields at</th><th>Area, each</th><th>Line, each</th><th>Line, all three</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>70&deg;</td><td>About 17 km&sup2;</td><td>About 600 km</td><td>About 1,800 km</td></tr>
+        <tr><td>60&deg;</td><td>About 11.5 km&sup2;</td><td>About 900 km</td><td>About 2,700 km</td></tr>
+        <tr><td>45&deg;</td><td>About 8 km&sup2;</td><td>About 1,400 km</td><td>About 4,100 km</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>The line.</strong> Earth carries gigawatts this far. The longest direct-current line runs about 3,300 kilometers at 1,100 kilovolts and carries 12 GW, and lines of this kind lose roughly 3% per 1,000 kilometers. Holding 2 GW to that loss at 800 kilovolts takes about 8 tonnes of aluminum per kilometer. Three lines from 60 degrees are about 22,000 tonnes of conductor.</p>
+
+    <p>That is not landed from Earth. It is made on the Moon or not at all. Highland soil, which is what the polar regions are made of, is about a quarter aluminum oxide by weight, bound up with calcium and silicon in the mineral anorthite. Heat alone does not free it. Electricity does, by pulling the oxygen off in a molten bath, and iron and silicon come out before the aluminum. On Earth, from a far richer feed, smelting takes 13 to 15 kilowatt-hours per kilogram. Aluminum has been made from simulated lunar soil in laboratories, and one company reports making wire from it. Nobody has made metal off Earth.</p>
+
+    <p>Two more things are unproven. A conductor has to be about 99.7% pure, because a little iron or silicon cuts its conductivity. And nobody has held hundreds of kilovolts in a vacuum over charged dust. Halving the voltage quadruples the metal.</p>
+
+    <h2><span class="num">05</span>Water taken to the power</h2>
+
+    <p>The other way round is to leave the power where the Sun is and move the water.</p>
+
+    <p><strong>The pipe is small.</strong> The node produces about 8,300 tonnes of water a day, which is 96 liters a second. That fits in a pipe 30 centimeters across at walking pace. Over 900 kilometers, to 60 degrees of latitude:</p>
+
+    <ol class="recs">
+      <li><strong>Pumping takes about 4 MW,</strong> with booster stations along the way. Lifting the water out of a crater four kilometers deep adds little in lunar gravity.</li>
+      <li><strong>It stays liquid.</strong> Vacuum is a good insulator. A wrapped pipe loses 1 to 2 MW over its whole length, which cools the water about four degrees from end to end.</li>
+      <li><strong>It weighs 7,000 to 17,000 tonnes in aluminum,</strong> depending on the pressure it is built for. Per kilometer that is about what the power line weighs. Unlike the line, it does not have to be pure.</li>
+      <li><strong>It must not stop.</strong> Still water freezes and splits the pipe. A wrapped pipe gives days to weeks before that happens, and in that time the line has to be drained or kept warm, above all where it crosses permanent shadow.</li>
+      <li><strong>The raw water is corrosive.</strong> It carries sulfur compounds and other frozen gases. Either the pipe is lined, or a first cleanup is done at the wellhead.</li>
+    </ol>
+
+  <figure class="demo">
+    <canvas id="cPipe" role="img" aria-label="Animation of a water pipe in section, running from wells on the floor of a permanently shadowed crater, up over the rim, and across sunlit ground to a refinery. While the water flows it stays warm. When the flow is stopped it cools, fastest in the shadowed stretch, then begins to freeze there, and in the end the ice splits the pipe."></canvas>
+    <div class="controls">
+      <button id="pipeStop">Stop the flow</button>
+      <button id="pipeGo">Restart the flow</button>
+    </div>
+    <div class="stats">
+      <span>Days stopped <b id="pDays">0</b></span>
+      <span>Coldest water <b id="pCold"></b></span>
+      <span>Ice <b id="pIce"></b></span>
+    </div>
+    <div class="status" id="pipeMsg"></div>
+    <figcaption>The pipe from the wells to the refinery. Stop the flow and watch how long there is to act. The days shown are this note&rsquo;s estimate for a wrapped pipe, and the point at which ice splits it is chosen for the drawing. Not to scale. Illustration, not a simulation.</figcaption>
+  </figure>
+
+    <p>Trucks do not replace it. The same water over the same distance is 83 loads of 100 tonnes every day, one leaving every 17 minutes, each gone for days across unpaved dust. Trucks suit the first small volumes, carried as blocks of ice.</p>
+
+    <p><strong>What moves with the refinery.</strong> The pads do, because the refinery is the pad. The tankers would fly from 60 degrees and not from the pole, and their route to orbit would have to be worked again.</p>
+
+    <p><strong>What the pipe does not do.</strong> It does not remove the night. Water keeps, and two weeks of it is about 120,000 tonnes of ice in a shaded pit. Hydrogen does not keep, and neither does electricity. A refinery at one sunlit site runs half the month, and so do its pads. Two sites on opposite sides of the Moon, each with its own pipe, keep the tankers flying from whichever is in daylight. That is the refinery and the pads built twice, and two pipes.</p>
+
+    <p>And it leaves the heat behind. The 300 to 500 MW for the wells is still needed at the pole, where the refinery&rsquo;s waste heat is no longer on hand to supply it. That is more than the lit rims can carry. It could be a reactor far smaller than the refinery would need. It could be sunlight itself: one study of Shackleton puts a 40-meter reflector on the rim at up to a megawatt delivered to the floor, which makes the wells&rsquo; heat some hundreds of reflectors (Stoica et al. 2017), and the heat still has to be taken down the hole.</p>
+
+    <h2><span class="num">06</span>The four arrangements</h2>
+
+
+  <figure class="demo">
+    <canvas id="cFour" role="img" aria-label="Animation of the lunar south pole seen from above, out to 60 degrees of latitude, turning through a month. One of four arrangements is shown at a time: reactors at the pole; three solar fields close to the pole; three flat solar fields at 60 degrees with long lines to the pole; and two refineries at 60 degrees fed by water pipes from the pole, with tankers flying from whichever refinery is in daylight."></canvas>
+    <div class="controls">
+      <div class="group" role="group" aria-label="Arrangement">
+        <button id="fourA">Reactors</button>
+        <button id="fourB">Fields at 85&deg;</button>
+        <button id="fourC">Flat fields at 60&deg;</button>
+        <button id="fourD">Water to the daylight</button>
+      </div>
+    </div>
+    <div class="stats">
+      <span>Day <b id="fourDay"></b></span>
+      <span><b id="fourStat"></b></span>
+    </div>
+    <div class="status" id="fourMsg"></div>
+    <figcaption>Four ways to supply the same load, seen from above the south pole through one month. Yellow is power, blue is water, and the white specks are tankers leaving. Not to scale. Illustration, not a simulation.</figcaption>
+  </figure>
+
+    <noscript>
+    <figure class="art">
+      <svg viewBox="0 0 720 620" role="img" aria-label="Four small maps looking down on the lunar south pole, each drawn out to 60 degrees of latitude. First: a power source at the pole itself. Second: three solar fields close to the pole at 85 degrees, joined to it by short lines. Third: three solar fields at 60 degrees, joined to the pole by lines about 900 kilometers long. Fourth: two refineries at 60 degrees on opposite sides, each fed by a water pipe from the pole, with a smaller heat source left at the pole." xmlns="http://www.w3.org/2000/svg">
+        <rect width="720" height="620" fill="#080c12"/>
+        <g transform="translate(190 170)">
+          <text x="0" y="-128" text-anchor="middle" fill="#d9e1ea" font-size="11" letter-spacing="0.6">REACTORS AT THE POLE</text>
+          <text x="0" y="-113" text-anchor="middle" fill="#8a94a3" font-size="10" letter-spacing="0.6">NOTHING MOVES FAR</text>
+          <circle r="100" fill="#10151d" stroke="rgba(217,225,234,0.25)"/>
+          <circle r="17" fill="none" stroke="rgba(217,225,234,0.18)" stroke-dasharray="2 3"/>
+          <circle r="9" fill="none" stroke="#f0e1aa" stroke-width="1.5"/>
+
+          <circle r="4" fill="#a9d3e8"/>
+        </g>
+        <g transform="translate(530 170)">
+          <text x="0" y="-128" text-anchor="middle" fill="#d9e1ea" font-size="11" letter-spacing="0.6">FIELDS AT 85&#176;</text>
+          <text x="0" y="-113" text-anchor="middle" fill="#8a94a3" font-size="10" letter-spacing="0.6">THREE LINES OF 150 KM</text>
+          <circle r="100" fill="#10151d" stroke="rgba(217,225,234,0.25)"/>
+          <circle r="17" fill="none" stroke="rgba(217,225,234,0.18)" stroke-dasharray="2 3"/>
+          <line x1="0" y1="0" x2="5.8" y2="-16.0" stroke="#f0e1aa" stroke-width="1.5"/>
+          <rect x="3.3" y="-18.5" width="5" height="5" fill="#f0e1aa"/>
+          <line x1="0" y1="0" x2="10.9" y2="13.0" stroke="#f0e1aa" stroke-width="1.5"/>
+          <rect x="8.4" y="10.5" width="5" height="5" fill="#f0e1aa"/>
+          <line x1="0" y1="0" x2="-16.7" y2="3.0" stroke="#f0e1aa" stroke-width="1.5"/>
+          <rect x="-19.2" y="0.5" width="5" height="5" fill="#f0e1aa"/>
+
+          <circle r="4" fill="#a9d3e8"/>
+        </g>
+        <g transform="translate(190 470)">
+          <text x="0" y="-128" text-anchor="middle" fill="#d9e1ea" font-size="11" letter-spacing="0.6">FLAT FIELDS AT 60&#176;</text>
+          <text x="0" y="-113" text-anchor="middle" fill="#8a94a3" font-size="10" letter-spacing="0.6">THREE LINES OF 900 KM</text>
+          <circle r="100" fill="#10151d" stroke="rgba(217,225,234,0.25)"/>
+          <circle r="17" fill="none" stroke="rgba(217,225,234,0.18)" stroke-dasharray="2 3"/>
+          <line x1="0" y1="0" x2="34.2" y2="-94.0" stroke="#f0e1aa" stroke-width="1.5"/>
+          <rect x="28.700000000000003" y="-99.5" width="11" height="11" fill="#f0e1aa"/>
+          <line x1="0" y1="0" x2="64.3" y2="76.6" stroke="#f0e1aa" stroke-width="1.5"/>
+          <rect x="58.8" y="71.1" width="11" height="11" fill="#f0e1aa"/>
+          <line x1="0" y1="0" x2="-98.5" y2="17.4" stroke="#f0e1aa" stroke-width="1.5"/>
+          <rect x="-104.0" y="11.899999999999999" width="11" height="11" fill="#f0e1aa"/>
+
+          <circle r="4" fill="#a9d3e8"/>
+        </g>
+        <g transform="translate(530 470)">
+          <text x="0" y="-128" text-anchor="middle" fill="#d9e1ea" font-size="11" letter-spacing="0.6">WATER TO THE DAYLIGHT</text>
+          <text x="0" y="-113" text-anchor="middle" fill="#8a94a3" font-size="10" letter-spacing="0.6">TWO PIPES OF 900 KM</text>
+          <circle r="100" fill="#10151d" stroke="rgba(217,225,234,0.25)"/>
+          <circle r="17" fill="none" stroke="rgba(217,225,234,0.18)" stroke-dasharray="2 3"/>
+          <line x1="0" y1="0" x2="94.0" y2="-34.2" stroke="#6fb6d8" stroke-width="2.5"/>
+          <rect x="88.5" y="-39.7" width="11" height="11" fill="#f0e1aa"/>
+          <circle cx="94.0" cy="-34.2" r="10" fill="none" stroke="#6fb6d8" stroke-width="1.2"/>
+          <line x1="0" y1="0" x2="-94.0" y2="34.2" stroke="#6fb6d8" stroke-width="2.5"/>
+          <rect x="-99.5" y="28.700000000000003" width="11" height="11" fill="#f0e1aa"/>
+          <circle cx="-94.0" cy="34.2" r="10" fill="none" stroke="#6fb6d8" stroke-width="1.2"/>
+          <circle r="9" fill="none" stroke="#f0e1aa" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+          <circle r="4" fill="#a9d3e8"/>
+        </g>
+        <g font-size="10" letter-spacing="0.6" fill="#8a94a3">
+          <rect x="246" y="597" width="9" height="9" fill="#f0e1aa"/><text x="261" y="605">POWER</text>
+          <line x1="318" y1="601" x2="340" y2="601" stroke="#f0e1aa" stroke-width="1.5"/><text x="346" y="605">POWER LINE</text>
+          <line x1="436" y1="601" x2="458" y2="601" stroke="#6fb6d8" stroke-width="2.5"/><text x="464" y="605">WATER</text>
+        </g>
+      </svg>
+      <figcaption>Four ways to supply the same load, seen from above the south pole and drawn out to 60 degrees of latitude. The dashed circle is 85 degrees. Schematic.</figcaption>
+    </figure>
+    </noscript>
+
+    <table class="flows">
+      <thead>
+        <tr><th>Arrangement</th><th>What it demands</th><th>What is unproven</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Reactors at the pole</td><td>About 2 GW of fission beside the wells and the pads. Waste heat can carry extraction.</td><td>Any reactor on the Moon. The unit being sought is 100 kW.</td></tr>
+        <tr><td>Fields at 85&deg;</td><td>Three fields of upright, turning arrays, each able to carry the whole load and each tens of square kilometers of ground. 450 km of line.</td><td>Arrays at this scale. A line of any length.</td></tr>
+        <tr><td>Flat fields at 60&deg;</td><td>Three paved fields of 11.5 km&sup2; and 2,700 km of line, about 22,000 t of conductor.</td><td>Metal made on the Moon, to conductor purity. High voltage over dust.</td></tr>
+        <tr><td>Water to the daylight</td><td>Two pipes of 900 km. The refinery and the pads built twice. 300 to 500 MW of heat still at the pole.</td><td>A pipe that cannot be allowed to freeze. Launching from 60&deg;.</td></tr>
+      </tbody>
+    </table>
+
+    <p>Reactors ask for the least hardware and the most that has never been done. The pipe asks for the most hardware and the least that is new: it is a water main, two solar fields, and plant the program already has to build once. The power lines sit between, and wait on a metal industry.</p>
+
+    <h2><span class="num">07</span>What decides it, and when</h2>
+
+    <p>Nothing here has to be decided before a deposit is found. The work of finding it runs on upright arrays on a lit rim and a cable, and that supply is being built now.</p>
+
+    <p>After that, three facts choose among the four. Where the deposit is, and how far from lit ground. Whether a reactor has run on the Moon by then, and at what size. Whether anyone has made metal there. The first comes from the survey. The other two are being worked on by people who are not waiting for this program.</p>
+
+    <p>The baseline stands as the water page states it. What this note adds is the size of what stands behind the phrase, and the arrangements that would take its place if the reactors are not there.</p>
+
+    <p class="note">Why this is on this site: the Aegis Station program gates on lunar water at industrial scale, and the water gates on power. This is the trade as it looks before a deposit has been found.</p>
+
+    <p class="note">Sources. Loads are from <a href="waterlogistics.html">Lunar Water Logistics</a>. Illumination figures are as given in each paper&rsquo;s abstract. Program and company figures are as announced.<br><br>
+    Bussey et al. 2010, <a href="https://ui.adsabs.harvard.edu/abs/2010Icar..208..558B">Icarus</a>.
+    Gl&auml;ser et al. 2014, <a href="https://ui.adsabs.harvard.edu/abs/2014Icar..243...78G">Icarus</a>.
+    Stoica et al. 2017, <a href="https://www.nasa.gov/directorates/stmd/niac/niac-studies/trans-formers-for-lunar-extreme-environments-ensuring-long-term-operations-in-regions-of-darkness-and-low-temperatures/">NASA Innovative Advanced Concepts</a>.
+    Crawford 2015, <a href="https://arxiv.org/abs/1410.6865">Lunar Resources: A Review</a>.
+    NASA, <a href="https://www.nasa.gov/technology/nasa-industry-to-mature-vertical-solar-array-technologies-for-lunar-surface/">Vertical Solar Array Technology</a>.
+    NASA, <a href="https://www.nasa.gov/general/nasa-seeks-industry-feedback-on-fission-surface-power/">Fission Surface Power</a>.
+    Blue Origin, <a href="https://www.blueorigin.com/news/blue-alchemist-powers-our-lunar-future/">Blue Alchemist</a>.
+    U.S. Department of Energy, <a href="https://www.energy.gov/sites/prod/files/2013/11/f4/al_theoretical.pdf">aluminum smelting energy</a>.
+    AVEVA, <a href="https://www.aveva.com/en/our-industrial-life/type/article/how-high-voltage-dc-could-rewire-the-global-grid/">direct-current line figures</a>.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">A.S. <span>&mdash; Principal Architect, Aegis Station</span></div>
+    <div class="backrow">
+      <a href="index.html">&larr; Home</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const TAU = Math.PI * 2, PI = Math.PI;
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MONO = "'IBM Plex Mono', monospace";
+  const $ = id => document.getElementById(id);
+  const setText = (el, v) => { v = String(v); if (el.textContent !== v) el.textContent = v; };
+  const clamp = v => Math.max(0, Math.min(1, v));
+
+  function rng(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function makeCanvas(id, aspectWide, aspectNarrow) {
+    const c = $(id), ctx = c.getContext('2d');
+    const o = { c, ctx, W: 0, H: 0, visible: false };
+    o.fit = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = c.clientWidth || 600;
+      const H = Math.round(W * (W < 560 ? aspectNarrow : aspectWide));
+      c.style.height = H + 'px';
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      o.W = W; o.H = H;
+    };
+    o.fit();
+    addEventListener('resize', o.fit);
+    return o;
+  }
+
+  function label(ctx, text, x, y, align, color) {
+    ctx.font = '10px ' + MONO;
+    ctx.textAlign = align || 'left';
+    ctx.fillStyle = color || 'rgba(138,148,163,0.9)';
+    ctx.fillText(text.toUpperCase(), x, y);
+  }
+  function tag(ctx, text, x, y, color, align) {
+    ctx.font = '10px ' + MONO;
+    const s = text.toUpperCase(), w = ctx.measureText(s).width;
+    const x0 = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+    ctx.fillStyle = 'rgba(8,12,18,0.78)'; ctx.fillRect(x0 - 5, y - 11, w + 10, 15);
+    ctx.textAlign = 'left'; ctx.fillStyle = color || '#d9e1ea'; ctx.fillText(s, x0, y);
+  }
+  // A set of buttons of which one is pressed.
+  function choice(pairs, onPick) {
+    const set = v => { for (const [id, val] of pairs) $(id).setAttribute('aria-pressed', String(val === v)); };
+    for (const [id, val] of pairs) $(id).onclick = () => { set(val); onPick(val); };
+    set(pairs[0][1]);
+  }
+  function rover(ctx, x, y) {
+    ctx.fillStyle = '#d9e1ea'; ctx.fillRect(x - 11, y - 13, 22, 7);
+    ctx.fillRect(x - 1, y - 21, 2, 8); ctx.fillRect(x - 4, y - 23, 8, 3);
+    ctx.fillStyle = '#8a94a3';
+    for (const dx of [-7, 7]) { ctx.beginPath(); ctx.arc(x + dx, y - 4, 4, 0, TAU); ctx.fill(); }
+  }
+  function strataLines(ctx, lines, x0, x1, yTop, yBot) {
+    ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = 1;
+    for (const [f, p0] of lines) {
+      const y = yTop + (yBot - yTop) * f;
+      ctx.beginPath();
+      for (let x = x0; x <= x1; x += 12) { const yy = y + Math.sin(x * 0.03 + p0) * 2.5; if (x > x0) ctx.lineTo(x, yy); else ctx.moveTo(x, yy); }
+      ctx.stroke();
+    }
+  }
+  const ICE = '#a9d3e8', SOIL = '#4b5059', SOIL2 = '#434851', EJECTA = '#3b4048', DEEP = '#14171d', GOLD = '#f0e1aa', SULFUR = '#e0c45a';
+  const demos = [];
+
+  /* ---- shared: the pole seen from above ---- */
+  const at = (cx, cy, r, a) => [cx + Math.sin(a) * r, cy - Math.cos(a) * r];
+  function disc(ctx, cx, cy, R, th, off) {
+    ctx.fillStyle = '#0d1219'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.clip();
+    ctx.translate(cx, cy); ctx.rotate(th);
+    ctx.fillStyle = '#4b5059'; ctx.fillRect(-R, -R, 2 * R, R - off);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(217,225,234,0.25)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+  }
+  function sun(ctx, cx, cy, R, th) {
+    const [x, y] = at(cx, cy, R + 24, th);
+    ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, TAU); ctx.fill();
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 1.2;
+    for (let k = 0; k < 8; k++) { const a = k * TAU / 8; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 8.5, y + Math.sin(a) * 8.5); ctx.lineTo(x + Math.cos(a) * 12, y + Math.sin(a) * 12); ctx.stroke(); }
+  }
+  function ring(ctx, cx, cy, r, text) {
+    ctx.strokeStyle = 'rgba(217,225,234,0.22)'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    if (text) label(ctx, text, cx + r * 0.72 + 4, cy + r * 0.72 + 10, 'left');
+  }
+  function field(ctx, x, y, s, a) {
+    ctx.fillStyle = '#0d1219'; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    ctx.fillStyle = 'rgba(240,225,170,' + a.toFixed(2) + ')'; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    ctx.strokeStyle = 'rgba(240,225,170,0.6)'; ctx.lineWidth = 1; ctx.strokeRect(x - s / 2 + 0.5, y - s / 2 + 0.5, s - 1, s - 1);
+  }
+
+  /* ================= A. Fields and the month ================= */
+  (() => {
+    const cv = makeCanvas('cFields', 0.6, 1.5), msg = $('fldMsg'), MONTH = 14;
+    let near = true, n = 2, winter = true, th = 0.9;
+    choice([['fldNear', true], ['fldFar', false]], v => { near = v; $('fldWin').disabled = $('fldSum').disabled = !v; });
+    choice([['fldTwo', 2], ['fldThree', 3]], v => { n = v; });
+    choice([['fldWin', true], ['fldSum', false]], v => { winter = v; });
+    const lams = () => Array.from({ length: n }, (_, i) => 0.5 + i * TAU / n);
+    const out = (t, lam) => {
+      const c = Math.cos(t - lam);
+      if (near) return 5 * c + (winter ? -1.5 : 1.5) > 0 ? 1 : 0;
+      return c > 0 ? 1.155 * c : 0;
+    };
+    const total = t => lams().reduce((s, l) => s + out(t, l), 0);
+    const update = dt => {
+      if (!REDUCE) th = (th + dt * TAU / MONTH) % TAU;
+      let short = 0; for (let k = 0; k < 360; k++) if (total(k * TAU / 360) < 0.995) short++;
+      setText($('fldLit'), lams().filter(l => out(th, l) > 0).length + ' of ' + n);
+      setText($('fldShort'), short ? 'about ' + (short / 360 * 29.5).toFixed(short < 60 ? 1 : 0) + ' days a month' : 'never');
+      setText(msg, near
+        ? (n === 2
+          ? (winter ? 'Two fields near the pole, in winter. Each is lit about 40% of the month, and around each handover both are dark together for about three days.'
+                    : 'Two fields near the pole, in summer. The Sun rides higher, both are lit at each handover, and the load is always met.')
+          : (winter ? 'Three fields near the pole, in winter. One is always in the light. Each carries the whole load while it is the only one.'
+                    : 'Three fields near the pole, in summer. Two are lit most of the time.'))
+        : (n === 2 ? 'Two flat fields at 60 degrees. Each fades to nothing at sunrise and sunset, so the total falls to zero twice a month.'
+                   : 'Three flat fields at 60 degrees. As one fades another rises, and the total never falls below the load.'));
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv, wide = W >= 560;
+      ctx.clearRect(0, 0, W, H);
+      const cx = wide ? W * 0.25 : W / 2, cy = wide ? H * 0.5 : H * 0.27;
+      const R = wide ? Math.min(W * 0.17, H * 0.33) : Math.min(W * 0.3, H * 0.18), rf = R * 0.64;
+      const off = (near ? (winter ? 1.5 : -1.5) * rf / 5 : 0);
+      disc(ctx, cx, cy, R, th, off); sun(ctx, cx, cy, R, th);
+      ring(ctx, cx, cy, rf, near ? '85°' : '60°');
+      for (const l of lams()) {
+        const [x, y] = at(cx, cy, rf, l), o = out(th, l);
+        ctx.strokeStyle = 'rgba(240,225,170,' + (0.15 + 0.75 * Math.min(1, o)).toFixed(2) + ')'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+        field(ctx, x, y, near ? 9 : 13, Math.min(1, o));
+      }
+      ctx.fillStyle = '#a9d3e8'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, TAU); ctx.fill();
+      label(ctx, 'South pole from above', cx, wide ? H - 14 : cy + R + 50, 'center');
+      // the month
+      const x0 = wide ? W * 0.52 : 34, x1 = W - 16, y0 = wide ? 44 : H * 0.64, y1 = H - 36, YM = 2.3;
+      const X = f => x0 + (x1 - x0) * f, Y = v => y1 - (y1 - y0) * Math.min(v, YM) / YM;
+      ctx.fillStyle = 'rgba(111,182,216,0.28)'; ctx.beginPath(); ctx.moveTo(x0, y1);
+      for (let k = 0; k <= 360; k++) ctx.lineTo(X(k / 360), Y(total(k * TAU / 360)));
+      ctx.lineTo(x1, y1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(224,122,95,0.55)';
+      for (let k = 0; k < 360; k++) { const v = total((k + 0.5) * TAU / 360); if (v < 0.995) ctx.fillRect(X(k / 360), Y(1), (x1 - x0) / 360 + 0.6, Y(v) - Y(1)); }
+      ctx.strokeStyle = '#6fb6d8'; ctx.lineWidth = 2; ctx.beginPath();
+      for (let k = 0; k <= 360; k++) { const x = X(k / 360), y = Y(total(k * TAU / 360)); if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(217,225,234,0.25)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x0, y0 - 10); ctx.lineTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.strokeStyle = GOLD; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x0, Y(1)); ctx.lineTo(x1, Y(1)); ctx.stroke(); ctx.setLineDash([]);
+      tag(ctx, 'The load', x1 - 4, Y(1) - 6, GOLD, 'right');
+      const xc = X(th / TAU);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xc, y0 - 10); ctx.lineTo(xc, y1); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(xc, Y(total(th)), 3.5, 0, TAU); ctx.fill();
+      label(ctx, 'Power from all fields', x0 + 8, y0 - 4, 'left');
+      label(ctx, 'One month', x1, y1 + 16, 'right');
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= B. The pipe ================= */
+  (() => {
+    const cv = makeCanvas('cPipe', 0.5, 0.95), msg = $('pipeMsg'), N = 60, SH = 12, RATE = 2;
+    let seg, flowing, days, split, front, phase = 0;
+    const reset = () => { seg = Array.from({ length: N }, (_, i) => ({ T: 10 - 4 * i / N, f: 0 })); flowing = true; days = 0; split = -1; front = N; };
+    reset();
+    $('pipeStop').onclick = () => { if (split < 0 && flowing) { flowing = false; days = 0; } };
+    $('pipeGo').onclick = () => { if (split >= 0) reset(); else if (!flowing) { flowing = true; front = 0; } };
+    const update = dt => {
+      const dd = dt * RATE;
+      if (flowing) {
+        phase += dt;
+        if (front < N) front = Math.min(N, front + dd * N / 7.7);
+        for (let i = 0; i < front; i++) { seg[i].T = 10 - 4 * i / N; seg[i].f = 0; }
+      } else if (split < 0) {
+        days += dd;
+        for (let i = 0; i < N; i++) {
+          const s = seg[i], sh = i < SH;
+          if (s.T > 0) s.T = Math.max(0, s.T - (sh ? 1.3 : 0.42) * dd);
+          else { s.f += dd / (sh ? 60 : 180); if (s.f >= 0.3 && split < 0) split = i; }
+        }
+      }
+      const ice = seg.some(s => s.f > 0), minT = Math.min(...seg.map(s => s.T));
+      setText($('pDays'), flowing ? '0' : Math.round(days));
+      setText($('pCold'), Math.round(minT) + ' °C');
+      setText($('pIce'), split >= 0 ? 'pipe split' : ice ? 'forming' : 'none');
+      setText($('pipeGo'), split >= 0 ? 'Run again' : 'Restart the flow');
+      $('pipeStop').disabled = !flowing || split >= 0; $('pipeGo').disabled = flowing && split < 0;
+      setText(msg, split >= 0 ? 'Ice has split the pipe where it crosses permanent shadow. A wrapped pipe gives days to weeks of warning, and no more than that.'
+        : flowing ? (front < N ? 'Flow restored. Warm water from the wells pushes the cold water out ahead of it.'
+                               : 'Flowing. The water takes about a week to cross, and arrives about four degrees cooler than it left.')
+        : ice ? 'The water in the shadowed stretch has reached freezing, and ice is forming. There is still time to drain the line.'
+        : 'Stopped. The water sits and cools, fastest where the pipe crosses permanent shadow.');
+    };
+    const mix = (a, b, f) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(',') + ')';
+    const draw = () => {
+      const { ctx, W, H } = cv;
+      ctx.clearRect(0, 0, W, H);
+      const yG = H * 0.56, D = H * 0.2, cx0 = W * 0.02, cw = W * 0.27;
+      const gnd = x => { const u = (x - cx0) / cw; return u > 0 && u < 1 ? yG + D * Math.pow(Math.sin(PI * u), 0.7) : yG; };
+      // ground
+      ctx.fillStyle = SOIL; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(0, gnd(0));
+      for (let x = 0; x <= W; x += 4) ctx.lineTo(x, gnd(x));
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      // permanent shadow
+      ctx.fillStyle = '#05070b'; ctx.beginPath(); ctx.moveTo(cx0, yG);
+      for (let x = cx0; x <= cx0 + cw; x += 4) ctx.lineTo(x, gnd(x));
+      ctx.lineTo(cx0 + cw, yG); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(5,7,11,0.55)'; ctx.beginPath(); ctx.moveTo(cx0, yG + 1);
+      for (let x = cx0; x <= cx0 + cw; x += 4) ctx.lineTo(x, gnd(x) + 14);
+      ctx.lineTo(cx0 + cw, yG + 1); ctx.closePath(); ctx.fill();
+      // sun, low on the right
+      sun(ctx, W - 40, 62, -24, 0);
+      // pipe
+      const px = i => W * 0.085 + W * 0.8 * i / N, py = i => gnd(px(i)) - 7;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0b1018'; ctx.lineWidth = 9; ctx.beginPath();
+      for (let i = 0; i <= N; i++) { if (i) ctx.lineTo(px(i), py(i)); else ctx.moveTo(px(i), py(i)); } ctx.stroke();
+      for (let i = 0; i < N; i++) {
+        if (i === split) continue;
+        const s = seg[i];
+        ctx.strokeStyle = s.f > 0 ? mix([191, 230, 247], [255, 255, 255], Math.min(1, s.f / 0.3)) : mix([191, 230, 247], [63, 159, 208], s.T / 10);
+        ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(px(i), py(i)); ctx.lineTo(px(i + 1), py(i + 1)); ctx.stroke();
+      }
+      ctx.lineCap = 'butt';
+      if (flowing) {
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        for (let k = 0; k < 30; k++) {
+          const u = ((k / 30 + phase * 0.05) % 1) * N; if (u > front) continue;
+          const i = Math.floor(u), f = u - i;
+          ctx.fillRect(px(i) + (px(i + 1) - px(i)) * f - 1, py(i) + (py(Math.min(N, i + 1)) - py(i)) * f - 1, 3, 2);
+        }
+      }
+      // boosters
+      for (let i = 12; i < N; i += 12) { ctx.fillStyle = '#d9e1ea'; ctx.fillRect(px(i) - 4, py(i) - 8, 8, 8); }
+      if (W >= 560) label(ctx, 'Booster stations', px(36), py(36) - 16, 'center');
+      // wells
+      const wx = px(0), wy = gnd(wx);
+      ctx.strokeStyle = '#d9e1ea'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(wx - 9, wy); ctx.lineTo(wx - 2, wy - 24); ctx.lineTo(wx + 2, wy - 24); ctx.lineTo(wx + 9, wy); ctx.stroke();
+      tag(ctx, 'Wells', wx - 10, wy + 20);
+      // refinery
+      const rx = px(N), ry = gnd(rx);
+      ctx.fillStyle = '#0e141d'; ctx.fillRect(rx - 4, ry - 30, 34, 30); ctx.strokeStyle = '#d9e1ea'; ctx.strokeRect(rx - 3.5, ry - 29.5, 33, 29);
+      label(ctx, 'Refinery', rx + 13, ry - 38, 'center', '#d9e1ea');
+      // split
+      if (split >= 0) {
+        const x = (px(split) + px(split + 1)) / 2, y = (py(split) + py(split + 1)) / 2;
+        ctx.strokeStyle = '#e07a5f'; ctx.lineWidth = 2;
+        for (let k = 0; k < 6; k++) { const a = -PI * (0.15 + 0.14 * k); ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); ctx.lineTo(x + Math.cos(a) * 16, y + Math.sin(a) * 16); ctx.stroke(); }
+        tag(ctx, 'Split', x + 16, y - 16, '#e07a5f');
+      }
+      tag(ctx, 'Permanent shadow, about 40 K', W < 560 ? 8 : cx0 + 10, H - 16, 'rgba(217,225,234,0.8)');
+      // scale
+      const ya = H - 20, xa0 = W * 0.42, xa1 = px(N);
+      ctx.strokeStyle = 'rgba(217,225,234,0.3)'; ctx.lineWidth = 1;
+      if (W >= 560) { ctx.beginPath(); ctx.moveTo(xa0, ya); ctx.lineTo(xa1, ya); ctx.moveTo(xa0, ya - 4); ctx.lineTo(xa0, ya + 4); ctx.moveTo(xa1, ya - 4); ctx.lineTo(xa1, ya + 4); ctx.stroke(); }
+      if (W >= 560) label(ctx, '900 km in all, not to scale', (xa0 + xa1) / 2, ya - 8, 'center');
+      // key
+      const kx = W * 0.4, ky = 30;
+      for (let k = 0; k < 40; k++) { ctx.fillStyle = k < 28 ? mix([63, 159, 208], [191, 230, 247], k / 28) : mix([191, 230, 247], [255, 255, 255], (k - 28) / 11); ctx.fillRect(kx + k * 3, ky, 3, 6); }
+      label(ctx, 'Warm', kx - 6, ky + 7, 'right'); label(ctx, 'Ice', kx + 126, ky + 7, 'left');
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= C. The four arrangements ================= */
+  (() => {
+    const cv = makeCanvas('cFour', 0.78, 1.25), msg = $('fourMsg'), MONTH = 16;
+    const L3 = [0.35, 0.35 + TAU / 3, 0.35 + 2 * TAU / 3], L2 = [1.22, 1.22 + PI];
+    const MSG = [
+      'A plant beside the wells and the pads. Nothing turns with the Sun, and nothing is carried far.',
+      'Three fields of turning arrays close to the pole. One is always in the light, and each carries the whole load while it is the only one.',
+      'Three paved fields at 60 degrees. Each rises and falls with the Sun, and together they hold the load. Each line is about 900 kilometers.',
+      'Water flows to both refineries all month and waits as ice at the one in the dark. The tankers fly from whichever is in daylight. The heat for the wells stays at the pole.'
+    ];
+    let mode = 0, th = 0.4, ships = [], acc = 0, pile = [0.5, 0.5], clock = 0;
+    choice([['fourA', 0], ['fourB', 1], ['fourC', 2], ['fourD', 3]], v => { mode = v; ships = []; });
+    const lit = l => Math.cos(th - l) > 0;
+    const power = () => mode === 0 ? 1 : mode === 1 ? L3.filter(lit).length : mode === 2 ? L3.reduce((s, l) => s + 1.155 * Math.max(0, Math.cos(th - l)), 0) : 1;
+    const update = dt => {
+      clock += dt;
+      if (!REDUCE) {
+        th = (th + dt * TAU / MONTH) % TAU;
+        acc += dt * 5;
+        while (acc >= 1) { acc -= 1; ships.push({ site: mode === 3 ? (lit(L2[0]) ? 0 : 1) : -1, a: Math.random() * TAU, t: 0 }); }
+        for (const s of ships) s.t += dt / 1.3;
+        ships = ships.filter(s => s.t < 1);
+        L2.forEach((l, i) => { pile[i] = clamp(pile[i] + (lit(l) ? -1 : 1) * dt * 2 / MONTH); });
+      }
+      setText($('fourDay'), 1 + Math.floor(th / TAU * 29.5));
+      setText($('fourStat'), mode === 0 ? 'Power: steady' : mode === 3 ? 'Flying from refinery ' + (lit(L2[0]) ? 'A' : 'B') : 'Fields in the light: ' + L3.filter(lit).length + ' of 3');
+      setText(msg, MSG[mode]);
+    };
+    const draw = () => {
+      const { ctx, W, H } = cv;
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H * 0.45, R = Math.min(W * 0.36, H * 0.35), r60 = R * 0.84, r85 = r60 / 6;
+      disc(ctx, cx, cy, R, th, 0); sun(ctx, cx, cy, R, th);
+      ring(ctx, cx, cy, r60, '60°'); ring(ctx, cx, cy, r85, mode === 1 ? '' : '85°');
+      const site = i => i < 0 ? [cx, cy] : at(cx, cy, r60, L2[i]);
+      if (mode === 0) {
+        const p = 0.6 + 0.4 * Math.sin(clock * 3);
+        ctx.strokeStyle = 'rgba(240,225,170,' + (0.25 * p).toFixed(2) + ')'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, 12, 0, TAU); ctx.stroke();
+        ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 10, 0, TAU); ctx.stroke();
+        tag(ctx, 'Reactors, wells and pads', cx + 20, cy + 4, GOLD);
+      } else if (mode === 1 || mode === 2) {
+        const rf = mode === 1 ? r85 : r60;
+        for (const l of L3) {
+          const [x, y] = at(cx, cy, rf, l), o = mode === 1 ? (lit(l) ? 1 : 0) : Math.max(0, Math.cos(th - l));
+          ctx.strokeStyle = 'rgba(240,225,170,' + (0.15 + 0.75 * o).toFixed(2) + ')'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+          field(ctx, x, y, mode === 1 ? 8 : 14, o);
+        }
+        tag(ctx, 'Wells and pads', cx + (mode === 1 ? r85 + 14 : 12), cy + (mode === 1 ? 4 : 22));
+      } else {
+        L2.forEach((l, i) => {
+          const [x, y] = at(cx, cy, r60, l), on = lit(l);
+          ctx.strokeStyle = '#6fb6d8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          for (let k = 0; k < 6; k++) { const u = (k / 6 + clock * 0.12) % 1; ctx.fillRect(cx + (x - cx) * u - 1, cy + (y - cy) * u - 1, 2, 2); }
+          field(ctx, x, y, 14, on ? 1 : 0);
+          ctx.strokeStyle = '#6fb6d8'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 13, 0, TAU); ctx.stroke();
+          const bx = x + (x > cx ? 20 : -28), bh = 26;
+          ctx.fillStyle = '#0b1018'; ctx.fillRect(bx, y - bh / 2, 8, bh); ctx.strokeStyle = 'rgba(217,225,234,0.3)'; ctx.lineWidth = 1; ctx.strokeRect(bx + 0.5, y - bh / 2 + 0.5, 7, bh - 1);
+          ctx.fillStyle = '#e8f6fd'; ctx.fillRect(bx + 1, y + bh / 2 - 1 - (bh - 2) * pile[i], 6, (bh - 2) * pile[i]);
+          tag(ctx, 'Refinery ' + 'AB'[i], x, y - 22, on ? GOLD : 'rgba(217,225,234,0.7)', 'center');
+          label(ctx, 'Ice', bx + 4, y + bh / 2 + 12, 'center');
+        });
+        ctx.strokeStyle = GOLD; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(cx, cy, 10, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+        tag(ctx, 'Wells, and heat for them', cx + 18, cy + 26, GOLD);
+      }
+      ctx.fillStyle = '#a9d3e8'; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, TAU); ctx.fill();
+      // tankers
+      for (const s of ships) {
+        const [x0, y0] = site(s.site), d = 8 + 30 * s.t;
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.9 * (1 - s.t)).toFixed(2) + ')';
+        ctx.fillRect(x0 + Math.cos(s.a) * d - 1, y0 + Math.sin(s.a) * d - 1, 2, 2);
+      }
+      // power bar
+      const bx0 = W * 0.16, bx1 = W * 0.84, by = H - 30, v = power(), XM = 2.2;
+      ctx.fillStyle = '#0b1018'; ctx.fillRect(bx0, by, bx1 - bx0, 8);
+      ctx.fillStyle = '#6fb6d8'; ctx.fillRect(bx0, by, (bx1 - bx0) * Math.min(v, XM) / XM, 8);
+      const xl = bx0 + (bx1 - bx0) / XM;
+      ctx.strokeStyle = GOLD; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xl, by - 5); ctx.lineTo(xl, by + 13); ctx.stroke();
+      label(ctx, 'Power at the refinery', bx0, by - 8, 'left'); label(ctx, 'The load', xl + 6, by + 22, 'left', GOLD);
+    };
+    demos.push({ cv, update, draw });
+  })();
+
+  /* ================= Loop ================= */
+  const io = new IntersectionObserver(es => {
+    for (const e of es) {
+      const d = demos.find(d => d.cv.c === e.target);
+      d.cv.visible = e.isIntersecting;
+    }
+  }, { rootMargin: '100px' });
+  demos.forEach(d => io.observe(d.cv.c));
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    for (const d of demos) if (d.cv.visible) { d.update(dt); d.draw(); }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script></body>
+</html>
