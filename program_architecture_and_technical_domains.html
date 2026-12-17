@@ -1,120 +1,434 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis Station — Program Architecture &amp; Technical Domains</title>
 
-  <title>Aegis Station — Program Architecture & Technical Domains</title>
+<!-- SEO -->
+<meta name="description" content="Aegis Station program decomposition: the primary systems, engineering domains, and integration functions required to design, build, and integrate a system-of-systems space infrastructure program.">
+<meta name="keywords" content="Aegis Station, systems engineering, program architecture, space infrastructure, ECLSS, ISRU, lunar logistics, in-space assembly, interface control, MBSE">
+<meta name="author" content="Aegis Station">
 
-  <!-- SEO -->
-  <meta name="description" content="Aegis Station program decomposition: the primary systems, engineering domains, and integration functions required to design, build, and integrate a system-of-systems space infrastructure program."/>
-  <meta name="keywords" content="Aegis Station, systems engineering, program architecture, space infrastructure, ECLSS, ISRU, lunar logistics, in-space assembly, interface control, MBSE"/>
-  <meta name="author" content="Aegis Station"/>
+<!-- Social -->
+<meta property="og:title" content="Aegis Station — Program Architecture &amp; Technical Domains">
+<meta property="og:description" content="Systems and domains required to build and integrate Aegis Station as a system-of-systems program.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aegisstation.com/program_architecture_and_technical_domains.html">
+<meta property="og:image" content="https://aegisstation.com/images/program-architecture-hero.jpg">
 
-  <!-- Social -->
-  <meta property="og:title" content="Aegis Station — Program Architecture & Technical Domains"/>
-  <meta property="og:description" content="Systems and domains required to build and integrate Aegis Station as a system-of-systems program."/>
-  <meta property="og:type" content="website"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e15;
+    --bg-panel:  #0e141d;
+    --ink:       #d9e1ea;
+    --ink-dim:   #8a94a3;
+    --water:     #6fb6d8;
+    --water-deep:#3f7f9e;
+    --hair:      rgba(217, 225, 234, 0.12);
+    --hair-soft: rgba(217, 225, 234, 0.06);
+  }
 
-  <!-- Fonts & Site CSS -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet"/>
-  <link href="style.css" rel="stylesheet"/>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <style>
-    /* Page-local styling to match your existing dark aesthetic without requiring new CSS files */
-    body { background:#0b0b0b; color:#e8e8e8; font-family:"Open Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.25rem; }
-    .kicker { color:#bdbdbd; margin: 0 0 0.75rem; }
-    h1, h2, h3 { font-family:"Orbitron", system-ui, sans-serif; letter-spacing: 0.5px; }
-    h1 { font-size: 2.1rem; margin: 0.25rem 0 0.75rem; }
-    h2 { font-size: 1.35rem; margin: 2.0rem 0 0.75rem; }
-    h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; color:#f0f0f0; }
-    p { line-height: 1.65; color:#d7d7d7; }
-    a { color:#ffffff; text-decoration: underline; }
-    .rule { border:0; border-top:1px solid #2d2d2d; margin: 1.75rem 0; }
-    .note { color:#b9b9b9; font-size: 0.95rem; }
-    .grid { display:grid; grid-template-columns: 1fr; gap: 1rem; }
-    @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
-    .card {
-      border: 1px solid #2b2b2b;
-      background: #101010;
-      border-radius: 14px;
-      padding: 1.1rem 1.1rem;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-    }
-    .card ul { margin: 0.6rem 0 0; padding-left: 1.1rem; color:#d7d7d7; }
-    .card li { margin: 0.35rem 0; }
-    .toc {
-      border: 1px solid #2b2b2b;
-      background: #0f0f0f;
-      border-radius: 14px;
-      padding: 1rem 1rem;
-      margin-top: 1.25rem;
-    }
-    .toc a { text-decoration: none; }
-    .toc a:hover { text-decoration: underline; }
-    .toc ul { list-style:none; padding:0; margin:0; line-height:1.75; }
-    .pill {
-      display:inline-block;
-      padding: 0.25rem 0.55rem;
-      border-radius: 999px;
-      border:1px solid #2b2b2b;
-      background:#141414;
-      font-size: 0.85rem;
-      color:#cfcfcf;
-      margin-right: 0.4rem;
-      margin-top: 0.35rem;
-    }
-    .back {
-      display:inline-block;
-      margin-top: 1rem;
-      padding: 0.7rem 1.0rem;
-      border-radius: 10px;
-      border:1px solid #2b2b2b;
-      background:#141414;
-      text-decoration:none;
-    }
-    .back:hover { background:#1a1a1a; }
-    .section-lead { color:#cfcfcf; }
-    .ref-concept { margin: 0.65rem 0 0; font-size: 0.85rem; color: #9a9a94; }
-    .ref-concept a { color: #4fc3bd; text-decoration: none; font-weight: bold; }
-    .ref-concept a:hover { text-decoration: underline; }
-  </style>
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 1.06rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--water); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+  .wrap-wide { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---- Masthead strip ---- */
+  .masthead {
+    border-bottom: 1px solid var(--hair);
+    background: rgba(10, 14, 21, 0.9);
+  }
+  .masthead .wrap-wide {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 3.4rem;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+  }
+  .brand a { color: var(--ink); }
+  .brand a:hover { color: var(--water); }
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Hero ---- */
+  header.hero {
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(63, 127, 158, 0.16), transparent 60%),
+      var(--bg);
+  }
+  header.hero .wrap-wide { padding-top: 4.5rem; padding-bottom: 3rem; }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--water); margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.1rem, 5.4vw, 3.3rem);
+    line-height: 1.06; letter-spacing: -0.02em;
+    color: #eef3f8;
+    max-width: 46rem;
+    text-wrap: balance;
+  }
+  .dek {
+    margin-top: 1.6rem;
+    font-size: 1.14rem; line-height: 1.65;
+    color: var(--ink-dim);
+    max-width: 44rem;
+  }
+
+  /* ---- Art ---- */
+  figure.art { margin: 0; }
+  figure.art img {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--hair-soft);
+    border-radius: 4px;
+  }
+  figure.art figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+  .hero-art { padding-bottom: 3rem; }
+
+  /* ---- On this page ---- */
+  .toc {
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    background: var(--bg-panel);
+  }
+  .toc .wrap-wide { padding-top: 1.5rem; padding-bottom: 1.6rem; }
+  .toc strong {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 0.9rem;
+  }
+  .toc ul {
+    list-style: none;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem 1.4rem;
+  }
+  .toc a {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem; font-weight: 500; line-height: 1.35;
+    color: var(--ink);
+  }
+  .toc a:hover, .toc a:focus-visible { color: var(--water); }
+  .toc a .num {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; font-weight: 400; letter-spacing: 0.1em;
+    color: var(--water-deep);
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---- Sections ---- */
+  main .wrap-wide { padding-top: 1rem; padding-bottom: 2rem; }
+  main section { padding-top: 3.6rem; scroll-margin-top: 0.5rem; }
+  main section + section { margin-top: 3.6rem; border-top: 1px solid var(--hair-soft); }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1.7rem; line-height: 1.2; letter-spacing: -0.01em;
+    color: #eef3f8;
+    margin-bottom: 1rem;
+  }
+  h2 .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem; font-weight: 400;
+    color: var(--water-deep);
+    letter-spacing: 0.1em;
+    margin-right: 0.8rem;
+    vertical-align: 0.32em;
+  }
+  p.lead, p.section-lead {
+    max-width: 44rem;
+    color: var(--ink-dim);
+    font-size: 1.08rem; line-height: 1.65;
+  }
+  main section figure.art { margin: 2.2rem 0 0; }
+
+  .grid {
+    display: grid; grid-template-columns: 1fr; gap: 1rem;
+    margin-top: 2.2rem;
+  }
+  @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+  .card {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--hair);
+    background: var(--bg-panel);
+    border-radius: 4px;
+    padding: 1.4rem 1.4rem 1.3rem;
+  }
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1.12rem; line-height: 1.3; letter-spacing: -0.005em;
+    color: #eef3f8;
+    margin-bottom: 0.6rem;
+  }
+  .card p { font-size: 0.95rem; line-height: 1.6; color: var(--ink); }
+  .card ul {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    font-size: 0.92rem; line-height: 1.55;
+    color: var(--ink-dim);
+  }
+  .card li { position: relative; padding-left: 1.1rem; margin: 0.45rem 0; }
+  .card li::before {
+    content: ''; position: absolute; left: 0; top: 0.68em;
+    width: 0.45rem; height: 1px; background: var(--water-deep);
+  }
+  .card p.aside {
+    margin-top: 0.9rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--water-deep);
+    font-size: 0.9rem; color: var(--ink);
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1.1rem; }
+  .pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.06em;
+    color: var(--ink-dim);
+    border: 1px solid var(--hair);
+    border-radius: 3px;
+    padding: 0.16rem 0.5rem;
+  }
+  .card p.ref-concept {
+    margin-top: auto;
+    padding-top: 1.1rem;
+    font-size: 0.85rem; line-height: 1.5;
+    color: var(--ink-dim);
+  }
+  .card .pills + p.ref-concept::before {
+    content: ''; display: block;
+    border-top: 1px solid var(--hair-soft);
+    margin-bottom: 0.85rem;
+  }
+  .ref-concept a { font-weight: 500; }
+
+  p.model {
+    margin-top: 2.2rem;
+    padding: 0.2rem 0 0.2rem 1.4rem;
+    border-left: 2px solid var(--water);
+    max-width: 46rem;
+    font-size: 1.08rem; line-height: 1.6;
+    color: var(--ink);
+  }
+  p.model strong { color: #eef3f8; font-weight: 500; }
+
+  /* ---- Architecture diagram ---- */
+  .diag-wrap { width: 100%; display: flex; flex-direction: column; margin-top: 2.2rem; }
+  .diag-node {
+    border: 1px solid var(--hair); border-radius: 4px; background: var(--bg-panel);
+    padding: 1.3rem 1.5rem; position: relative;
+    transition: border-color 0.2s;
+  }
+  .diag-node:hover { border-color: var(--dn-color); }
+  .diag-node::before {
+    content: ''; position: absolute; left: -1px; top: 1.2rem; bottom: 1.2rem;
+    width: 3px; background: var(--dn-color);
+  }
+  .dn-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--dn-color); margin-bottom: 0.45rem;
+  }
+  .dn-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.12rem; font-weight: 500; line-height: 1.3;
+    color: #eef3f8; margin-bottom: 0.5rem;
+  }
+  .dn-desc { font-size: 0.92rem; color: var(--ink-dim); line-height: 1.6; }
+  .dn-desc span { color: var(--ink) !important; font-size: 0.86rem !important; }
+  .dn-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.9rem; }
+  .dn-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.06em;
+    color: color-mix(in srgb, var(--dn-color) 80%, white);
+    border: 1px solid color-mix(in srgb, var(--dn-color) 35%, transparent);
+    border-radius: 3px;
+    padding: 0.16rem 0.5rem;
+  }
+  .dn-habitat    { --dn-color: #4a9eff; }
+  .dn-transport  { --dn-color: #ff8c42; }
+  .dn-lunar      { --dn-color: #c8a84b; }
+  .dn-assembly   { --dn-color: #7ec8a0; }
+  .dn-integration{ --dn-color: #b57bff; }
+  .diag-row-mid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .diag-connector { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; height: 56px; }
+  .diag-connector-half, .diag-arrow-down {
+    display: flex; align-items: center; height: 100%; position: relative;
+  }
+  .diag-arrow-down { height: 56px; }
+  .diag-connector-half::before, .diag-arrow-down::before {
+    content: ''; position: absolute; left: 50%; top: 4px; bottom: 10px; width: 1px;
+    background: var(--ink-dim); opacity: 0.6;
+  }
+  .diag-connector-half::after, .diag-arrow-down::after {
+    content: ''; position: absolute; left: 50%; bottom: 6px; width: 7px; height: 7px;
+    border-right: 1px solid var(--ink-dim); border-bottom: 1px solid var(--ink-dim);
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .diag-connector-label, .diag-arrow-text {
+    position: absolute; left: calc(50% + 0.9rem); right: 0.25rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; line-height: 1.35; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .diag-integration-wrap {
+    border: 1px dashed color-mix(in srgb, #b57bff 45%, transparent);
+    border-radius: 4px;
+    padding: 1.5rem 1.5rem 1.3rem; position: relative; margin-top: 2rem;
+  }
+  .diag-integration-wrap .wrap-label {
+    position: absolute; top: -0.65rem; left: 1.1rem;
+    background: var(--bg); padding: 0 0.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: #b57bff;
+  }
+  .diag-integration-wrap .diag-node { padding: 0 !important; }
+  .diag-integration-wrap .diag-node::before { display: none; }
+  .diag-legend { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 1.6rem; }
+  .diag-legend-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .diag-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ---- Closing ---- */
+  .closing { border-top: 1px solid var(--hair-soft); margin-top: 3.6rem; }
+  .closing .wrap-wide { padding-top: 2.6rem; padding-bottom: 1rem; }
+  .closing p { max-width: 46rem; color: var(--ink-dim); font-size: 1rem; line-height: 1.7; }
+
+  /* ---- Footer ---- */
+  footer {
+    margin-top: 3rem;
+    border-top: 1px solid var(--hair);
+    background: var(--bg-panel);
+  }
+  footer .wrap-wide { padding-top: 2rem; padding-bottom: 3.6rem; }
+  .backrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .backrow a { color: var(--ink-dim); }
+  .backrow a:hover { color: var(--water); }
+
+  @media (max-width: 900px) {
+    .toc ul { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 1rem; }
+    header.hero .wrap-wide { padding-top: 3.2rem; padding-bottom: 2.2rem; }
+    .hero-art { padding-bottom: 2.2rem; }
+    .toc ul { grid-template-columns: 1fr; }
+    .toc a .num { display: inline; margin-right: 0.7rem; }
+    main section { padding-top: 2.8rem; }
+    main section + section { margin-top: 2.8rem; }
+    h2 { font-size: 1.45rem; }
+    h2 .num { display: block; margin: 0 0 0.4rem; }
+    .card { padding: 1.2rem 1.1rem 1.1rem; }
+    .diag-row-mid { gap: 0.6rem; }
+    .diag-connector { gap: 0.6rem; height: 64px; }
+    .diag-node { padding: 1.1rem 1rem; }
+    .diag-connector-label, .diag-arrow-text { left: calc(50% + 0.6rem); font-size: 0.6rem; letter-spacing: 0.06em; }
+  }
+</style>
 </head>
-
 <body>
-  <div class="wrap">
 
-    <p class="kicker">Aegis Station</p>
-    <h1>Program Architecture & Technical Domains</h1>
+<div class="masthead">
+  <div class="wrap-wide">
+    <div class="brand"><a href="index.html">Aegis Station</a></div>
+    <div class="kicker">Program</div>
+  </div>
+</div>
 
-    <p class="section-lead">
+<header class="hero">
+  <div class="wrap-wide">
+    <div class="eyebrow">Aegis Station</div>
+    <h1>Program Architecture &amp; Technical Domains</h1>
+    <p class="dek">
       Aegis Station is a system-of-systems program built from components that are each capable, complete, and independently
       deployable. Lunar tanker fleets, surface extraction systems, orbital assembly capabilities, and habitat modules all have
       standalone utility—they connect into something larger, but none of them requires the others to exist first.
       This page outlines the primary systems and technical disciplines that make up the program.
     </p>
-
-    <div class="toc">
-      <strong style="font-family: Orbitron, system-ui, sans-serif;">On this page</strong>
-      <ul>
-        <li><a href="#orbital-habitat">1. Orbital Habitat Systems</a></li>
-        <li><a href="#transport-logistics">2. Transportation & Logistics Systems</a></li>
-        <li><a href="#lunar-surface">3. Lunar Surface Systems</a></li>
-        <li><a href="#assembly-maintenance">4. In-Space Assembly & Maintenance</a></li>
-        <li><a href="#integration">5. Program-Level Integration</a></li>
-      </ul>
+  </div>
+  <div class="hero-art">
+    <div class="wrap-wide">
+      <figure class="art">
+        <img src="images/program-architecture-hero.jpg" width="1734" height="907"
+             alt="A blueprint sheet of the program's parts, each drawn on its own: a long hub with three mounting collars, a single ring with five spokes, a ring segment cut open to show its water wall, a tanker, a lander, a long cargo vehicle, a depot, a robotic assembly arm, and an excavator beside a processing plant on the lunar surface.">
+        <figcaption>The parts drawn separately: a hub with three collars, one ring, a shield segment in section, the vehicles, the depot, an assembly arm and the surface plant. Illustration.</figcaption>
+      </figure>
     </div>
+  </div>
+</header>
 
-    <hr class="rule"/>
+<nav class="toc" aria-label="On this page">
+  <div class="wrap-wide">
+    <strong>On this page</strong>
+    <ul>
+      <li><a href="#orbital-habitat"><span class="num">01</span>Orbital Habitat Systems</a></li>
+      <li><a href="#transport-logistics"><span class="num">02</span>Transportation &amp; Logistics Systems</a></li>
+      <li><a href="#lunar-surface"><span class="num">03</span>Lunar Surface Systems</a></li>
+      <li><a href="#assembly-maintenance"><span class="num">04</span>In-Space Assembly &amp; Maintenance</a></li>
+      <li><a href="#integration"><span class="num">05</span>Program-Level Integration</a></li>
+    </ul>
+  </div>
+</nav>
 
-    <!-- 1 -->
+<main>
+  <div class="wrap-wide">
+
     <section id="orbital-habitat">
-      <h2>1. Orbital Habitat Systems</h2>
-      <p class="note">
+      <h2><span class="num">01</span>Orbital Habitat Systems</h2>
+      <p class="lead">
         A self-contained technical domain covering rotating structures, shielding and fluid management, crew life support, power,
         and long-duration operability. Each subsystem below is a scoped engineering program in its own right.
       </p>
+
+      <figure class="art">
+        <img src="images/program-architecture-station.jpg" width="1671" height="941" loading="lazy"
+             alt="A station above the lunar surface: a long hub carrying two finished rings on spokes, and the open truss of a third ring with robotic arms fitting a hull segment.">
+        <figcaption>Two rings closed and the third in frame. Concept render, not to scale.</figcaption>
+      </figure>
 
       <div class="grid">
         <div class="card">
@@ -125,7 +439,7 @@
             <li>Hub–ring interfaces, load paths, and structural margins under spin</li>
             <li>Materials, fatigue life, micrometeoroid tolerance, and maintainability</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Aerospace structures</span>
             <span class="pill">FEA / loads</span>
             <span class="pill">Mechanisms</span>
@@ -134,14 +448,14 @@
         </div>
 
         <div class="card">
-          <h3>Rotational Dynamics & Stability</h3>
+          <h3>Rotational Dynamics &amp; Stability</h3>
           <p>Spin-up sequencing, stability, resonance avoidance, and mass management at habitat scale.</p>
           <ul>
             <li>Spin-up plans, damping, and vibration / modal management</li>
             <li>Mass asymmetry handling, trim, and operational balance constraints</li>
             <li>Attitude control interactions with rotating masses</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Dynamics</span>
             <span class="pill">Controls</span>
             <span class="pill">Vibration</span>
@@ -153,14 +467,14 @@
         </div>
 
         <div class="card">
-          <h3>Radiation Shielding & Fluid Systems</h3>
+          <h3>Radiation Shielding &amp; Fluid Systems</h3>
           <p>Water shielding as both protection and an operational fluid system.</p>
           <ul>
             <li>Segmented water containment, slosh suppression, and fault isolation</li>
             <li>Fill / top-off logistics, flow control, monitoring, and filtration</li>
             <li>Thermal coupling and heat rejection integration</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Fluids</span>
             <span class="pill">CFD</span>
             <span class="pill">Thermal</span>
@@ -173,14 +487,14 @@
         </div>
 
         <div class="card">
-          <h3>Environmental Control & Life Support (ECLSS)</h3>
+          <h3>Environmental Control &amp; Life Support (ECLSS)</h3>
           <p>Long-duration crew systems designed around reliability, maintainability, and safety.</p>
           <ul>
             <li>Air revitalization, water recovery, and waste processing</li>
             <li>Biosecurity, contamination control, and sensor-rich monitoring</li>
             <li>Fire containment strategies compatible with artificial gravity</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">ECLSS</span>
             <span class="pill">Reliability</span>
             <span class="pill">Safety</span>
@@ -192,14 +506,14 @@
         </div>
 
         <div class="card">
-          <h3>Power Generation & Distribution</h3>
+          <h3>Power Generation &amp; Distribution</h3>
           <p>High-availability power architecture with redundancy and fault containment.</p>
           <ul>
             <li>Solar array systems, storage, and power management</li>
             <li>Rotating-to-fixed transfer, distribution buses, and protection</li>
             <li>Load shedding, redundancy zoning, and maintainable layouts</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Power</span>
             <span class="pill">Energy storage</span>
             <span class="pill">Redundancy</span>
@@ -208,14 +522,14 @@
         </div>
 
         <div class="card">
-          <h3>Habitat Ops & Safety Architecture</h3>
+          <h3>Habitat Ops &amp; Safety Architecture</h3>
           <p>Operating rules and physical design features that preserve continuity of operations.</p>
           <ul>
             <li>Compartmentalization, isolation strategy, and emergency routing</li>
             <li>Maintainability, spares strategy, and on-orbit servicing provisions</li>
             <li>Operations planning, telemetry, and autonomy support</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Ops</span>
             <span class="pill">Safety</span>
             <span class="pill">Maintainability</span>
@@ -225,15 +539,18 @@
       </div>
     </section>
 
-    <hr class="rule"/>
-
-    <!-- 2 -->
-    <section id="transport-logistics">
-      <h2>2. Transportation & Logistics Systems</h2>
-      <p class="note">
+<section id="transport-logistics">
+      <h2><span class="num">02</span>Transportation &amp; Logistics Systems</h2>
+      <p class="lead">
         Each element in this domain — tanker, shuttle, long-hauler — is a complete vehicle or logistics program. They share
         interfaces and architecture, but any one of them could be scoped, built, and operated on its own.
       </p>
+
+      <figure class="art">
+        <img src="images/program-architecture-logistics.jpg" width="1672" height="941" loading="lazy"
+             alt="A line of small tankers climbing in an arc from a lit polar site to a propellant depot in lunar orbit, with a long cargo vehicle standing off and Earth in the distance.">
+        <figcaption>Tankers climb from a polar site to the depot. A long-hauler stands off. Concept render.</figcaption>
+      </figure>
 
       <div class="grid">
         <div class="card">
@@ -244,7 +561,7 @@
             <li>Cartridge handling, transfer interfaces, and docking/berthing systems</li>
             <li>Fleet operations, maintenance regimes, spares, and performance tracking</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Autonomy</span>
             <span class="pill">Propulsion</span>
             <span class="pill">Fleet ops</span>
@@ -260,7 +577,7 @@
             <li>Docking automation, crew safety, and life-support-in-transit</li>
             <li>Interfaces to rovers, depots, and station logistics</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Reusable lander</span>
             <span class="pill">Docking</span>
             <span class="pill">Human rating</span>
@@ -276,7 +593,7 @@
             <li>Propulsion blocks, power/thermal, and maintainable configurations</li>
             <li>Rendezvous, docking, and depot-based refueling interfaces</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Transport</span>
             <span class="pill">Propulsion</span>
             <span class="pill">Thermal</span>
@@ -285,14 +602,14 @@
         </div>
 
         <div class="card">
-          <h3>Orbital Logistics & Handling</h3>
+          <h3>Orbital Logistics &amp; Handling</h3>
           <p>Material handling is a first-class system in an infrastructure program.</p>
           <ul>
             <li>Docking/berthing, pressurized transfer, and cargo staging</li>
             <li>Cartridge insertion/removal systems and balance management</li>
             <li>Inventory tracking, spares logistics, and warehousing in orbit</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Material handling</span>
             <span class="pill">Interfaces</span>
             <span class="pill">Inventory</span>
@@ -309,7 +626,7 @@
             <li>Commissioning gated on ISRU and LT readiness — depot hardware can stand dormant until surface water arrives</li>
             <li>Provides a concrete orbital demand signal that pulls ISRU forward, rather than waiting on it</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Cryogenics</span>
             <span class="pill">Electrolysis</span>
             <span class="pill">Autonomous ops</span>
@@ -322,26 +639,29 @@
       </div>
     </section>
 
-    <hr class="rule"/>
-
-    <!-- 3 -->
-    <section id="lunar-surface">
-      <h2>3. Lunar Surface Systems</h2>
-      <p class="note">
+<section id="lunar-surface">
+      <h2><span class="num">03</span>Lunar Surface Systems</h2>
+      <p class="lead">
         Lunar surface operations constitute a full program on their own — extraction, processing, mobility, power, and field maintenance
         under polar conditions. This domain has value independent of any orbital destination.
       </p>
 
+      <figure class="art">
+        <img src="images/program-architecture-surface.jpg" width="1672" height="941" loading="lazy"
+             alt="A work site at the lunar south pole: a pressurised six-wheeled rover in the foreground, a small survey rover with a drill mast beside a line of sensor pods, a row of wellheads at the edge of a shadowed crater piped to a processing plant, solar arrays on a ridge, and a tanker standing on a pad with a water cartridge mounted.">
+        <figcaption>A well field at the edge of the shadow, piped to the plant. A survey rover drills beside its line of pods, and a tanker stands loaded on the pad. Concept render.</figcaption>
+      </figure>
+
       <div class="grid">
         <div class="card">
-          <h3>Resource Prospecting & Site Characterization</h3>
+          <h3>Resource Prospecting &amp; Site Characterization</h3>
           <p>Extraction-scale investment requires deposit-scale knowledge. Subsurface assessment and geotechnical characterization precede and de-risk everything downstream in this domain.</p>
           <ul>
             <li>Deposit-scale subsurface characterization beyond drill reach</li>
             <li>Geotechnical measurement for site selection, trafficability, and foundations</li>
             <li>Ground-truth calibration, uncertainty quantification, and survey standards</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Prospecting</span>
             <span class="pill">Geophysics</span>
             <span class="pill">Geotechnics</span>
@@ -354,17 +674,17 @@
         </div>
 
         <div class="card">
-          <h3>ISRU & Water Extraction</h3>
+          <h3>ISRU &amp; Water Extraction</h3>
           <p>A complete surface extraction and processing program. Designed to feed orbital logistics, but viable as a standalone ISRU capability for any lunar or cislunar architecture.</p>
           <ul>
             <li>Excavation and feed handling for icy regolith</li>
             <li>Thermal processing, separation, storage, and transfer hardware</li>
             <li>Quality control, contamination control, and system health monitoring</li>
           </ul>
-          <p class="note" style="margin-top:0.6rem;">
+          <p class="aside">
             Operationally, surface water production is the foundational program gate for cislunar infrastructure — the depot, the Long-Hauler's return economics, and the station shield fill all flow from it. The depot exists in part to pull this capability forward, not to wait on it.
           </p>
-          <div>
+          <div class="pills">
             <span class="pill">ISRU</span>
             <span class="pill">Cryo / thermal</span>
             <span class="pill">Process engineering</span>
@@ -373,14 +693,14 @@
         </div>
 
         <div class="card">
-          <h3>Surface Mobility & Logistics</h3>
+          <h3>Surface Mobility &amp; Logistics</h3>
           <p>Rovers and mobile platforms supporting prospecting, transport, and operations.</p>
           <ul>
             <li>Pressurized mobility systems, suspension/traction, and maintainability</li>
             <li>Navigation and autonomy in regolith, low-light, and polar terrain</li>
             <li>Docking/handling interfaces with shuttles and surface depots</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Mobility</span>
             <span class="pill">Autonomy</span>
             <span class="pill">Thermal</span>
@@ -389,14 +709,14 @@
         </div>
 
         <div class="card">
-          <h3>Surface Power & Thermal Survival</h3>
+          <h3>Surface Power &amp; Thermal Survival</h3>
           <p>Power architectures that support sustained operations and recovery modes.</p>
           <ul>
             <li>Solar + storage sizing, power management, and redundancy</li>
             <li>Thermal control for polar extremes and survival provisions</li>
             <li>Charging, staging, and depot-based logistics support</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Power</span>
             <span class="pill">Thermal</span>
             <span class="pill">Night survival</span>
@@ -405,14 +725,14 @@
         </div>
 
         <div class="card">
-          <h3>Surface Operations & Field Maintenance</h3>
+          <h3>Surface Operations &amp; Field Maintenance</h3>
           <p>Keeping systems running is part of the architecture—not an afterthought.</p>
           <ul>
             <li>Field-replaceable modules, toolchains, and repair workflows</li>
             <li>Diagnostics, telemetry, and remote support pathways</li>
             <li>Spare parts logistics and reliability planning</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Ops</span>
             <span class="pill">Maintainability</span>
             <span class="pill">Telemetry</span>
@@ -425,15 +745,18 @@
       </div>
     </section>
 
-    <hr class="rule"/>
-
-    <!-- 4 -->
-    <section id="assembly-maintenance">
-      <h2>4. In-Space Assembly & Maintenance</h2>
-      <p class="note">
+<section id="assembly-maintenance">
+      <h2><span class="num">04</span>In-Space Assembly &amp; Maintenance</h2>
+      <p class="lead">
         In-space assembly and inspection are generalized capabilities — applicable to any large orbital structure, not only Aegis.
         Both represent standalone programs with broad applicability across future infrastructure.
       </p>
+
+      <figure class="art">
+        <img src="images/program-architecture-assembly.jpg" width="1672" height="941" loading="lazy"
+             alt="A curved section of ring in lunar orbit, part open truss and part panelled, with two robotic arms placing a hull panel and a carrier of stacked panels alongside.">
+        <figcaption>Hull panels going onto a ring&rsquo;s frame, with the next set waiting on a carrier. Concept render.</figcaption>
+      </figure>
 
       <div class="grid">
         <div class="card">
@@ -444,7 +767,7 @@
             <li>EVA tool compatibility and maintainable interface design</li>
             <li>Construction sequencing, tolerance stack-up, and verification</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Robotics</span>
             <span class="pill">EVA</span>
             <span class="pill">Construction</span>
@@ -460,7 +783,7 @@
             <li>Autonomous and crew-assisted inspection workflows</li>
             <li>Repair support provisions and interface to maintenance planning</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Inspection</span>
             <span class="pill">Autonomy</span>
             <span class="pill">Repair support</span>
@@ -473,12 +796,9 @@
       </div>
     </section>
 
-    <hr class="rule"/>
-
-    <!-- 5 -->
-    <section id="integration">
-      <h2>5. Program-Level Integration</h2>
-      <p class="note">
+<section id="integration">
+      <h2><span class="num">05</span>Program-Level Integration</h2>
+      <p class="lead">
         Integration functions tie the program together — but they are also what allow each element to develop on its own timeline
         and by specialist teams. Defined interfaces and architecture authority are what make loose coupling possible.
       </p>
@@ -492,7 +812,7 @@
             <li>Design intent preservation and end-state alignment</li>
             <li>Cross-domain coordination and decision discipline</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">Architecture</span>
             <span class="pill">Trade studies</span>
             <span class="pill">Requirements</span>
@@ -500,14 +820,14 @@
         </div>
 
         <div class="card">
-          <h3>Interface Control & Configuration Management</h3>
+          <h3>Interface Control &amp; Configuration Management</h3>
           <p>Interfaces are where large programs succeed or fail.</p>
           <ul>
             <li>Interface Control Documents (ICDs) and verification ownership</li>
             <li>Configuration baselines, change control, and traceability</li>
             <li>Integration sequencing and readiness gates</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">ICDs</span>
             <span class="pill">Config control</span>
             <span class="pill">Verification</span>
@@ -515,14 +835,14 @@
         </div>
 
         <div class="card">
-          <h3>Integration, Test & Verification</h3>
+          <h3>Integration, Test &amp; Verification</h3>
           <p>Demonstrating that the integrated system meets intent at program scale.</p>
           <ul>
             <li>Incremental integration plans and system-level test strategy</li>
             <li>Simulation, hardware-in-the-loop, and operational rehearsal</li>
             <li>Independent verification and validation where appropriate</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">IT&amp;V</span>
             <span class="pill">Simulation</span>
             <span class="pill">Readiness</span>
@@ -530,14 +850,14 @@
         </div>
 
         <div class="card">
-          <h3>Program Management & MBSE</h3>
+          <h3>Program Management &amp; MBSE</h3>
           <p>Schedule, risk, cost, and model-based traceability across contributing teams.</p>
           <ul>
             <li>Risk management, schedule discipline, and milestone governance</li>
             <li>Model-Based Systems Engineering (MBSE) for traceability and integration</li>
             <li>Operations planning and lifecycle sustainment considerations</li>
           </ul>
-          <div>
+          <div class="pills">
             <span class="pill">PM</span>
             <span class="pill">Risk</span>
             <span class="pill">MBSE</span>
@@ -546,97 +866,15 @@
         </div>
       </div>
 
-      <p style="margin-top: 1.25rem;">
+      <p class="model">
         <strong>Execution model:</strong> best-in-class subsystem implementation paired with centralized integration authority.
         Each element can be developed, contracted, and fielded by specialist teams. Interfaces are defined. Architectural intent is fixed. Everything else is flexible.
       </p>
     </section>
 
-    <hr class="rule"/>
-
-    <!-- Architecture Diagram -->
     <section id="architecture-diagram">
       <h2>System-of-Systems Architecture</h2>
       <p class="section-lead">How the domains connect — each node a capable system in its own right, the whole greater than its parts.</p>
-
-      <style>
-        .diag-wrap { width: 100%; display: flex; flex-direction: column; gap: 0; margin-top: 1.5rem; }
-        .diag-node {
-          border: 1px solid #222; border-radius: 16px; background: #101010;
-          padding: 1.25rem 1.5rem; position: relative;
-          transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .diag-node:hover {
-          border-color: var(--dn-color);
-          box-shadow: 0 0 24px -4px color-mix(in srgb, var(--dn-color) 30%, transparent);
-        }
-        .diag-node::before {
-          content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
-          width: 3px; border-radius: 0 2px 2px 0; background: var(--dn-color); opacity: 0.6;
-        }
-        .dn-label { font-family: 'Orbitron', sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--dn-color); margin-bottom: 0.4rem; text-transform: uppercase; }
-        .dn-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; color: #e8e8e8; margin-bottom: 0.55rem; }
-        .dn-desc { font-size: 0.82rem; color: #888; line-height: 1.6; }
-        .dn-pills { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.85rem; }
-        .dn-pill {
-          font-size: 0.65rem; letter-spacing: 0.07em;
-          color: color-mix(in srgb, var(--dn-color) 85%, white);
-          border: 1px solid color-mix(in srgb, var(--dn-color) 30%, transparent);
-          background: color-mix(in srgb, var(--dn-color) 7%, transparent);
-          padding: 0.2rem 0.55rem; border-radius: 999px;
-        }
-        .dn-habitat    { --dn-color: #4a9eff; }
-        .dn-transport  { --dn-color: #ff8c42; }
-        .dn-lunar      { --dn-color: #c8a84b; }
-        .dn-assembly   { --dn-color: #7ec8a0; }
-        .dn-integration{ --dn-color: #b57bff; }
-        .diag-row-mid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .diag-connector { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; height: 48px; align-items: center; }
-        .diag-connector-half { display: flex; flex-direction: column; align-items: center; height: 100%; position: relative; }
-        .diag-connector-half::before {
-          content: ''; position: absolute; left: 50%; top: 0; bottom: 8px; width: 1px;
-          background: linear-gradient(to bottom, #333, #555); transform: translateX(-50%);
-        }
-        .diag-connector-half::after {
-          content: ''; position: absolute; left: 50%; bottom: 0; width: 7px; height: 7px;
-          border-right: 1.5px solid #555; border-bottom: 1.5px solid #555;
-          transform: translateX(-50%) rotate(45deg);
-        }
-        .diag-connector-label {
-          position: absolute; font-size: 0.58rem; letter-spacing: 0.1em; color: #444;
-          top: 50%; transform: translateY(-50%); left: calc(50% + 8px); white-space: nowrap;
-        }
-        .diag-arrow-down {
-          display: flex; flex-direction: column; align-items: center; height: 52px; justify-content: center; position: relative;
-        }
-        .diag-arrow-down::before {
-          content: ''; position: absolute; left: 50%; top: 0; bottom: 8px; width: 1px;
-          background: linear-gradient(to bottom, #333, #555); transform: translateX(-50%);
-        }
-        .diag-arrow-down::after {
-          content: ''; position: absolute; left: 50%; bottom: 0; width: 7px; height: 7px;
-          border-right: 1.5px solid #555; border-bottom: 1.5px solid #555;
-          transform: translateX(-50%) rotate(45deg);
-        }
-        .diag-arrow-text {
-          font-size: 0.6rem; letter-spacing: 0.1em; color: #444; text-transform: uppercase;
-          position: absolute; left: calc(50% + 10px); white-space: nowrap;
-        }
-        .diag-integration-wrap {
-          border: 1px solid color-mix(in srgb, #b57bff 25%, transparent);
-          border-radius: 20px; background: color-mix(in srgb, #b57bff 3%, transparent);
-          padding: 1.5rem; position: relative; margin-top: 1.5rem;
-        }
-        .diag-integration-wrap .wrap-label {
-          position: absolute; top: -0.6rem; left: 1.5rem;
-          background: #0b0b0b; padding: 0 0.5rem;
-          font-family: 'Orbitron', sans-serif; font-size: 0.6rem;
-          letter-spacing: 0.18em; color: #b57bff; text-transform: uppercase;
-        }
-        .diag-legend { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2rem; justify-content: center; }
-        .diag-legend-item { display: flex; align-items: center; gap: 0.45rem; font-size: 0.65rem; letter-spacing: 0.08em; color: #888; text-transform: uppercase; }
-        .diag-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
-      </style>
 
       <div class="diag-wrap">
 
@@ -719,17 +957,27 @@
 
     </section>
 
-    <hr class="rule"/>
-
-    <p class="note">
-      If you’re a domain team with relevant heritage — space-rated systems, lunar surface operations, high-reliability autonomy,
-      large-scale structures, ECLSS, ISRU, or orbital assembly — your work fits here as a first-class element, not just a component.
-      Each domain is designed to accept specialist contributions that stand on their own and integrate cleanly when the time comes.
-      More on how we work with domain experts: <a href="were-going-to-talk-one-day.html">An Open Invitation</a>.
-    </p>
-
-    <a class="back" href="index.html">← Back to Home</a>
-
   </div>
+
+  <div class="closing">
+    <div class="wrap-wide">
+      <p>
+        If you’re a domain team with relevant heritage — space-rated systems, lunar surface operations, high-reliability autonomy,
+        large-scale structures, ECLSS, ISRU, or orbital assembly — your work fits here as a first-class element, not just a component.
+        Each domain is designed to accept specialist contributions that stand on their own and integrate cleanly when the time comes.
+        More on how we work with domain experts: <a href="were-going-to-talk-one-day.html">An Open Invitation</a>.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap-wide">
+    <div class="backrow">
+      <a href="index.html">← Back to Home</a>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
