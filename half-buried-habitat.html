@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+
+  <title>Aegis Station — Half-Buried Habitat</title>
+
+  <meta name="description" content="Crew quarters at the lunar south pole with no cave or lava tube to use: habitat modules set in a shallow cut and covered with the regolith dug from it. How much ground has to be moved, why a hole on the Moon is not a hole on Earth, and what is open. An extended concept, with the trades to set."/>
+  <meta name="keywords" content="Aegis Station, lunar habitat, regolith shielding, buried habitat, cut and cover, lunar excavation, Moon Base, radiation shielding, lunar south pole, surface habitat"/>
+  <meta name="author" content="Aegis Station"/>
+
+  <meta property="og:title" content="Aegis Station — Half-Buried Habitat"/>
+  <meta property="og:description" content="Surface crew quarters under three metres of the ground they were dug from, and what it takes to dig on the Moon."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://aegisstation.com/half-buried-habitat.html"/>
+  <meta property="og:image" content="https://aegisstation.com/images/half_buried_habitat_hero.jpg"/>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+
+  <style>
+html,body{margin:0}
+body{font-size:14px}
+[hidden]{display:none!important}
+:root{
+  --bg:#0b0b0b; --surface:#101010; --line:#2b2b2b; --fg:#e6e6e6; --muted:#9a9a9a;
+  --acc:#4dd0e1; --acc-dim:#1e5e66; --warn:#d3756a;
+  --dug:#e7772f; --placed:#2fb0c6; --ground:#26221e; --fill:#5d554b; --fill-line:#8a7f70; --metal:#8f8f8f;
+  --display:"Orbitron",system-ui,sans-serif; --body:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding-block:2.2rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);letter-spacing:.5px;text-wrap:balance;margin:0}
+h1{font-size:1.9rem;margin:.2rem 0 .6rem}
+h2{font-size:1.2rem;margin:2.2rem 0 .6rem}
+h3{font-size:.95rem;margin:1.2rem 0 .4rem}
+.kicker{color:var(--muted);margin:0;font-size:.95rem;letter-spacing:1px;text-transform:uppercase}
+p{color:var(--fg);max-width:68ch}
+p.lead{color:var(--muted)}
+.pill{display:inline-block;padding:.15rem .55rem;border:1px solid var(--line);border-radius:999px;font-size:.78rem;color:var(--muted);margin:.25rem .3rem 0 0}
+figure{margin:1.2rem 0 .4rem;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.8rem .8rem .6rem}
+figure.art{padding:.5rem .5rem .6rem}
+figure.art img{display:block;width:100%;height:auto;border-radius:8px}
+figure svg{display:block;width:100%;height:auto;max-width:100%;color:var(--fg)}
+.plot{position:relative;overflow-x:auto}
+.plot svg{min-width:560px}
+th:first-child,td:first-child{min-width:8.5rem}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.35rem .55rem;font-size:.8rem;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+.tip b{font-weight:600}
+.tip i{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.35rem}
+figcaption{margin:.6rem 0 0;font-size:.86rem;color:var(--muted);line-height:1.5}
+svg text{font-family:var(--body);font-size:11px;fill:var(--fg)}
+svg .lab{fill:var(--muted);font-size:10px}
+svg .hd{font-family:var(--display);font-size:11px;letter-spacing:.8px;fill:var(--fg)}
+svg .tk{fill:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin:.8rem 0 0;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:.72rem;letter-spacing:.6px;color:var(--fg)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.you td{color:var(--acc)}
+.tbl{overflow-x:auto}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem .7rem;align-items:center;margin:.6rem 0 .2rem;font-size:.85rem;color:var(--muted)}
+.ctl button{font:inherit;font-family:var(--display);font-size:.72rem;letter-spacing:.6px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.45rem .75rem;cursor:pointer}
+.ctl button:hover{border-color:var(--acc)}
+.ctl button:focus-visible,.sl input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem 1.2rem;margin:.6rem 0 .2rem}
+.sl{min-width:0;font-size:.85rem}
+.sl label{display:flex;justify-content:space-between;gap:.5rem;color:var(--muted)}
+.sl output{color:var(--fg);font-variant-numeric:tabular-nums}
+.sl input{width:100%;accent-color:var(--acc);margin:0}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem .9rem;margin:.6rem 0 .2rem}
+.ro div{min-width:0}
+.ro .k{display:block;font-size:.72rem;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.ro .v{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--fg)}
+.ro .v.bad{color:var(--warn)}
+.ro .v.good{color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.82rem;color:var(--fg);margin:0 0 .3rem}
+.legend i{display:inline-block;width:1.1rem;height:3px;border-radius:2px;vertical-align:middle;margin-right:.4rem}
+.forks{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:.8rem}
+@media (min-width:720px){.forks{grid-template-columns:1fr 1fr}}
+.fork{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.8rem .95rem;min-width:0}
+.fork h3{margin:0 0 .3rem;font-size:.85rem}
+.fork p{font-size:.88rem;margin:.25rem 0;max-width:none}
+.fork .rec{color:var(--acc);font-weight:600}
+.fork.flag{border-color:var(--warn)}
+.fork.flag .rec{color:var(--warn)}
+.note{color:var(--muted);font-size:.88rem}
+ul{padding-left:1.1rem;max-width:68ch}
+li{margin:.3rem 0}
+td .id{color:var(--muted);white-space:nowrap}
+
+/* the site's own: links, the contents, the way back */
+.wrap p{margin:0 0 .9rem}
+.wrap a{color:#ffffff;text-decoration:underline}
+.kicker a{color:inherit}
+figure img{display:block;width:100%;height:auto;border-radius:8px}
+figure.hero{padding:0;overflow:hidden}
+figure.hero img{border-radius:12px 12px 0 0}
+figure.hero figcaption{padding:0 .9rem .7rem}
+.toc{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:.9rem 1rem;margin-top:1.2rem}
+.toc ul{list-style:none;padding:0;margin:0;line-height:1.75}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.rule{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
+.back{display:inline-block;margin-top:1rem;padding:.7rem 1rem;border-radius:10px;border:1px solid var(--line);background:#141414;text-decoration:none!important}
+.back:hover{background:#1a1a1a}
+h2{scroll-margin-top:1rem}
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <p class="kicker"><a href="index.html">Aegis Station</a> · extended concept</p>
+  <h1>Half-Buried Habitat</h1>
+  <p class="lead">Somewhere for a surface crew to sleep at the Moon's south pole, where there is no cave and no lava tube to move into. A habitat module is set in a shallow cut, and the regolith dug from the cut is heaped over it. This page is how much ground that moves, what the cover does, why digging there is not digging here, and what cannot yet be answered.</p>
+  <p class="lead">It is an extended concept and not part of the station program. It fills a gap in it: the program has wells, a refinery, pads and vehicles at the pole, and had nowhere for their crews to sleep. It is a first pass. The trades below can be set, and every figure is computed on the page as it loads. Nothing here is built or tested, the module is a placeholder, and no rate of digging on this page is a measurement.</p>
+  <p>
+    <span class="pill"><span id="pN"></span>, <span id="pT"></span> m of cover</span><span class="pill">cut <span id="pD"></span> m, <span id="pDug"></span> t dug</span><span class="pill">the door at the cut floor</span><span class="pill">the ring's shield or better overhead</span><span class="pill">first pass · December 2026</span>
+  </p>
+
+  <figure class="hero">
+    <img src="images/half_buried_habitat_hero.jpg" width="1672" height="941" alt="A low mound of heaped regolith on the lunar surface with a ramp cut down to a round hatch at its near end, a pressurised rover at the head of the ramp, and a mast with a solar array, a dish and a radiator standing beside the mound.">
+    <figcaption>All that shows of the habitat: a mound, a ramp and a door, with the radiator and the mast left at the surface. An illustration, not a result: the numbers are below.</figcaption>
+  </figure>
+
+  <div class="toc"><ul>
+    <li><a href="#for">1. What it is for</a></li>
+    <li><a href="#dig">2. The dig</a></li>
+    <li><a href="#cover">3. The cover</a></li>
+    <li><a href="#moon">4. A hole on the Moon is not a hole on Earth</a></li>
+    <li><a href="#gang">5. The gang</a></li>
+    <li><a href="#sits">6. Where it sits</a></li>
+    <li><a href="#forks">7. Forks</a></li>
+    <li><a href="#fill">8. Details to fill in</a></li>
+    <li><a href="#open">9. Open items</a></li>
+    <li><a href="#status">10. What this is</a></li>
+  </ul></div>
+
+  <h2 id="for">1. What it is for</h2>
+  <p>NASA's <a href="https://www.nasa.gov/architecture">Human Exploration Architecture</a>, as updated in December 2026, builds its Moon Base in three phases. Crews live in their lander, then in a two-person pressurised rover, then in a habitat module set on the surface and joined to others. Stays are 28 days or less until the last goal it states, four crew continuously. The Moon Base volume calls the habitat radiation-shielded and does not say with what. A crew that comes for a month can be left to that. A crew that works a <a href="waterlogistics.html">well field, a refinery and pads</a> on rotations of months cannot.</p>
+  <ul>
+    <li><b>The requirement.</b> A person asleep at the surface site is shielded no worse than a person asleep in a ring of the <a href="aegis_station.html">station</a>. The ring has 3 m of water in its wall, 300 g/cm² in every direction.</li>
+    <li><b>What is to hand.</b> The site makes water only once the wells run. Before that the one material present in any quantity is the ground.</li>
+    <li><b>What it is not.</b> It is not a place to live. The Moon's gravity is a sixth of the Earth's and what that does over years is not known. The ring turns at 1 g, and it is where a surface crew goes between rotations.</li>
+  </ul>
+  <p>The Moon's known lava tubes are in the maria, far from the pole and its water, and the architecture does not use them. This page starts from flat highland ground.</p>
+
+  <h2 id="dig">2. The dig</h2>
+  <p>Three ways to put ground over a module, and they differ mostly in how much ground has to be moved. This section is geometry only. What it is to dig that ground is section 4. Heap it over a module standing on the surface and every tonne is brought from somewhere else. Sink the module until its roof is under the old surface and far more is dug than goes back. Between the two there is a depth at which the cut yields what the cover needs.</p>
+  <figure>
+    <div class="ctl" role="group" aria-label="Set the cut">
+      <button id="bBerm" type="button">On the surface</button>
+      <button id="bBal" type="button">Cut and fill in balance</button>
+      <button id="bDeep" type="button">Roof below grade</button>
+    </div>
+    <svg id="secfig" viewBox="0 0 880 400" role="img" aria-label="Section across the habitat: the cut in the ground, the modules on its floor, the backfill and the mound over them, to scale"></svg>
+    <div class="sliders">
+      <div class="sl"><label for="sD">Depth of the cut <output id="oD"></output></label><input id="sD" type="range" min="0" max="9" step="0.1" value="3.9"></div>
+      <div class="sl"><label for="sT">Cover over the crown <output id="oT"></output></label><input id="sT" type="range" min="1" max="5" step="0.25" value="3"></div>
+      <div class="sl"><label for="sN">Modules side by side <output id="oN"></output></label><input id="sN" type="range" min="1" max="4" step="1" value="1"></div>
+      <div class="sl"><label for="sW">Wall of the cut <output id="oW"></output></label><input id="sW" type="range" min="35" max="80" step="5" value="45"></div>
+      <div class="sl"><label for="sS">Slope of the mound <output id="oS"></output></label><input id="sS" type="range" min="25" max="40" step="1" value="35"></div>
+    </div>
+    <div class="ro">
+      <div><span class="k">Dug, cut and ramp</span><span class="v" id="rDug"></span></div>
+      <div><span class="k">Placed, backfill and mound</span><span class="v" id="rPlaced"></span></div>
+      <div><span class="k">The difference</span><span class="v" id="rBal"></span></div>
+      <div><span class="k">Moved in all</span><span class="v" id="rAll"></span></div>
+      <div><span class="k">For each of the crew</span><span class="v" id="rEach"></span></div>
+      <div><span class="k">Ground covered</span><span class="v" id="rFoot"></span></div>
+    </div>
+    <figcaption>A section across the modules, to scale, looking along them. Each module is a cylinder 4.5 m across and 10 m long, lying on the floor of the cut. The darker ground is undisturbed; the lighter is regolith that has been dug and placed. The ramp the modules come down is at the near end and is counted in the dig.</figcaption>
+  </figure>
+  <div class="tbl"><table id="waytbl"></table></div>
+  <p>In balance, one module wants a cut <span id="tBalD"></span> m deep and <span id="tBalT"></span> t dug, about a <span id="tShare"></span> of what a heap on the surface takes, and nothing is hauled in or carted away. The ramp is <span id="tRamp"></span> of that dig. A module has to be driven to the floor of the cut on a mover, and the architecture's limit for heavy cargo is a 15° slope, so the ramp is part of the job and not an extra.</p>
+  <figure>
+    <div class="legend"><span><i style="background:var(--dug)"></i>dug: the cut and the ramp</span><span><i style="background:var(--placed)"></i>needed: backfill and mound</span></div>
+    <div class="plot"><svg id="balfig" viewBox="0 0 880 320" role="img" aria-label="Tonnes dug and tonnes needed for the cover against the depth of the cut, with the depth at which they are equal"></svg><div class="tip" id="baltip" hidden></div></div>
+    <figcaption>Tonnes dug and tonnes the cover needs, against the depth of the cut, for the cover, slopes and number of modules set above. Where the lines cross, the dig supplies the cover. Left of it the shortfall is dug from a borrow pit; right of it the surplus is spread.</figcaption>
+  </figure>
+  <div class="tbl"><table id="longtbl"></table></div>
+  <p class="note">Ground below the top 30 cm is taken as <span id="nSitu"></span> t/m³ and placed regolith as <span id="nPlaced"></span> t/m³, so a cubic metre dug makes <span id="nSwell"></span> m³ of cover. Both are assumed. The volumes are of plain shapes: a pit and a pile with flat faces, the ramp a wedge <span id="nRampW"></span> m wide. Where the ramp meets the cut the two are counted twice over a small corner.</p>
+
+  <h2 id="cover">3. The cover</h2>
+  <figure class="art">
+    <img src="images/half_buried_habitat_cutaway.jpg" width="1672" height="941" loading="lazy" alt="A section through the ground: a cylindrical module on the floor of a flat-bottomed cut, loose regolith packed round it and heaped above the old surface, with bunks on its upper deck and a table and racks below, and a pipe running up to a radiator and mast on the surface.">
+    <figcaption>The section as a model. The cut here is drawn deeper than balance, with the crown about level with the old ground. An illustration.</figcaption>
+  </figure>
+  <p>The cover is asked to do what the ring's water does. Water and regolith do not stop radiation alike for the same mass, and regolith is the poorer of the two, so the same mass overhead is the least that will serve and more is likely wanted.</p>
+  <div class="ro">
+    <div><span class="k">Overhead</span><span class="v" id="cAreal"></span></div>
+    <div><span class="k">Against the ring's 300 g/cm²</span><span class="v" id="cRing"></span></div>
+    <div><span class="k">Least cover anywhere above</span><span class="v" id="cLeast"></span></div>
+    <div><span class="k">Weight on the crown</span><span class="v" id="cCrown"></span></div>
+    <div><span class="k">Against the air inside</span><span class="v" id="cAir"></span></div>
+  </div>
+  <div class="tbl"><table id="covtbl"></table></div>
+  <ul>
+    <li><b>A storm is not the question.</b> Half a metre of ground is taken to end a solar storm as a hazard to someone under it. The cover is there for the cosmic rays that never stop.</li>
+    <li><b>The hull is not made heavier by it.</b> The cover presses on the crown with <span id="tCrown"></span> kPa. The air inside pushes out with <span id="tCabin"></span> kPa. A module under its cover is still a vessel in tension. The case that sizes it is the module let down to vacuum with the cover still on.</li>
+    <li><b>The hours outside are not bought back.</b> Cover does nothing for a person in a suit or a rover.</li>
+  </ul>
+  <figure>
+    <div class="sliders">
+      <div class="sl"><label for="sH">Hours outside in a week <output id="oH"></output></label><input id="sH" type="range" min="0" max="60" step="1" value="20"></div>
+    </div>
+    <div class="ro">
+      <div><span class="k">From the hours outside alone</span><span class="v" id="rOut"></span></div>
+      <div><span class="k">Share of the week under cover</span><span class="v" id="rIn"></span></div>
+    </div>
+    <figcaption>The yearly dose from time on the open surface, if the time under cover counted for nothing. The surface rate is the Chang'e-4 lander's, <span id="nRate"></span> mSv a day in 2019, taken as it stands. What the cover leaves through is not on this page: see the open items.</figcaption>
+  </figure>
+
+  <h2 id="moon">4. A hole on the Moon is not a hole on Earth</h2>
+  <p>Sections 2 and 3 use an Earth builder's words: cut, fill, ramp, backfill. The geometry carries over. Almost nothing else does, and the tonnages above say nothing yet about whether the ground can be dug or how fast.</p>
+  <div class="tbl"><table id="moontbl"></table></div>
+  <figure>
+    <div class="ctl"><button id="bThrow" type="button">Pause</button></div>
+    <svg id="throwfig" viewBox="0 0 880 380" role="img" aria-label="Regolith thrown from a digging drum at the same speed on Earth and on the Moon, to one scale: on Earth it drops within a metre or two, on the Moon it flies many metres before it lands"></svg>
+    <div class="sliders">
+      <div class="sl"><label for="sV">Speed the drum throws at <output id="oV"></output></label><input id="sV" type="range" min="1" max="6" step="0.5" value="3"></div>
+    </div>
+    <div class="ro">
+      <div><span class="k">Farthest reach on the Moon</span><span class="v" id="vMoon"></span></div>
+      <div><span class="k">Longest time in flight</span><span class="v" id="vTime"></span></div>
+      <div><span class="k">Lands at</span><span class="v" id="vLand"></span></div>
+      <div><span class="k">Same throw on Earth, in still air or none</span><span class="v" id="vEarth"></span></div>
+    </div>
+    <figcaption>The same throw in both places, to one scale. On the Moon nothing slows a grain, so it lands as fast as it left and six times as far as it would on an airless Earth. The Moon's paths are exact. On Earth the drag of the air on fine dust is drawn and not computed.</figcaption>
+  </figure>
+  <p>Two of these decide the rest. The first is that a machine digs by leaning on its weight, and here it has a sixth of it, while the ground has lost far less of its strength than that.</p>
+  <div class="tbl"><table id="pushtbl"></table></div>
+  <p>The last column flatters the machine. It says what the machine can push with. It does not say the ground is as easy as Earth's, and below the first few decimetres it is taken to be packed nearly as tight as it can be. The second is that nobody has dug there. The deepest trench on the Moon was cut by hand to a few decimetres, and the deepest hole is a drill core of about 3 m. Every rate on this page is therefore an assumption, and none is measured. Whether a wall of that ground stands, and what it takes to cut it, are what an instrument like the <a href="lunar-regolith-mechanics.html">Regolith Mechanics Head</a> is for.</p>
+  <p>Some of it does favour the dig. Lifting is nearly free: the whole of a balanced dig raised 4 m is <span id="tLift"></span> kWh. There is no rain, no groundwater and no frost to bring a wall down. Cohesion counts for more against a sixth of the weight, so a wall may stand steeper than the same soil would on Earth.</p>
+
+  <h2 id="gang">5. The gang</h2>
+  <figure class="art">
+    <img src="images/half_buried_habitat_dig.jpg" width="1672" height="941" loading="lazy" alt="A rectangular cut in the lunar surface with a ramp at one end, small robotic excavators working its floor, loaded carriers climbing the ramp and tipping onto a spoil heap, and two machines at a charging mast.">
+    <figcaption>A gang on one duty: diggers on the floor, carriers on the ramp, a heap and a charger. The machines drawn dig with a scoop; the ones this page expects cut with drums. An illustration.</figcaption>
+  </figure>
+  <p>So the Moon's excavators are many and small, or they are built to dig without leaning on their weight, as a pair of drums turning against each other does, and they break the ground before they lift it. Either way the job is a gang of like machines on one duty, with a cut, a mound and a charger to share, which is the case the <a href="foreman.html">Foreman</a> is written for. Set the gang.</p>
+  <figure>
+    <div class="sliders">
+      <div class="sl"><label for="sG">Machines in the gang <output id="oG"></output></label><input id="sG" type="range" min="1" max="24" step="1" value="4"></div>
+      <div class="sl"><label for="sR">Each digs and places in a day <output id="oR"></output></label><input id="sR" type="range" min="0.25" max="20" step="0.25" value="1"></div>
+    </div>
+    <div class="ro">
+      <div><span class="k">To move</span><span class="v" id="gT"></span></div>
+      <div><span class="k">The gang takes</span><span class="v" id="gDays"></span></div>
+      <div><span class="k">Machine-years</span><span class="v" id="gMY"></span></div>
+      <div><span class="k">Energy, at the upper bound</span><span class="v" id="gE"></span></div>
+      <div><span class="k">Mean power while digging</span><span class="v" id="gP"></span></div>
+    </div>
+    <figcaption>The time to dig and cover the habitat set in section 2, with every machine working every day. A tonne a day is the class of a robot of a few tens of kilograms, and <span id="nKWh"></span> kWh a tonne is taken as an upper bound on digging and placing; both are assumed. Days lost to shadow, charging, wear and repair are not counted, and neither is ground that has to be broken before it can be lifted.</figcaption>
+  </figure>
+  <figure>
+    <div class="ctl"><button id="bSeq" type="button">Play</button><button id="bSeq0" type="button">From the start</button></div>
+    <svg id="seqfig" viewBox="0 0 880 300" role="img" aria-label="The job in order, in section: the cut is dug and its spoil heaped beside it, the modules are set on the floor, and the spoil is put back round and over them"></svg>
+    <div class="sliders">
+      <div class="sl"><label for="sQ">Through the job <output id="oQ"></output></label><input id="sQ" type="range" min="0" max="1000" step="1" value="0"></div>
+    </div>
+    <div class="ro">
+      <div><span class="k">The gang is</span><span class="v" id="qDo"></span></div>
+      <div><span class="k">Day</span><span class="v" id="qDay"></span></div>
+      <div><span class="k">Dug so far</span><span class="v" id="qDug"></span></div>
+      <div><span class="k">Placed so far</span><span class="v" id="qPut"></span></div>
+    </div>
+    <figcaption>The job in order, for the habitat set in section 2 and the gang set above, in the same section across the modules. The clock is the gang's. The shapes on the way are drawn: a real cut is not dug in level layers and a real heap is not one neat pile.</figcaption>
+  </figure>
+  <p>Power is not what limits it, on these assumed figures. The architecture's second phase puts 3 to 5 kW at each of three sites and 10 kW at the centre, and the dig above asks for <span id="tKW"></span> kW. What limits it is machine-days in dust, and that is a question of wear.</p>
+
+  <h2 id="sits">6. Where it sits</h2>
+  <p>The architecture describes the base as a chain of islands: a central habitation region and outlying sites, kept apart by what landers throw out and what a reactor radiates. A covered habitat changes two of those distances, and it leans on things the architecture already means to have.</p>
+  <div class="tbl"><table id="needtbl"></table></div>
+  <figure>
+    <svg id="longfig" viewBox="0 0 880 250" role="img" aria-label="Section along one module: the ramp down to the cut floor, the module, the mound over it and the door end"></svg>
+    <figcaption>A section along a module, to scale. The module is driven down the ramp and set on the floor of the cut. The door stays at the floor, where a rover or a logistics carrier backs down the ramp to mate with it. The door end is drawn open; how it is covered is a fork in section 7.</figcaption>
+  </figure>
+  <figure class="art">
+    <img src="images/half_buried_habitat_door.jpg" width="1672" height="941" loading="lazy" alt="A pressurised rover at the bottom of the ramp, joined by a short tunnel to a round hatch in a retaining wall, with the mound above and a radiator and mast at the surface.">
+    <figcaption>A <a href="Aegis_Class_Rover.html">rover</a> mated at the cut floor. The wall behind it is one of three ways to close the door end, and the choice is still open. An illustration.</figcaption>
+  </figure>
+  <ul>
+    <li><b>The same machines have earlier work.</b> A berm round a pad and ground between a reactor and the crew are both cut and fill. They come before any habitat, and they are where a gang learns the ground.</li>
+    <li><b>It grows sideways.</b> Modules set side by side in one cut share their cover. Four take <span id="tFour"></span> t a module against <span id="tOne"></span> t for one alone.</li>
+    <li><b>Water takes over later.</b> A jacket of 3 m of water round one module is about <span id="tJacket"></span> t. The well field, once at the rate the shield fill asks, lifts that in <span id="tJacketDays"></span> of a day. Regolith is the answer for the years before that, and it stays where it was put.</li>
+  </ul>
+
+  <h2 id="forks">7. Forks</h2>
+  <div class="forks">
+    <div class="fork"><h3>How deep</h3><p>The balanced depth moves little with the slopes and more with the cover: about <span id="fT2"></span> m for 2 m of cover and <span id="fT5"></span> m for 5 m. Deeper than balance buys a smaller mound and pays in ramp.</p><p class="rec">Default: cut to balance, so nothing is hauled.</p></div>
+    <div class="fork"><h3>How much cover</h3><p>Equal mass with the ring is 2 m of placed regolith. Equal dose is more, by an amount this page cannot give.</p><p class="rec">Default: 3 m, 450 g/cm², until the dose under regolith is settled.</p></div>
+    <div class="fork"><h3>The module as delivered, or one made for burial</h3><p>A module made to stand on the surface carries its own radiators, arrays and meteoroid skin, and none of them work under ground.</p><p class="rec">Default: the architecture's module, with its outside services on a mast or a pallet at grade.</p></div>
+    <div class="fork"><h3>Loose cover or made cover</h3><p>Sintered or printed regolith stands steeper and stays put. It is also a technology the architecture lists as a gap.</p><p class="rec">Default: loose regolith at its own slope, with nothing made.</p></div>
+    <div class="fork flag"><h3>The door end</h3><p>The ramp is a slot of open sky in front of the door. A covered vestibule closes it and puts a second pressure hull and a second dig at the end where vehicles mate.</p><p class="rec">Open: a retained face with a shield door, a covered vestibule, or a turn in the ramp so the door looks at a wall.</p></div>
+    <div class="fork flag"><h3>How the cover is kept off the hull</h3><p>Backfill against a thin pressure shell loads it unevenly and holds abrasive dust on every fitting. It also stops anyone reaching the outside to mend it.</p><p class="rec">Open: cover straight on the hull, on a liner, or on an arch with a gap a person can walk.</p></div>
+    <div class="fork flag"><h3>Getting the heat out</h3><p>Loose regolith is among the best insulators there is. A covered module cannot lose heat through its skin, and the crew and their equipment make kilowatts.</p><p class="rec">Open: a radiator at grade on a pumped loop, its size, and what happens when the loop stops.</p></div>
+    <div class="fork flag"><h3>Leaving it</h3><p>A habitat under a thousand tonnes of ground is not moved to a better site. A module that fails is dug out or abandoned in place with its neighbours beside it.</p><p class="rec">Open: whether a buried module is ever replaced, and what the cut is worth empty.</p></div>
+  </div>
+
+  <h2 id="fill">8. Details to fill in</h2>
+  <p>Things that can be worked out or looked up, and were not for this pass.</p>
+  <div class="tbl"><table id="filltbl"></table></div>
+
+  <h2 id="open">9. Open items</h2>
+  <p>Things that cannot be settled from here, because the measurement has not been made or the decision is someone else's. Where the architecture lists the same thing as a gap, its number is given.</p>
+  <div class="tbl"><table id="opentbl"></table></div>
+
+  <h3>Not in the arithmetic</h3>
+  <ul>
+    <li>Radiation of any kind. The cover is stated as mass overhead and nothing more.</li>
+    <li>Whether the walls of the cut stand at the angle set, and for how long.</li>
+    <li>Boulders, and ground too hard to dig. Any ground is moved at one rate.</li>
+    <li>What the thrown dust settles on. The figure in section 4 gives how far it goes and nothing about how much.</li>
+    <li>The door end, the vestibule and anything that passes through the cover.</li>
+    <li>Settlement of the mound, and what moonquakes and nearby landings do to it.</li>
+    <li>The module itself: its mass, its fittings, its strength under an outside load.</li>
+    <li>Heat, power, air and water.</li>
+  </ul>
+
+  <h2 id="status">10. What this is</h2>
+  <p><strong>What it is.</strong> An extended concept, at a first pass. It is not part of the station program and nothing in the station depends on it. It is here because a program that puts crews at a polar work site for months owes them somewhere shielded to sleep, and the architecture it would work beside does not yet say where that is.</p>
+  <p><strong>What exists.</strong> The arithmetic on this page: plain volumes, weights and times, computed as the page loads. There is not yet a model with checks behind it, as there is behind the station's <a href="meteoroid_protection.html">meteoroid protection</a> and <a href="rotational_dynamics.html">rotational dynamics</a> pages, and there is no calculation of dose under regolith at all.</p>
+  <p><strong>What is assumed.</strong> The module's size. The density of regolith in the ground and as placed. The slope a mound holds and the wall a cut holds. The share of its weight a machine can pull with. What a small excavator digs in a day and on what energy. The dose rate on the open surface, which is one figure from one year. None of these has yet been checked against its source, and several have no source to check against because the measurement has not been made.</p>
+  <p><strong>Sources.</strong> NASA, <a href="https://www.nasa.gov/architecture">Human Exploration Architecture</a>, 2026 update, and its Volume 02, Moon Base, December 17, 2026: the phases, the goals, the slope and cargo figures, and the gap numbers. Zhang and others, First measurements of the radiation dose on the lunar surface, Science Advances (2020): the surface dose rate. Heiken, Vaniman and French, Lunar Sourcebook (1991): what is known of the regolith from Apollo.</p>
+  <p><strong>If something here is wrong.</strong> A correction is welcome from anyone, and most of all from people who have dug in regolith or its simulants: <a href="mailto:contact@aegisstation.com">contact@aegisstation.com</a>.</p>
+
+  <hr class="rule"/>
+  <a class="back" href="index.html">&#8592; Home</a>
+</div>
+
+<script id="model">
+/* The habitat's arithmetic: lengths in m, volumes in m3, masses in kg unless said. */
+const HAB = (() => {
+  const G0 = 9.80665;
+  const P = {
+    D: 4.5, L: 10,                 /* one module, a cylinder on its side; a placeholder envelope */
+    gap: 1.5,                      /* between modules side by side, for the mating node */
+    crewPer: 2,                    /* crew a module; the architecture's Phase 3 goal A */
+    rhoSitu: 1800, rhoPlaced: 1500,/* regolith in the ground below the top 30 cm, and loose as placed; assumed */
+    gMoon: 1.62,
+    rampDeg: 15, rampW: 6,         /* the loaded mover's slope limit (architecture, heavy cargo in a region) and an assumed width */
+    cabin: 56.5,                   /* kPa, the exploration atmosphere the rover page uses */
+    ring: 300,                     /* g/cm2, the ring's 3 m of water */
+    surfRate: 1.37,                /* mSv a day on the open surface, Chang'e-4, 2019; assumed */
+    kWhPerT: 7,                    /* upper bound for digging and placing a tonne; assumed */
+    traction: 0.3,                 /* pull a wheeled machine gets in loose soil, as a share of its weight; assumed */
+    wellRate: 2025                 /* t of water a day, the well field at the shield fill's rate (water logistics page) */
+  };
+  const rad = a => a * Math.PI / 180;
+  /* a pile or a pit with a flat a x b face, h high or deep, sides at ang degrees */
+  function frustum(a, b, h, ang) {
+    if (h <= 0) return { V: 0, a2: a, b2: b };
+    const r = h / Math.tan(rad(ang)), a2 = a + 2 * r, b2 = b + 2 * r, A1 = a * b, A2 = a2 * b2;
+    return { V: h / 3 * (A1 + A2 + Math.sqrt(A1 * A2)), a2, b2 };
+  }
+  const floorW = n => n * P.D + (n - 1) * P.gap;
+  /* d cut depth, t cover over the crown, wall and slope in degrees, n modules side by side */
+  function dig(d, t, wall, slope, n = 1) {
+    const W = floorW(n), mods = n * Math.PI * P.D * P.D / 4 * P.L;
+    const cut = frustum(W, P.L, d, wall), Lr = d / Math.tan(rad(P.rampDeg));
+    const ramp = P.rampW * d * Lr / 2 + d * d * Lr / (3 * Math.tan(rad(wall)));
+    const h = P.D - d + t;                                  /* top of the cover above grade */
+    const mound = frustum(W, P.L, h, slope);
+    const fill = cut.V + mound.V - mods;                    /* placed volume: backfill and mound */
+    const spoil = (cut.V + ramp) * P.rhoSitu / P.rhoPlaced; /* what the dig yields, loose */
+    const balance = spoil - fill;                           /* over: spread. under: borrowed */
+    const borrow = Math.max(0, -balance);
+    const dugT = (cut.V + ramp) * P.rhoSitu / 1000, borrowT = borrow * P.rhoPlaced / 1000;
+    const cover = h > 0 ? t : d - P.D;
+    return { W, mods, cut: cut.V, ramp, Lr, h, mound: mound.V, fill, spoil, balance, borrow,
+      dugT, borrowT, handledT: dugT + borrowT, placedT: fill * P.rhoPlaced / 1000,
+      mouth: [cut.a2, cut.b2], base: h > 0 ? [mound.a2, mound.b2] : [cut.a2, cut.b2],
+      cover, areal: cover * P.rhoPlaced / 10, crown: cover * P.rhoPlaced * P.gMoon / 1000,
+      least: least(d, t, slope, n), crew: n * P.crewPer };
+  }
+  /* least thickness of cover over the upper half of the outermost module, measured square to the outer surface */
+  function least(d, t, slope, n) {
+    const W = floorW(n), h = P.D - d + t, cx = W / 2 - P.D / 2, cy = P.D / 2 - d;
+    if (h <= 0) return d - P.D;
+    const ax = W / 2, ay = h, bx = W / 2 + h / Math.tan(rad(slope)), by = 0;
+    let m = Infinity;
+    for (let i = 0; i <= 90; i++) {
+      const px = cx + P.D / 2 * Math.sin(rad(i)), py = cy + P.D / 2 * Math.cos(rad(i));
+      let q = px <= ax ? ay - py : Infinity;                         /* straight up to the flat top */
+      const ux = bx - ax, uy = by - ay, s = Math.max(0, Math.min(1, ((px - ax) * ux + (py - ay) * uy) / (ux * ux + uy * uy)));
+      q = Math.min(q, Math.hypot(px - ax - s * ux, py - ay - s * uy));  /* to the sloping face */
+      if (py < 0) q = Math.max(q, -py);                               /* below grade the ground itself is over it */
+      m = Math.min(m, q);
+    }
+    return m;
+  }
+  function balanced(t, wall, slope, n = 1) {
+    let lo = 0, hi = P.D + t;
+    if (dig(lo, t, wall, slope, n).balance > 0) return 0;
+    for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (dig(mid, t, wall, slope, n).balance < 0) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  const gang = (tonnes, n, rate) => { const days = tonnes / (n * rate), MWh = tonnes * P.kWhPerT / 1000; return { days, years: days / 365.25, machineYears: tonnes / rate / 365.25, MWh, kW: MWh * 1000 / (days * 24) }; };
+  const push = kg => ({ weight: kg * P.gMoon, pull: kg * P.gMoon * P.traction, earthKg: kg * P.gMoon / G0 });
+  const outside = hoursWeek => hoursWeek / 168 * P.surfRate * 365.25;   /* mSv a year from the hours outside alone */
+  /* t of water in a jacket w m thick round one module, ends included */
+  const jacket = w => Math.PI * ((P.D / 2 + w) ** 2 - (P.D / 2) ** 2) * P.L + 2 * Math.PI * (P.D / 2 + w) ** 2 * w;
+  const liftKWh = (tonnes, m) => tonnes * 1000 * P.gMoon * m / 3.6e6;
+  return { P, frustum, floorW, dig, least, balanced, gang, push, outside, liftKWh, jacket, G0 };
+})();
+if (typeof module !== "undefined") module.exports = HAB;
+</script>
+
+<script>
+(() => {
+const M = HAB, P = M.P, $ = id => document.getElementById(id);
+const sig = (x, n = 2) => { if (!isFinite(x)) return "–"; const p = Number(x.toPrecision(n)); return Math.abs(p) >= 1000 ? p.toLocaleString("en-US") : String(p); };
+const tn = t => sig(t, t >= 1000 ? 3 : 2) + " t", m1 = x => (Math.round(x * 10) / 10).toFixed(1);
+const rad = a => a * Math.PI / 180;
+const times = x => Math.abs(x - 1) < 0.02 ? "the same" : sig(x) + " times";
+const st = { d: 3.9, t: 3, n: 1, wall: 45, slope: 35, hours: 20, gang: 4, rate: 1 };
+const cur = () => M.dig(st.d, st.t, st.wall, st.slope, st.n);
+const mods = n => n === 1 ? "one module" : ["", "", "two", "three", "four"][n] + " modules";
+
+/* ---- 2. the section across */
+function drawSection() {
+  const q = cur(), W = q.W, above = Math.max(q.h, 0) + 1.2, below = st.d + 1.2;
+  const half = Math.max(W / 2 + Math.max(q.h, 0) / Math.tan(rad(st.slope)), W / 2 + st.d / Math.tan(rad(st.wall)));
+  const k = Math.min(22, 780 / (2 * half + 8), 370 / (above + below)), cx = 440, yg = 14 + above * k, X = x => cx + x * k, Y = y => yg - y * k;
+  const Hs = Math.round(yg + below * k + 26);
+  let s = `<rect x="0" y="${yg}" width="880" height="${Hs - yg}" fill="var(--ground)"/>`;
+  if (st.d > 0) { const mw = W / 2 + st.d / Math.tan(rad(st.wall)); s += `<polygon points="${X(-W / 2)},${Y(-st.d)} ${X(W / 2)},${Y(-st.d)} ${X(mw)},${yg} ${X(-mw)},${yg}" fill="var(--fill)"/>`; }
+  if (q.h > 0) { const bw = W / 2 + q.h / Math.tan(rad(st.slope)); s += `<polygon points="${X(-bw)},${yg} ${X(-W / 2)},${Y(q.h)} ${X(W / 2)},${Y(q.h)} ${X(bw)},${yg}" fill="var(--fill)" stroke="var(--fill-line)" stroke-width="1.2" stroke-linejoin="round"/>`; }
+  s += `<line x1="0" x2="880" y1="${yg}" y2="${yg}" stroke="var(--fill-line)" stroke-width="1" stroke-dasharray="5 4"/><text class="lab" x="12" y="${yg - 6}">the ground as it was</text>`;
+  for (let i = 0; i < st.n; i++) { const mx = -W / 2 + P.D / 2 + i * (P.D + P.gap); s += `<circle cx="${X(mx)}" cy="${Y(P.D / 2 - st.d)}" r="${P.D / 2 * k}" fill="var(--bg)" stroke="var(--metal)" stroke-width="1.6"/>`; if (i < st.n - 1) s += `<rect x="${X(mx + P.D / 2) - 1}" y="${Y(P.D / 2 - st.d + 0.9)}" width="${P.gap * k + 2}" height="${1.8 * k}" fill="var(--bg)" stroke="var(--metal)" stroke-width="1.2"/>`; }
+  if (k > 11) s += `<text class="hd" x="${X(-W / 2 + P.D / 2)}" y="${Y(P.D / 2 - st.d) + 4}" text-anchor="middle">MODULE</text>`;
+  /* cover over the crown */
+  const mx0 = -W / 2 + P.D / 2, top = q.h > 0 ? q.h : 0, cr = P.D - st.d;
+  s += `<line x1="${X(mx0)}" x2="${X(mx0)}" y1="${Y(cr) - 2}" y2="${Y(top) + 2}" stroke="var(--acc)" stroke-width="1.5"/><line x1="${X(mx0) - 5}" x2="${X(mx0) + 5}" y1="${Y(top) + 2}" y2="${Y(top) + 2}" stroke="var(--acc)" stroke-width="1.5"/><line x1="${X(mx0) - 5}" x2="${X(mx0) + 5}" y1="${Y(cr) - 2}" y2="${Y(cr) - 2}" stroke="var(--acc)" stroke-width="1.5"/>`;
+  s += `<text x="${X(mx0) + 9}" y="${(Y(cr) + Y(top)) / 2 + 4}" fill="var(--acc)">${sig(q.cover)} m of cover</text>`;
+  /* depth of the cut, at the left of the mouth */
+  if (st.d > 0) { const lx = X(-half) - 26; s += `<line x1="${lx}" x2="${lx}" y1="${yg}" y2="${Y(-st.d)}" stroke="var(--muted)" stroke-width="1"/><line x1="${lx - 4}" x2="${lx + 4}" y1="${Y(-st.d)}" y2="${Y(-st.d)}" stroke="var(--muted)"/><text class="lab" x="${lx - 8}" y="${(yg + Y(-st.d)) / 2 + 3}" text-anchor="end">cut ${m1(st.d)} m</text>`; }
+  if (q.h > 0.4) s += `<text class="lab" x="${X(half) + 14}" y="${Y(q.h) + 10}">mound ${m1(q.h)} m high</text>`;
+  s += `<line x1="${840 - 5 * k}" x2="840" y1="${Hs - 10}" y2="${Hs - 10}" stroke="var(--fg)"/><text class="tk" x="${834 - 5 * k}" y="${Hs - 7}" text-anchor="end" style="fill:var(--fg)">5 m</text>`;
+  $("secfig").setAttribute("viewBox", `0 0 880 ${Hs}`); $("secfig").innerHTML = s;
+}
+function digReadouts() {
+  const q = cur();
+  $("oD").textContent = st.d ? m1(st.d) + " m" : "none"; $("oT").textContent = st.t + " m"; $("oN").textContent = st.n + ", crew of " + q.crew; $("oW").textContent = st.wall + "°"; $("oS").textContent = st.slope + "°";
+  $("pN").textContent = mods(st.n); $("pT").textContent = sig(q.cover); $("pD").textContent = m1(st.d); $("pDug").textContent = sig(q.dugT, 3);
+  $("rDug").textContent = tn(q.dugT); $("rPlaced").textContent = tn(q.placedT);
+  const b = q.balance * P.rhoPlaced / 1000;
+  $("rBal").textContent = Math.abs(b) < 15 ? "in balance" : b > 0 ? tn(b) + " over, to spread" : tn(-b) + " short, to borrow"; $("rBal").className = "v " + (Math.abs(b) < 15 ? "good" : "");
+  $("rAll").textContent = tn(q.handledT); $("rEach").textContent = tn(q.handledT / q.crew); $("rFoot").textContent = sig(q.base[0]) + " by " + sig(q.base[1]) + " m";
+}
+function wayTable() {
+  const bal = M.balanced(st.t, st.wall, st.slope, st.n);
+  let s = `<tr><th>${mods(st.n)[0].toUpperCase() + mods(st.n).slice(1)}, ${st.t} m of cover</th><th class="n">Cut</th><th class="n">Dug</th><th class="n">Borrowed</th><th class="n">Spread</th><th class="n">Moved in all</th><th class="n">Ramp</th><th class="n">Ground covered</th></tr>`;
+  const row = (name, d, you) => { const q = M.dig(d, st.t, st.wall, st.slope, st.n), over = Math.max(0, q.balance) * P.rhoPlaced / 1000;
+    return `<tr${you ? ' class="you"' : ""}><td>${name}</td><td class="n">${d ? m1(d) + " m" : "none"}</td><td class="n">${q.dugT > 1 ? tn(q.dugT) : "none"}</td><td class="n">${q.borrowT > 15 ? tn(q.borrowT) : "none"}</td><td class="n">${over > 15 ? tn(over) : "none"}</td><td class="n">${tn(q.handledT)}</td><td class="n">${d ? sig(q.Lr) + " m" : "none"}</td><td class="n">${sig(q.base[0])} by ${sig(q.base[1])} m</td></tr>`; };
+  s += row("Heaped over, on the surface", 0) + row("A shallow cut", 2) + row("Cut and fill in balance", bal) + row("Crown level with the ground", P.D) + row("Roof under the old surface", P.D + st.t) + row("The section above", st.d, true);
+  $("waytbl").innerHTML = s;
+  s = `<tr><th>In balance, ${st.t} m of cover</th><th class="n">Crew</th><th class="n">Cut</th><th class="n">Dug</th><th class="n">For each module</th><th class="n">For each of the crew</th><th class="n">Ground covered</th></tr>`;
+  for (let n = 1; n <= 4; n++) { const d = M.balanced(st.t, st.wall, st.slope, n), q = M.dig(d, st.t, st.wall, st.slope, n); s += `<tr${n === st.n ? ' class="you"' : ""}><td>${mods(n)[0].toUpperCase() + mods(n).slice(1)}</td><td class="n">${q.crew}</td><td class="n">${m1(d)} m</td><td class="n">${tn(q.dugT)}</td><td class="n">${tn(q.dugT / n)}</td><td class="n">${tn(q.dugT / q.crew)}</td><td class="n">${sig(q.base[0])} by ${sig(q.base[1])} m</td></tr>`; }
+  $("longtbl").innerHTML = s;
+}
+function drawBalance() {
+  const W = 880, H = 320, L = 66, R = 150, T = 20, B = 44, x1 = 9, pts = [];
+  for (let d = 0; d <= x1 + 1e-9; d += 0.1) { const q = M.dig(d, st.t, st.wall, st.slope, st.n); pts.push([d, q.dugT, q.placedT]); }
+  const ymax = Math.max(...pts.map(p => Math.max(p[1], p[2]))), step = [200, 500, 1000, 2000, 5000].find(v => ymax / v <= 6) || 5000, y1 = Math.ceil(ymax / step) * step;
+  const X = d => L + d / x1 * (W - L - R), Y = v => H - B - v / y1 * (H - T - B);
+  let s = "";
+  for (let v = 0; v <= y1; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L - 8}" y="${Y(v) + 3.5}" text-anchor="end">${v.toLocaleString("en-US")}</text>`;
+  for (let d = 0; d <= x1; d++) s += `<line x1="${X(d)}" x2="${X(d)}" y1="${H - B}" y2="${H - B + 5}" stroke="var(--muted)"/><text class="tk" x="${X(d)}" y="${H - B + 18}" text-anchor="middle">${d}</text>`;
+  s += `<text class="lab" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">depth of the cut, m</text><text class="lab" x="${L - 50}" y="${T - 7}">tonnes</text>`;
+  const path = j => pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[j]).toFixed(1)).join("");
+  s += `<path d="${path(1)}" fill="none" stroke="var(--dug)" stroke-width="2" stroke-linejoin="round"/><path d="${path(2)}" fill="none" stroke="var(--placed)" stroke-width="2" stroke-linejoin="round"/>`;
+  const last = pts[pts.length - 1], gapY = Math.abs(Y(last[1]) - Y(last[2])) < 14 ? 14 : 0;
+  s += `<text x="${W - R + 8}" y="${Y(last[1]) + 4 - (last[1] > last[2] ? gapY / 2 : -gapY / 2)}" fill="var(--dug)">dug</text><text x="${W - R + 8}" y="${Y(last[2]) + 4 + (last[1] > last[2] ? gapY / 2 : -gapY / 2)}" fill="var(--placed)">needed</text>`;
+  const bal = M.balanced(st.t, st.wall, st.slope, st.n), qb = M.dig(bal, st.t, st.wall, st.slope, st.n);
+  s += `<circle cx="${X(bal)}" cy="${Y(qb.dugT)}" r="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/><text x="${X(bal) + 10}" y="${Y(qb.dugT) + 16}">in balance at ${m1(bal)} m, ${sig(qb.dugT, 3)} t</text>`;
+  s += `<line x1="${X(st.d)}" x2="${X(st.d)}" y1="${T}" y2="${H - B}" stroke="var(--acc)" stroke-width="1" stroke-dasharray="3 3"/><text class="lab" x="${X(st.d)}" y="${T - 7}" text-anchor="middle" fill="var(--acc)">the section above</text>`;
+  s += `<g id="balh" hidden><line id="ball" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1"/><circle id="balc1" r="4.5" fill="var(--dug)" stroke="var(--surface)" stroke-width="2"/><circle id="balc2" r="4.5" fill="var(--placed)" stroke="var(--surface)" stroke-width="2"/></g><rect id="balr" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  const svg = $("balfig"), tip = $("baltip"); svg.innerHTML = s;
+  const on = ev => {
+    const b = svg.getBoundingClientRect(), kk = b.width / W, d = Math.max(0, Math.min(x1, Math.round(((ev.clientX - b.left) / kk - L) / (W - L - R) * x1 * 10) / 10)), q = M.dig(d, st.t, st.wall, st.slope, st.n), df = (q.dugT - q.placedT);
+    $("balh").removeAttribute("hidden"); for (const id of ["ball"]) { $(id).setAttribute("x1", X(d)); $(id).setAttribute("x2", X(d)); }
+    $("balc1").setAttribute("cx", X(d)); $("balc1").setAttribute("cy", Y(q.dugT)); $("balc2").setAttribute("cx", X(d)); $("balc2").setAttribute("cy", Y(q.placedT));
+    tip.innerHTML = `<b>Cut ${m1(d)} m</b><br><i style="background:var(--dug)"></i>dug ${tn(q.dugT)}<br><i style="background:var(--placed)"></i>needed ${tn(q.placedT)}<br>` + (Math.abs(df) < 15 ? "in balance" : df > 0 ? tn(df) + " over" : tn(-df) + " short"); tip.hidden = false;
+    const box = svg.parentElement, left = X(d) * kk + svg.offsetLeft, flip = left + tip.offsetWidth + 16 > box.scrollLeft + box.clientWidth;
+    tip.style.left = (flip ? left - tip.offsetWidth - 12 : left + 12) + "px"; tip.style.top = "8px";
+  };
+  const r = $("balr"); r.addEventListener("pointermove", on); r.addEventListener("pointerdown", on); r.addEventListener("pointerleave", () => { tip.hidden = true; $("balh").setAttribute("hidden", ""); });
+}
+
+/* ---- 3. the cover */
+function coverParts() {
+  const q = cur();
+  $("cAreal").textContent = sig(q.areal, 3) + " g/cm²"; $("cRing").textContent = times(q.areal / P.ring); $("cRing").className = "v " + (q.areal >= P.ring ? "good" : "bad");
+  $("cLeast").textContent = sig(q.least) + " m"; $("cCrown").textContent = sig(q.crown) + " kPa"; $("cAir").textContent = "1 part in " + sig(P.cabin / q.crown);
+  let s = `<tr><th>Cover, ${mods(st.n)}</th><th class="n">Overhead</th><th class="n">Against the ring</th><th class="n">On the crown</th><th class="n">Balanced cut</th><th class="n">Dug</th></tr>`;
+  const row = (t, you) => { const d = M.balanced(t, st.wall, st.slope, st.n), b = M.dig(d, t, st.wall, st.slope, st.n); return `<tr${you ? ' class="you"' : ""}><td>${you ? "The cover set above, " : ""}${t} m</td><td class="n">${sig(b.areal, 3)} g/cm²</td><td class="n">${times(b.areal / P.ring)}</td><td class="n">${sig(b.crown)} kPa</td><td class="n">${m1(d)} m</td><td class="n">${tn(b.dugT)}</td></tr>`; };
+  for (const t of [1, 2, 3, 4, 5]) s += row(t); s += row(st.t, true);
+  $("covtbl").innerHTML = s;
+  $("tCrown").textContent = sig(q.crown); $("tCabin").textContent = P.cabin;
+}
+function doseParts() {
+  $("oH").textContent = st.hours + " h"; $("rOut").textContent = sig(M.outside(st.hours)) + " mSv a year"; $("rIn").textContent = Math.round((1 - st.hours / 168) * 100) + " %";
+}
+
+/* ---- 5. the gang */
+function gangParts() {
+  const q = cur(), g = M.gang(q.handledT, st.gang, st.rate);
+  $("oG").textContent = st.gang; $("oR").textContent = sig(st.rate, 3) + " t";
+  $("gT").textContent = tn(q.handledT); $("gDays").textContent = g.days > 600 ? sig(g.years) + " years" : sig(g.days) + " days";
+  $("gMY").textContent = sig(g.machineYears); $("gE").textContent = sig(g.MWh) + " MWh"; $("gP").textContent = sig(g.kW) + " kW"; $("tKW").textContent = sig(g.kW);
+}
+
+/* ---- 6. the section along */
+function drawLong() {
+  const q = cur(), far = Math.max(Math.max(q.h, 0) / Math.tan(rad(st.slope)), st.d / Math.tan(rad(st.wall))), run = q.Lr + P.L + far + 8;
+  const k = Math.min(18, 800 / run, 215 / (Math.max(q.h, 0) + st.d + 2.4)), x0 = 440 - run * k / 2 + 4 * k, yg = 16 + (Math.max(q.h, 0) + 1.2) * k, X = x => x0 + x * k, Y = y => yg - y * k;
+  const xd = q.Lr, xe = q.Lr + P.L;
+  let s = `<polygon points="0,${yg} ${X(0)},${yg} ${X(xd)},${Y(-st.d)} ${X(xe)},${Y(-st.d)} ${X(xe)},${yg} 880,${yg} 880,250 0,250" fill="var(--ground)"/>`;
+  if (st.d > 0) s += `<polygon points="${X(xe)},${Y(-st.d)} ${X(xe + st.d / Math.tan(rad(st.wall)))},${yg} ${X(xe)},${yg}" fill="var(--fill)"/>`;
+  if (q.h > 0) s += `<polygon points="${X(xd)},${yg} ${X(xd)},${Y(q.h)} ${X(xe)},${Y(q.h)} ${X(xe + q.h / Math.tan(rad(st.slope)))},${yg}" fill="var(--fill)"/><polyline points="${X(xd)},${Y(q.h)} ${X(xe)},${Y(q.h)} ${X(xe + q.h / Math.tan(rad(st.slope)))},${yg}" fill="none" stroke="var(--fill-line)" stroke-width="1.2"/>`;
+  if (st.d > 0 && q.h <= 0) s += `<rect x="${X(xd)}" y="${yg}" width="${P.L * k}" height="${(st.d - P.D) * k}" fill="var(--fill)"/>`;
+  s += `<rect x="${X(xd)}" y="${Y(P.D - st.d)}" width="${P.L * k}" height="${P.D * k}" rx="${0.9 * k}" fill="var(--bg)" stroke="var(--metal)" stroke-width="1.6"/><text class="hd" x="${X(xd + P.L / 2)}" y="${Y(P.D / 2 - st.d) + 4}" text-anchor="middle">MODULE</text>`;
+  s += `<line x1="${X(xd)}" x2="${X(xd)}" y1="${Y(Math.max(q.h, 0)) - 6}" y2="${Y(-st.d)}" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${X(xd) - 6}" y="${Y(Math.max(q.h, 0)) - 10}" text-anchor="end" fill="var(--warn)">door end, open</text>`;
+  if (st.d > 0.6) {
+    /* a rover on the ramp, backing down */
+    const rx = xd - Math.min(q.Lr * 0.45, 9), ry = -st.d * (rx / xd), a = -Math.atan(st.d / q.Lr) * 180 / Math.PI;
+    s += `<g transform="translate(${X(rx)} ${Y(ry)}) rotate(${-a})"><rect x="${-2.6 * k}" y="${-2.9 * k}" width="${5.2 * k}" height="${2.1 * k}" rx="${0.6 * k}" fill="var(--surface)" stroke="var(--acc)" stroke-width="1.4"/><circle cx="${-1.7 * k}" cy="${-0.5 * k}" r="${0.5 * k}" fill="var(--surface)" stroke="var(--acc)" stroke-width="1.4"/><circle cx="0" cy="${-0.5 * k}" r="${0.5 * k}" fill="var(--surface)" stroke="var(--acc)" stroke-width="1.4"/><circle cx="${1.7 * k}" cy="${-0.5 * k}" r="${0.5 * k}" fill="var(--surface)" stroke="var(--acc)" stroke-width="1.4"/></g>`;
+    s += `<text class="lab" x="${X(0) - 8}" y="${yg - 8}" text-anchor="end">ramp, ${P.rampDeg}°, ${sig(q.Lr)} m long</text>`;
+  }
+  s += `<line x1="${840 - 5 * k}" x2="840" y1="238" y2="238" stroke="var(--fg)"/><text class="tk" x="${834 - 5 * k}" y="241" text-anchor="end" style="fill:var(--fg)">5 m</text>`;
+  $("longfig").innerHTML = s;
+}
+
+/* ---- tables and figures that do not move */
+function staticParts() {
+  const b1 = M.balanced(3, 45, 35, 1), q1 = M.dig(b1, 3, 45, 35, 1), q0 = M.dig(0, 3, 45, 35, 1), b4 = M.balanced(3, 45, 35, 4), q4 = M.dig(b4, 3, 45, 35, 4);
+  const frac = x => ({ 2: "half", 3: "third", 4: "quarter", 5: "fifth", 6: "sixth" })[Math.max(2, Math.min(6, Math.round(1 / x)))];
+  $("tBalD").textContent = m1(b1); $("tBalT").textContent = sig(q1.dugT, 2); $("tShare").textContent = frac(q1.dugT / q0.handledT);
+  $("tRamp").textContent = "a " + frac(q1.ramp / (q1.cut + q1.ramp));
+  $("nSitu").textContent = P.rhoSitu / 1000; $("nPlaced").textContent = P.rhoPlaced / 1000; $("nSwell").textContent = sig(P.rhoSitu / P.rhoPlaced); $("nRampW").textContent = P.rampW;
+  $("nRate").textContent = P.surfRate; $("nKWh").textContent = P.kWhPerT;
+  $("tLift").textContent = sig(M.liftKWh(q1.dugT, 4)); $("tFour").textContent = sig(q4.dugT / 4, 2); $("tOne").textContent = sig(q1.dugT, 2);
+  $("tJacket").textContent = sig(M.jacket(3), 2); $("tJacketDays").textContent = sig(M.jacket(3) / P.wellRate, 1);
+  $("fT2").textContent = m1(M.balanced(2, 45, 35, 1)); $("fT5").textContent = m1(M.balanced(5, 45, 35, 1));
+  let s = `<tr><th>A machine of</th><th class="n">Weighs, on the Moon</th><th class="n">Pulls or pushes with</th><th class="n">As a machine on Earth of</th></tr>`;
+  for (const kg of [30, 300, 1000, 5000, 20000]) { const p = M.push(kg); s += `<tr><td>${kg < 1000 ? kg + " kg" : kg / 1000 + " t"}</td><td class="n">${sig(p.weight / 1000)} kN</td><td class="n">${sig(p.pull / 1000)} kN</td><td class="n">${p.earthKg < 1000 ? sig(p.earthKg) + " kg" : sig(p.earthKg / 1000) + " t"}</td></tr>`; }
+  $("pushtbl").innerHTML = s;
+  const moon = [
+    ["What the digger leans on", "Its own weight, and it is heavy on purpose.", "A sixth of that weight. The ground's grip on itself, from grains locked together, does not fall with gravity.", "Small bites, drums that cut against each other, or a machine anchored to the ground. Never one big bucket."],
+    ["The ground", "Loosened by water, roots, frost and living things. A blade goes in.", "Shaken down by impacts for billions of years. Loose for a hand's depth, then close to as dense as it can be, of sharp glassy grains that lock.", "It is broken before it is lifted: ripped, hammered or vibrated. Apollo crews could not push tubes far into it by hand."],
+    ["Water and air", "Water between the grains eases a cut and binds dust. Air stops what is thrown.", "Neither. Bare grains grip tools harder, and charged dust clings to everything.", "More force at the tool. Seals, bearings, radiators and mating faces foul. Nothing lays the dust."],
+    ["What is thrown", "Falls within a few metres.", "Flies until it lands. Nothing slows it.", "A dig is a source of dust for everything in sight of it, the door and the arrays first."],
+    ["Cold", "Ground a few degrees either side of freezing.", "Polar ground far below freezing, and colder in shadow. Where ice binds it, it is rock.", "Steel goes brittle and grease goes solid. Ice-bound ground is not dug with a blade."],
+    ["The machine", "An engine, hydraulics, and air to cool them.", "A battery and a charger. Oil and hoses do not suit vacuum or the cold. Heat leaves only by radiating.", "Electric drives at low power, working in spells set by heat and charge."],
+    ["The crew", "An operator in the cab and a mechanic in the yard.", "Nobody. A command from Earth is seen to act about three seconds later.", "The machines work on their own and slowly. A worn part waits for a lander."],
+    ["The fill", "Laid in layers, wetted and rolled tight.", "No water, and a roller weighs a sixth.", "The mound stays loose unless it is vibrated, and it settles. Its density is what the shielding counts on."],
+    ["Experience", "Every kind of ground, dug every day.", "Hand tools and sampling scoops. Trenches a few decimetres deep.", "No rate, wear figure or wall angle on this page is measured."]
+  ];
+  let ms = `<tr><th></th><th>On Earth</th><th>On the Moon</th><th>What it does to the dig</th></tr>`;
+  for (const r of moon) ms += `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`;
+  $("moontbl").innerHTML = ms;
+  const need = [
+    ["A mover that takes a module of more than 10 t down a 15° ramp and sets it to a few centimetres", "Element-scale transport is described, for modules of more than 10 t over 5 to 10 km with coarse and fine alignment. Relocating large assets is a technology gap.", "TG-0808", "3"],
+    ["Mating at the cut floor with rovers and logistics carriers", "Surface mating is the backbone of the Phase 3 complex. Docking and berthing between surface elements is a technology gap.", "TG-0807", "3"],
+    ["A gang of excavators and something to carry spoil", "Surface preparation and regolith handling are named as a demand on mobility. No element is assigned. Excavation is a technology gap.", "TG-0605", "none"],
+    ["A kilowatt or so for the dig, then the habitat's own supply", "Nodes of 3 to 5 kW at three sites and 10 kW at the centre in Phase 2. Fission power in Phase 3.", "TG-0901", "2, 3"],
+    ["Command of a mixed gang with no crew on the surface", "Integrated command and control of robotic activity in crewed and uncrewed periods is goal 2-D.", "", "2"],
+    ["The modules", "The Multi-Purpose Habitation module from Italy: two crew for 28 days, then a complex for four, then four continuously.", "", "3"]
+  ];
+  s = `<tr><th>What the habitat needs</th><th>What the architecture has</th><th>Gap</th><th class="n">Phase</th></tr>`;
+  for (const r of need) s += `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="id">${r[2] || "–"}</span></td><td class="n">${r[3]}</td></tr>`;
+  $("needtbl").innerHTML = s;
+  const fill = [
+    ["The module's true size, mass and hard points", "The Multi-Purpose Habitation module's published figures. The architecture volumes give none, and 4.5 m by 10 m is a placeholder."],
+    ["Density with depth, swell on digging, and the slope loose regolith holds at a sixth of a g", "Apollo core, trench and bearing data. The two densities and both angles on this page are assumed."],
+    ["Dose under regolith against its thickness", "A transport calculation for cosmic rays and what they knock loose, in the form of the station's shielding model. It gives the cover that equals the ring in dose and not only in mass."],
+    ["The dose rate on the open surface through a solar cycle", "The Chang'e-4 and orbiter records. One figure from one year stands in for it here."],
+    ["What a small excavator digs in a day, on what energy, and how fast it wears", "Published test results for small drum excavators. The tonne a day and the 7 kWh a tonne are assumed."],
+    ["The hull let down to vacuum with its cover on", "A buckling check of a placeholder shell under 7 kPa outside, and under backfill that is not even all round."],
+    ["The radiator", "The heat a crew and their equipment make, the area at grade that sheds it at a polar site, and the loop between."],
+    ["The ramp for the real mover", "Its width, its slope loaded and empty, and whether it turns. A fifteen degree slot 6 m wide is a guess at a vehicle not yet chosen."],
+    ["Two ways out", "A complex under ground with one door is a trap. The second way out, and what it does to the cover."],
+    ["Dust at the door", "What traffic on the ramp carries to the mating face, and whether the cut is a dust trap or a dust shelter."],
+    ["The gang against one lander", "The landed mass of the machines that dig one habitat in a year, against the 4 to 6 t the architecture's cargo landers carry."],
+    ["The dig as a duty in the Foreman", "Excavators and dumpers on a cut, a mound and a charger, run in the existing simulation, with shadow and charging counted."],
+    ["Where the surplus or the borrow goes", "A borrow pit is a second dig. Spread spoil is a prepared surface, and pads and roads want one."]
+  ];
+  s = `<tr><th>Detail</th><th>What fills it in</th></tr>`;
+  for (const r of fill) s += `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`;
+  $("filltbl").innerHTML = s;
+  const open = [
+    ["Whether a wall of polar highland regolith stands at 45° or steeper, 4 m deep, for years", "Nothing has measured that ground below the reach of a scoop. Apollo's trenches were in other ground and a few decimetres deep.", "DN-008 L"],
+    ["What lies under the first metre: boulders, rock, ground cemented with ice", "No candidate site has a subsurface survey. One buried boulder field ends a cut.", "DN-032 L, DN-014 L"],
+    ["What a small machine really digs in a day in that ground at a sixth of a g", "No excavation has been done on the Moon beyond hand tools and sampling scoops.", "TG-0605"],
+    ["How well the regolith at the site shields, measured and not computed", "The architecture lists it as a gap and ranks it low, at tier 5.", "DN-036 L, DN-037 L"],
+    ["How long a person can stay at a sixth of a g", "Nobody has spent much more than three days there. The answer sets the length of a rotation, and with it how much the cover matters.", "TG-0401 to 0403"],
+    ["What yearly dose a surface worker is allowed", "A standard for crews on long rotations at a work site is not written.", "TG-0308"],
+    ["Where the base is", "The architecture's layouts are notional. Site selection is forward work, and the ground is different at every candidate.", ""],
+    ["Whether the module can be buried at all", "Its design is not public and not finished. It was not asked to carry backfill or to be mated in a cut.", ""],
+    ["Who digs, and when", "No excavating element is in the architecture. The first may arrive after the first habitat is already standing on the surface.", ""],
+    ["The temperature of the ground at depth, and how it carries heat", "No polar heat flow or thermal measurement below the surface exists.", "DN-026 L, DN-035 L"],
+    ["How long machines last in the dust", "Wear of common materials against polar regolith is unmeasured.", "DN-039 L, DN-033 L, TG-0801"],
+    ["What a landing a kilometre off throws at a mound, and what moonquakes do to a slope", "Ejecta speed under a large lander and the shaking at a polar site are both unmeasured.", "DN-017 L, DN-016 L"]
+  ];
+  s = `<tr><th>Open item</th><th>Why it cannot be answered now</th><th>Architecture gap</th></tr>`;
+  for (const r of open) s += `<tr><td>${r[0]}</td><td>${r[1]}</td><td><span class="id">${r[2] || "–"}</span></td></tr>`;
+  $("opentbl").innerHTML = s;
+}
+
+/* ---- 4. what is thrown: the same throw on Earth and on the Moon */
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TH = { n: 64, on: !still, T: still ? 1.7 : 0, v: 3, parts: [], tauE: 0.2 };
+function setupThrow() {
+  TH.v = +$("sV").value; const v = TH.v, k = 29, x0 = 70, yE = 78, yM = 352, gE = M.G0, gM = P.gMoon;
+  let s = `<text class="hd" x="${x0 - 46}" y="22">ON EARTH</text><text class="hd" x="${x0 - 46}" y="122">ON THE MOON</text>`;
+  for (const yg of [yE, yM]) { s += `<line x1="20" x2="860" y1="${yg}" y2="${yg}" stroke="var(--fill-line)" stroke-width="1.5"/>`; for (let m = 0; m <= 25; m += 5) s += `<line x1="${x0 + m * k}" x2="${x0 + m * k}" y1="${yg}" y2="${yg + 5}" stroke="var(--muted)"/><text class="tk" x="${x0 + m * k}" y="${yg + 17}" text-anchor="middle">${m} m</text>`; s += `<circle cx="${x0 - 14}" cy="${yg - 9}" r="9" fill="var(--surface)" stroke="var(--metal)" stroke-width="1.6"/><line x1="${x0 - 14}" x2="${x0 - 7}" y1="${yg - 9}" y2="${yg - 14}" stroke="var(--metal)" stroke-width="1.6"/>`; }
+  s += `<g id="thE"></g><g id="thM"></g>`;
+  $("throwfig").innerHTML = s;
+  TH.parts = []; TH.life = 2 * v * Math.sin(rad(50)) / gM + 0.9;
+  let gE_ = "", gM_ = "";
+  for (let i = 0; i < TH.n; i++) {
+    const a = rad(18 + 32 * ((i * 0.618) % 1)), sp = v * (0.72 + 0.28 * ((i * 0.377) % 1)), vx = sp * Math.cos(a), vy = sp * Math.sin(a);
+    /* Earth: drag on fine dust, stepped once to find where it comes to rest */
+    let t = 0, x = 0, y = 0, ux = vx, uy = vy; const dt = 0.004, path = [];
+    while (t < 3) { ux -= ux / TH.tauE * dt; uy -= (gE + uy / TH.tauE) * dt; x += ux * dt; y += uy * dt; t += dt; if (y < 0) break; path.push([x, y]); }
+    TH.parts.push({ ph: (i / TH.n) * TH.life, vx, vy, tM: 2 * vy / gM, path, dt });
+    gE_ += `<circle r="1.7" fill="var(--dug)"/>`; gM_ += `<circle r="1.7" fill="var(--dug)"/>`;
+  }
+  $("thE").innerHTML = gE_; $("thM").innerHTML = gM_;
+  TH.geo = { k, x0, yE, yM, gM }; TH.cE = [...$("thE").children]; TH.cM = [...$("thM").children];
+  $("oV").textContent = sig(v) + " m/s"; $("vMoon").textContent = sig(v * v / gM) + " m"; $("vTime").textContent = sig(2 * v * Math.sin(rad(50)) / gM) + " s";
+  $("vLand").textContent = sig(v) + " m/s, as thrown"; $("vEarth").textContent = "under " + sig(v * v / gE) + " m";
+  frameThrow();
+}
+function frameThrow() {
+  const { k, x0, yE, yM, gM } = TH.geo;
+  TH.parts.forEach((p, i) => {
+    const t = (TH.T + p.ph) % TH.life, tm = Math.min(t, p.tM), cm = TH.cM[i];
+    cm.setAttribute("cx", x0 + p.vx * tm * k); cm.setAttribute("cy", yM - Math.max(0, p.vy * tm - gM * tm * tm / 2) * k - 1.7); cm.setAttribute("opacity", t > p.tM ? 0.45 : 1);
+    const j = Math.min(p.path.length - 1, Math.floor(t / p.dt)), q = p.path[j] || [0, 0], ce = TH.cE[i];
+    ce.setAttribute("cx", x0 + q[0] * k); ce.setAttribute("cy", yE - q[1] * k - 1.7); ce.setAttribute("opacity", j >= p.path.length - 1 ? 0.45 : 1);
+  });
+}
+
+/* ---- 5. the job as a sequence */
+const SQ = { on: false, u: 0, T: 0, seen: false };
+function drawSeq() {
+  const q = cur(), u = SQ.u, W = q.W, d = st.d, hh = Math.max(q.h, 0), ta = Math.tan(rad(st.wall)), tb = Math.tan(rad(st.slope));
+  const mw = W / 2 + d / ta, bw = W / 2 + hh / tb, half = Math.max(mw, bw), swell = P.rhoSitu / P.rhoPlaced;
+  const cutA = dd => dd * (2 * mw - dd / ta), Afull = swell * cutA(d), bFull = Math.sqrt(4 * Math.max(Afull, 0.01) / tb), hbFull = bFull * tb / 2;
+  const width = 2 * half + 4 + bFull + 6, k = Math.min(20, 840 / width, 262 / (Math.max(hh, hbFull) + d + 2.2)), cx = 20 + (half + 2) * k, yg = 16 + (Math.max(hh, hbFull) + 1) * k, X = x => cx + x * k, Y = y => yg - y * k;
+  const work = q.dugT + q.placedT, a = work > 0 ? 0.94 * q.dugT / work : 0, f = a > 0 ? Math.min(1, u / a) : 1, pl = Math.max(0, Math.min(1, (u - a) / 0.06)), g = Math.max(0, Math.min(1, (u - a - 0.06) / (1 - a - 0.06)));
+  const df = d * f;
+  let s = `<rect x="0" y="${yg}" width="880" height="${300 - yg}" fill="var(--ground)"/>`;
+  if (df > 0) { const top = mw, bot = mw - df / ta; s += `<polygon points="${X(-top)},${yg} ${X(top)},${yg} ${X(bot)},${Y(-df)} ${X(-bot)},${Y(-df)}" fill="var(--surface)"/>`; }
+  /* what has been put back, up to a level */
+  if (g > 0) {
+    const lev = -d + g * (d + hh);
+    s += `<clipPath id="seqclip"><rect x="0" y="${Y(lev)}" width="880" height="${300 - Y(lev)}"/></clipPath><g clip-path="url(#seqclip)">`;
+    s += `<polygon points="${X(-mw)},${yg} ${X(mw)},${yg} ${X(W / 2)},${Y(-d)} ${X(-W / 2)},${Y(-d)}" fill="var(--fill)"/>`;
+    if (hh > 0) s += `<polygon points="${X(-bw)},${yg} ${X(-W / 2)},${Y(hh)} ${X(W / 2)},${Y(hh)} ${X(bw)},${yg}" fill="var(--fill)"/>`;
+    s += `</g>`;
+  }
+  if (pl > 0) for (let i = 0; i < st.n; i++) { const mx = -W / 2 + P.D / 2 + i * (P.D + P.gap); s += `<circle cx="${X(mx)}" cy="${Y(P.D / 2 - d) - (1 - pl) * 6}" r="${P.D / 2 * k}" fill="var(--bg)" stroke="var(--metal)" stroke-width="1.6" opacity="${0.25 + 0.75 * pl}"/>`; }
+  /* the heap beside the cut */
+  const short = q.balance < 0 ? Math.min(0.95, -q.balance / q.fill) : 0, left = q.balance > 0 ? q.balance / q.spoil : 0;
+  const A = u < a ? swell * cutA(df) : Afull * Math.max(left, 1 - (short ? g / (1 - short) : g * (1 - left)));
+  const hx = half + 4 + bFull / 2;
+  if (A > 0.05) { const b = Math.sqrt(4 * A / tb); s += `<polygon points="${X(hx - b / 2)},${yg} ${X(hx)},${Y(b * tb / 2)} ${X(hx + b / 2)},${yg}" fill="var(--fill)" stroke="var(--fill-line)" stroke-width="1"/>`; }
+  s += `<line x1="0" x2="880" y1="${yg}" y2="${yg}" stroke="var(--fill-line)" stroke-width="1" stroke-dasharray="5 4"/>`;
+  if (k > 7) s += `<text class="lab" x="${X(hx)}" y="${Y(hbFull) - 6}" text-anchor="middle">spoil</text>`;
+  /* the machines, going between the cut and the heap */
+  const busy = (u > 0 && u < a) || (g > 0 && g < 1 && A > 0.05) || (g > 0 && g < 1 && short);
+  for (let i = 0; i < Math.min(st.gang, 6); i++) {
+    const w = busy ? 0.5 + 0.5 * Math.sin(SQ.T * 1.6 + i * 1.9) : (i + 0.5) / 6, mx = mw + 0.6 + w * (hx - mw - 1.2);
+    s += `<rect x="${X(mx) - 0.7 * k}" y="${yg - 0.75 * k}" width="${1.4 * k}" height="${0.55 * k}" rx="2" fill="var(--surface)" stroke="var(--acc)" stroke-width="1.2"/><circle cx="${X(mx) - 0.42 * k}" cy="${yg - 0.16 * k}" r="${0.16 * k}" fill="var(--acc)"/><circle cx="${X(mx) + 0.42 * k}" cy="${yg - 0.16 * k}" r="${0.16 * k}" fill="var(--acc)"/>`;
+  }
+  s += `<line x1="${850 - 5 * k}" x2="850" y1="290" y2="290" stroke="var(--fg)"/><text class="tk" x="${844 - 5 * k}" y="293" text-anchor="end" style="fill:var(--fg)">5 m</text>`;
+  $("seqfig").innerHTML = s;
+  const gg = M.gang(q.handledT, st.gang, st.rate), dug = q.dugT * f, put = q.placedT * g, day = gg.days * (work > 0 ? (dug + put) / work : 0);
+  $("oQ").textContent = Math.round(u * 100) + " %"; $("qDug").textContent = dug > 1 ? tn(dug) : "none"; $("qPut").textContent = put > 1 ? tn(put) : "none";
+  $("qDay").textContent = Math.round(day) + " of " + Math.round(gg.days);
+  $("qDo").textContent = u <= 0 ? "about to start" : u < a ? "cutting" : pl < 1 ? "standing by while the modules go in" : g < 1 ? (short && g > 1 - short ? "covering, from the borrow pit" : "covering") : "finished";
+}
+let lastT = 0;
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now;
+  if (TH.on && TH.vis) { TH.T += dt; frameThrow(); }
+  if (SQ.on && SQ.vis) { SQ.T += dt; SQ.u = Math.min(1, SQ.u + dt / 16); $("sQ").value = Math.round(SQ.u * 1000); if (SQ.u >= 1) { SQ.on = false; $("bSeq").textContent = "Play"; } drawSeq(); }
+  requestAnimationFrame(tick);
+}
+const io = new IntersectionObserver(es => { for (const e of es) { if (e.target.id === "throwfig") TH.vis = e.isIntersecting; else { SQ.vis = e.isIntersecting; if (e.isIntersecting && !SQ.seen && !still) { SQ.seen = true; SQ.on = true; $("bSeq").textContent = "Pause"; } } } }, { threshold: 0.4 });
+io.observe($("throwfig")); io.observe($("seqfig"));
+$("bThrow").textContent = TH.on ? "Pause" : "Play";
+$("bThrow").addEventListener("click", () => { TH.on = !TH.on; $("bThrow").textContent = TH.on ? "Pause" : "Play"; });
+$("bSeq").addEventListener("click", () => { if (SQ.u >= 1) SQ.u = 0; SQ.on = !SQ.on; SQ.seen = true; $("bSeq").textContent = SQ.on ? "Pause" : "Play"; });
+$("bSeq0").addEventListener("click", () => { SQ.u = 0; SQ.on = true; SQ.seen = true; $("bSeq").textContent = "Pause"; drawSeq(); });
+$("sQ").addEventListener("input", () => { SQ.on = false; SQ.seen = true; $("bSeq").textContent = "Play"; SQ.u = +$("sQ").value / 1000; drawSeq(); });
+$("sV").addEventListener("input", setupThrow);
+function update() {
+  st.d = +$("sD").value; st.t = +$("sT").value; st.n = +$("sN").value; st.wall = +$("sW").value; st.slope = +$("sS").value; st.hours = +$("sH").value; st.gang = +$("sG").value; st.rate = +$("sR").value;
+  drawSection(); digReadouts(); wayTable(); drawBalance(); coverParts(); doseParts(); gangParts(); drawLong(); drawSeq();
+}
+const setD = d => { $("sD").value = Math.min(9, Math.round(d * 10) / 10); update(); };
+$("bBerm").addEventListener("click", () => setD(0));
+$("bBal").addEventListener("click", () => setD(M.balanced(+$("sT").value, +$("sW").value, +$("sS").value, +$("sN").value)));
+$("bDeep").addEventListener("click", () => setD(P.D + +$("sT").value));
+for (const id of ["sD", "sT", "sN", "sW", "sS", "sH", "sG", "sR"]) $(id).addEventListener("input", update);
+staticParts(); setupThrow(); update(); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
