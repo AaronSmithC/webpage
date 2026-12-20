@@ -286,6 +286,12 @@
     .facts div { border-right: 0; border-bottom: 1px solid var(--hair-soft); }
     .facts div:last-child { border-bottom: 0; }
   }
+  .pan-hint { display: none; }
+  @media (max-width: 600px) {
+    .pan { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--hair-soft); border-radius: 4px; }
+    figure.art .pan img, figure.art .pan svg { width: 680px; max-width: none; border: 0; border-radius: 0; }
+    .pan-hint { display: inline; }
+  }
 </style>
 </head>
 <body>
@@ -313,8 +319,8 @@
 <div class="hero-art">
   <div class="wrap-wide">
     <figure class="art">
-      <img src="images/frost_survey_section.svg" width="1200" height="675" alt="Cross-section of a permanently shadowed crater floor. A vehicle presses a seismic source to the ground partway along a survey line, with a group of receivers at each end. Sound travels down, along the top of a buried body of ice, and back up to the receivers. Above, a gravity curve read at every stop dips over the body.">
-      <figcaption>The survey in one picture: sound timed along a line, and gravity read at every stop. Not to scale. A drawing, not a simulation.</figcaption>
+      <div class="pan"><img src="images/frost_survey_section.svg" width="1200" height="675" alt="Cross-section of a permanently shadowed crater floor. A vehicle presses a seismic source to the ground partway along a survey line, with a group of receivers at each end. Sound travels down, along the top of a buried body of ice, and back up to the receivers. Above, a gravity curve read at every stop dips over the body."></div>
+      <figcaption>The survey in one picture: sound timed along a line, and gravity read at every stop. Not to scale. A drawing, not a simulation.<span class="pan-hint"> Swipe sideways to see all of it.</span></figcaption>
     </figure>
   </div>
 </div>
@@ -397,10 +403,10 @@
     <p>One vehicle carries the source and two groups of receiver pods. It sets one group at the start of a line and drives out, stopping at intervals to press the source to the ground, sweep, listen, and read gravity. At the far end it sets the second group and drives back, firing at the same points into both. Each pod has then heard shots from near and far and from both directions, which is what a long receiver line with a source at each end would give. For the next stretch the first group is lifted and carried past the second, and the line rolls along.</p>
 
     <figure class="art">
-      <svg viewBox="0 0 720 368" role="img" aria-label="Three steps of a roll-along survey line. One: the vehicle sets receiver group A at the start and drives out, firing at each stop. Two: it sets group B at the far end and drives back, firing at the same stops into both groups. Three: it lifts group A and carries it past group B to the next far end.">
+      <div class="pan"><svg viewBox="0 0 720 368" role="img" aria-label="Three steps of a roll-along survey line. One: the vehicle sets receiver group A at the start and drives out, firing at each stop. Two: it sets group B at the far end and drives back, firing at the same stops into both groups. Three: it lifts group A and carries it past group B to the next far end.">
         <rect width="720" height="368" fill="#080c12"/><g font-family="'IBM Plex Mono', monospace" font-size="10" letter-spacing="0.6"><text x="24" y="24" fill="#6fb6d8">01</text><text x="48" y="24" fill="#d9e1ea">OUT</text><line x1="60" y1="72" x2="370" y2="72" stroke="#8a94a3" stroke-opacity="0.35"/><g fill="#080c12" stroke="#8a94a3"><circle cx="60" cy="72" r="2.6"/><circle cx="91" cy="72" r="2.6"/><circle cx="122" cy="72" r="2.6"/><circle cx="153" cy="72" r="2.6"/><circle cx="184" cy="72" r="2.6"/><circle cx="215" cy="72" r="2.6"/><circle cx="246" cy="72" r="2.6"/><circle cx="277" cy="72" r="2.6"/><circle cx="308" cy="72" r="2.6"/><circle cx="339" cy="72" r="2.6"/><circle cx="370" cy="72" r="2.6"/></g><rect x="50" y="56" width="20" height="6" fill="#f0e1aa"/><text x="50" y="50" fill="#f0e1aa" text-anchor="start">GROUP A</text><line x1="60" y1="88" x2="362" y2="88" stroke="#6fb6d8" stroke-width="1.2"/><path d="M370 88 l-9 -4 v8 z" fill="#6fb6d8"/><text x="60" y="105" fill="#8a94a3">SET GROUP A, THEN FIRE AT EVERY STOP</text><text x="24" y="132" fill="#6fb6d8">02</text><text x="48" y="132" fill="#d9e1ea">BACK</text><line x1="60" y1="180" x2="370" y2="180" stroke="#8a94a3" stroke-opacity="0.35"/><g fill="#080c12" stroke="#8a94a3"><circle cx="60" cy="180" r="2.6"/><circle cx="91" cy="180" r="2.6"/><circle cx="122" cy="180" r="2.6"/><circle cx="153" cy="180" r="2.6"/><circle cx="184" cy="180" r="2.6"/><circle cx="215" cy="180" r="2.6"/><circle cx="246" cy="180" r="2.6"/><circle cx="277" cy="180" r="2.6"/><circle cx="308" cy="180" r="2.6"/><circle cx="339" cy="180" r="2.6"/><circle cx="370" cy="180" r="2.6"/></g><rect x="50" y="164" width="20" height="6" fill="#f0e1aa"/><text x="50" y="158" fill="#f0e1aa" text-anchor="start">GROUP A</text><rect x="360" y="164" width="20" height="6" fill="#6fb6d8"/><text x="360" y="158" fill="#6fb6d8" text-anchor="start">GROUP B</text><line x1="68" y1="196" x2="370" y2="196" stroke="#6fb6d8" stroke-width="1.2"/><path d="M60 196 l9 -4 v8 z" fill="#6fb6d8"/><text x="60" y="213" fill="#8a94a3">SET GROUP B, THEN FIRE AT THE SAME STOPS INTO BOTH GROUPS</text><text x="24" y="240" fill="#6fb6d8">03</text><text x="48" y="240" fill="#d9e1ea">ROLL ALONG</text><line x1="60" y1="288" x2="680" y2="288" stroke="#8a94a3" stroke-opacity="0.35"/><g fill="#080c12" stroke="#8a94a3"><circle cx="60" cy="288" r="2.6"/><circle cx="91" cy="288" r="2.6"/><circle cx="122" cy="288" r="2.6"/><circle cx="153" cy="288" r="2.6"/><circle cx="184" cy="288" r="2.6"/><circle cx="215" cy="288" r="2.6"/><circle cx="246" cy="288" r="2.6"/><circle cx="277" cy="288" r="2.6"/><circle cx="308" cy="288" r="2.6"/><circle cx="339" cy="288" r="2.6"/><circle cx="370" cy="288" r="2.6"/><circle cx="401" cy="288" r="2.6"/><circle cx="432" cy="288" r="2.6"/><circle cx="463" cy="288" r="2.6"/><circle cx="494" cy="288" r="2.6"/><circle cx="525" cy="288" r="2.6"/><circle cx="556" cy="288" r="2.6"/><circle cx="587" cy="288" r="2.6"/><circle cx="618" cy="288" r="2.6"/><circle cx="649" cy="288" r="2.6"/><circle cx="680" cy="288" r="2.6"/></g><rect x="50" y="272" width="20" height="6" fill="none" stroke="#f0e1aa" stroke-dasharray="3 2"/><text x="50" y="266" fill="#8a94a3" text-anchor="start">A, LIFTED</text><rect x="360" y="272" width="20" height="6" fill="#6fb6d8"/><text x="360" y="266" fill="#6fb6d8" text-anchor="start">GROUP B</text><rect x="670" y="272" width="20" height="6" fill="#f0e1aa"/><text x="690" y="266" fill="#f0e1aa" text-anchor="end">GROUP A</text><line x1="370" y1="304" x2="672" y2="304" stroke="#6fb6d8" stroke-width="1.2"/><path d="M680 304 l-9 -4 v8 z" fill="#6fb6d8"/><text x="370" y="321" fill="#8a94a3">CARRY GROUP A PAST B: THE GROUPS EXCHANGE ENDS</text><circle cx="27" cy="350" r="2.6" fill="#080c12" stroke="#8a94a3"/><text x="38" y="353" fill="#8a94a3">A STOP: THE SOURCE FIRES AND GRAVITY IS READ</text></g>
-      </svg>
-      <figcaption>How a line is flown. Not to scale: the number of stops, the spacing and the size of each group are not shown.</figcaption>
+      </svg></div>
+      <figcaption>How a line is flown. Not to scale: the number of stops, the spacing and the size of each group are not shown.<span class="pan-hint"> Swipe sideways to see all of it.</span></figcaption>
     </figure>
 
     <p>On Earth this is called a roll-along line, and it is an old technique. What is particular here is doing it with one vehicle and a handful of pods, unattended, on a crater floor with no line of sight to Earth.</p>
@@ -510,7 +516,8 @@
     const d = +inp.value, X = Math.round(cross(d) / 10) * 10;
     $('crossDepth').textContent = d + ' m'; $('crossX').textContent = X + ' m';
     ctx.clearRect(0, 0, W, H);
-    const x0 = W * 0.17, x1 = W * 0.96, yS = H * 0.30, yB = H * 0.88;
+    const narrow = W < 560;
+    const x0 = W * (narrow ? 0.12 : 0.17), x1 = W * (narrow ? 0.9 : 0.96), yS = H * 0.30, yB = H * 0.88;
     const sx = m => x0 + (x1 - x0) * m / 1000, sy = m => yS + (yB - yS) * m / 340;
     // ground
     ctx.fillStyle = '#434851'; ctx.fillRect(0, yS, W, yB - yS);
@@ -531,7 +538,7 @@
     }
     // depth marker
     ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(sx(0), yS); ctx.lineTo(sx(0), yT); ctx.stroke(); ctx.setLineDash([]);
-    label(d + ' m down', sx(0) - 8, (yS + yT) / 2 + 3, 'right', '#d9e1ea');
+    if (!narrow) label(d + ' m down', sx(0) - 8, (yS + yT) / 2 + 3, 'right', '#d9e1ea');
     // refracted path to the crossover point
     const dip = Math.min(X * 0.22, d * 0.9);
     ctx.strokeStyle = '#6fb6d8'; ctx.lineWidth = 1.6;
