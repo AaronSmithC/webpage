@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FROST: A Survey for the Moon&rsquo;s Deep Ice — Aegis Station</title>
+<meta name="description" content="Nothing flown or planned is designed to find ice tens to hundreds of meters below the Moon&rsquo;s shadowed crater floors. FROST is a seismic and gravity line survey that would. What the measurement takes, how a line is flown, what has been shown in simulation, and what has not.">
+<meta property="og:title" content="FROST: A Survey for the Moon&rsquo;s Deep Ice — Aegis Station">
+<meta property="og:description" content="Nothing flown or planned is designed to find ice tens to hundreds of meters below the Moon&rsquo;s shadowed crater floors. FROST is a seismic and gravity line survey that would. What the measurement takes, how a line is flown, what has been shown in simulation, and what has not.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aegisstation.com/frost.html">
+<meta property="og:image" content="https://aegisstation.com/images/moon-water-crater-rim.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0a0e15;
+    --bg-panel:  #0e141d;
+    --ink:       #d9e1ea;
+    --ink-dim:   #8a94a3;
+    --water:     #6fb6d8;
+    --water-deep:#3f7f9e;
+    --hair:      rgba(217, 225, 234, 0.12);
+    --hair-soft: rgba(217, 225, 234, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, system-ui, sans-serif;
+    font-size: 1.14rem;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--water); text-decoration: none; }
+  a:hover, a:focus-visible { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--water); outline-offset: 3px; }
+
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---- Masthead strip ---- */
+  .masthead {
+    border-bottom: 1px solid var(--hair);
+    background: rgba(10, 14, 21, 0.9);
+  }
+  .masthead .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 3.4rem;
+  }
+  .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .brand a { color: var(--ink); }
+  .brand a:hover { color: var(--water); }
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Hero ---- */
+  header.hero {
+    background:
+      radial-gradient(120% 80% at 85% -10%, rgba(63, 127, 158, 0.16), transparent 60%),
+      var(--bg);
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  header.hero .wrap { padding-top: 5rem; padding-bottom: 3.2rem; }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--water); margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: #eef3f8;
+  }
+  .dek {
+    margin-top: 1.6rem;
+    font-size: 1.2rem; line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 34rem;
+  }
+  .dek strong { color: var(--ink); font-weight: 500; }
+
+  /* ---- Body ---- */
+  main .wrap { padding-top: 3.5rem; padding-bottom: 2rem; }
+
+  main p { margin-bottom: 1.5rem; }
+
+  h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em;
+    color: #eef3f8;
+    margin: 3.2rem 0 1.3rem;
+    padding-top: 0.4rem;
+  }
+  h2 .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; font-weight: 400;
+    color: var(--water-deep);
+    letter-spacing: 0.1em;
+    margin-right: 0.8rem;
+    vertical-align: 0.28em;
+  }
+
+  em { color: var(--ink); font-style: italic; }
+
+  .pull {
+    margin: 3rem 0;
+    padding: 1.6rem 0 1.6rem 1.6rem;
+    border-left: 2px solid var(--water);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: 1.55rem; line-height: 1.35; letter-spacing: -0.01em;
+    color: #eef3f8;
+  }
+
+  ol.recs {
+    margin: 0 0 1.8rem 1.4rem;
+    padding: 0;
+  }
+  ol.recs li {
+    margin-bottom: 0.9rem;
+    padding-left: 0.3rem;
+  }
+  ol.recs li strong { color: #eef3f8; font-weight: 500; }
+
+  .note {
+    margin-top: 2.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--hair-soft);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem; line-height: 1.7; letter-spacing: 0.04em;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    margin-top: 3rem;
+    border-top: 1px solid var(--hair);
+    background: var(--bg-panel);
+  }
+  footer .wrap { padding-top: 2.4rem; padding-bottom: 4rem; }
+  .sig {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink); font-size: 0.98rem; font-weight: 500;
+  }
+  .sig span { color: var(--ink-dim); font-weight: 400; }
+  .backrow {
+    margin-top: 1.6rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    display: flex; gap: 1.4rem; flex-wrap: wrap;
+  }
+  .backrow a { color: var(--ink-dim); }
+  .backrow a:hover { color: var(--water); }
+
+  @media (max-width: 600px) {
+    body { font-size: 1.06rem; }
+    header.hero .wrap { padding-top: 3.5rem; padding-bottom: 2.4rem; }
+    .pull { font-size: 1.3rem; }
+    h2 .num { display: block; margin: 0 0 0.3rem; }
+  }
+
+  table.flows {
+    width: 100%; border-collapse: collapse;
+    margin: 1.6rem 0 2.2rem;
+    font-size: 0.93rem; line-height: 1.5;
+  }
+  table.flows th, table.flows td {
+    text-align: left; vertical-align: top;
+    padding: 0.7rem 0.8rem 0.7rem 0;
+    border-bottom: 1px solid var(--hair-soft);
+  }
+  table.flows th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink-dim); font-weight: 400;
+    border-bottom: 1px solid var(--hair);
+  }
+  table.flows td:first-child { color: #eef3f8; font-weight: 500; white-space: nowrap; }
+  table.flows td:last-child { color: var(--ink-dim); font-size: 0.86rem; }
+  @media (max-width: 600px) {
+    table.flows, table.flows thead, table.flows tbody, table.flows tr, table.flows th, table.flows td { display: block; }
+    table.flows thead { display: none; }
+    table.flows tr { padding: 0.9rem 0; border-bottom: 1px solid var(--hair-soft); }
+    table.flows td { border: 0; padding: 0.2rem 0; }
+    table.flows td:first-child { white-space: normal; }
+  }
+  ol.recs li a, p.note a { color: var(--water); }
+  .wrap-wide { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+  figure.art { margin: 0; }
+  main figure.art { margin: 2.6rem 0 3rem; }
+  .hero-art { border-bottom: 1px solid var(--hair-soft); padding: 3rem 0; background: var(--bg); }
+  figure.art img, figure.art svg {
+    width: 100%; height: auto; display: block;
+    border: 1px solid var(--hair-soft);
+    border-radius: 4px;
+  }
+  figure.art figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem; line-height: 1.6; letter-spacing: 0.06em;
+    color: var(--ink-dim);
+  }
+
+  /* ---- Demo figure ---- */
+  figure.demo { margin: 2.6rem 0 3rem; }
+  figure.demo canvas {
+    display: block; width: 100%;
+    background: #080c12;
+    border: 1px solid var(--hair-soft); border-radius: 4px;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem;
+    margin-top: 0.8rem;
+  }
+  .controls button {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink); background: var(--bg-panel);
+    border: 1px solid var(--hair); border-radius: 3px;
+    padding: 0.55rem 0.9rem; cursor: pointer;
+  }
+  .controls button:hover { border-color: var(--water); color: #fff; }
+  .controls label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.06em; color: var(--ink-dim);
+    display: flex; flex-direction: column; gap: 0.3rem; flex: 1 1 16rem;
+  }
+  .controls input[type=range] { width: 100%; accent-color: var(--water); }
+  .controls label b { color: var(--ink); font-weight: 500; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.74rem;
+    letter-spacing: 0.04em; color: var(--ink-dim);
+  }
+  .stats b { color: var(--ink); font-weight: 500; }
+  .status {
+    margin-top: 0.8rem; min-height: 3.2em;
+    font-size: 0.98rem; line-height: 1.55; color: var(--ink);
+  }
+  figure.demo figcaption {
+    margin-top: 0.8rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+    line-height: 1.6; letter-spacing: 0.06em; color: var(--ink-dim);
+  }
+  .controls button[aria-pressed="true"] { border-color: var(--water); color: #fff; background: rgba(111, 182, 216, 0.14); }
+  .controls button:disabled { opacity: 0.4; cursor: default; }
+  .controls .group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .facts {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: 2.4rem; max-width: 40rem;
+    border: 1px solid var(--hair); border-radius: 4px;
+  }
+  .facts div { padding: 0.9rem 1.1rem 1rem; border-right: 1px solid var(--hair-soft); }
+  .facts div:last-child { border-right: 0; }
+  .facts b {
+    display: block; font-family: 'Space Grotesk', sans-serif; font-weight: 500;
+    font-size: 1.2rem; line-height: 1.3; color: #eef3f8;
+  }
+  .facts span {
+    display: block; margin-top: 0.35rem;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.64rem; line-height: 1.5;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim);
+  }
+  @media (max-width: 600px) {
+    .facts { grid-template-columns: 1fr; }
+    .facts div { border-right: 0; border-bottom: 1px solid var(--hair-soft); }
+    .facts div:last-child { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap">
+    <div class="brand"><a href="index.html">Aegis Station</a></div>
+    <div class="kicker">Survey Design</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Lunar Water</div>
+    <h1>FROST: A Survey for the Moon&rsquo;s Deep Ice</h1>
+    <p class="dek">Nothing flown or planned is designed to find ice tens to hundreds of meters below the Moon&rsquo;s shadowed crater floors. <strong>FROST is a survey that would: a seismic line and a gravity reading at every stop.</strong> It exists as flight software and simulation. No hardware has been built.</p>
+    <div class="facts">
+      <div><b>Tens to hundreds of meters</b><span>Depth of the ice it looks for</span></div>
+      <div><b>Two methods, one line</b><span>Seismic refraction and gravity</span></div>
+      <div><b>Simulation only</b><span>No hardware built or tested</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="hero-art">
+  <div class="wrap-wide">
+    <figure class="art">
+      <img src="images/frost_survey_section.svg" width="1200" height="675" alt="Cross-section of a permanently shadowed crater floor. A vehicle presses a seismic source to the ground partway along a survey line, with a group of receivers at each end. Sound travels down, along the top of a buried body of ice, and back up to the receivers. Above, a gravity curve read at every stop dips over the body.">
+      <figcaption>The survey in one picture: sound timed along a line, and gravity read at every stop. Not to scale. A drawing, not a simulation.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <p>Two earlier pages lead here. <a href="where-the-moons-water-came-from.html">Where the Moon&rsquo;s Water Came From</a> sets out four proposed sources of lunar water. <a href="what-has-to-be-flown.html">What Has to Be Flown</a> puts five flights in order and says that if only one could be sent, it should be a geophysics traverse. This page describes the survey Aegis Station Infrastructure has designed for that traverse.</p>
+
+    <p>This site has an interest and should say so. The program described here depends on lunar water at industrial scale, and would like the question answered. Nothing on this page assumes the answer is yes. A survey that crosses the oldest polar ground and finds no thick ice is as much a result as one that finds it.</p>
+
+    <p>FROST stands for Fast Refractor Observation by Seismic Traverse. It is named for what it looks for: frost from the Moon&rsquo;s own eruptions, buried under everything since. It is unrelated to the FROST laboratory chamber at Berkeley Lab, which freezes simulated lunar soil for study.</p>
+
+    <h2><span class="num">01</span>The question, and what either answer is worth</h2>
+
+    <p>Is there thick ice tens to hundreds of meters below the floors of the Moon&rsquo;s permanently shadowed craters?</p>
+
+    <p>NASA&rsquo;s 2020 study of lunar water measurements sorts the water into classes. Of the deepest it says: &ldquo;No validated way of mapping/identifying deposits deeper than 1 m (possibly use seismic, GPR).&rdquo; One peer-reviewed model puts frost from the Moon&rsquo;s eruptions in polar deposits up to several hundred meters thick (Wilcoski, Hayne and Landis 2022), and another buries ice layers at about 100 meters under impact debris (Tai Udovicic et al. 2023). These are hypotheses. The volcanic one is not the prevailing expectation, and there are published objections to it, which the origins page gives in full.</p>
+
+    <p>Either answer is worth having. A body 100 meters thick and half ice by volume holds about 46 tonnes of ice under each square meter of crater floor. The top meter of the same ground, if it were solid ice, would hold less than one. If such a body exists, it is a resource of another order than the one today&rsquo;s instruments are sent to measure. If the ground the model names is crossed and no such body is found, the hypothesis has been tested where it places the ice, and planning for lunar water can rest on the shallow ground.</p>
+
+    <h2><span class="num">02</span>What is flown or planned</h2>
+
+    <p>As verified from primary sources in December 2026. Dates are as announced and may move.</p>
+
+    <table class="flows">
+      <thead><tr><th>Asset</th><th>Reach below the surface</th><th>Bears on ice at tens to hundreds of meters</th></tr></thead>
+      <tbody>
+        <tr><td>VIPER, PROMISE</td><td>Drill and neutron sensing to 1 m</td><td>Built for the top meter. Researchers plan to listen to VIPER&rsquo;s drill with its own accelerometers, which they say &ldquo;might let us detect ice much deeper&rdquo;</td></tr>
+        <tr><td>South Pole Seismic Station</td><td>A crew-operated source and three geophones, to several meters</td><td>No: one site, several meters</td></tr>
+        <tr><td>LEMS, Farside Seismic Suite, SPIDER</td><td>Passive seismometers at single stations</td><td>Not designed for it</td></tr>
+        <tr><td>Lunar Terrain Vehicle</td><td>Radar and spectrometer; structure to more than 40 m</td><td>In part: NASA says it will help &ldquo;search for possible locations of ice&rdquo;; how it would tell ice-bearing from dry ground at depth is not stated</td></tr>
+        <tr><td>Chang&rsquo;e-7</td><td>Passive seismograph; rover radar to 40 m and 400 m</td><td>In part: the same caveat</td></tr>
+        <tr><td>LUPEX, MAGPIE</td><td>Drill to 1.5 m; radar to 10 m</td><td>No</td></tr>
+        <tr><td>Apollo 14, 16, 17</td><td>Explosive sources and short geophone arrays; layers resolved to more than 1 km at Apollo 17</td><td>Shows the method reaches the depth on the Moon; equatorial</td></tr>
+      </tbody>
+    </table>
+
+    <p>The drills stop at 1 to 1.5 meters, where orbiters already read. The seismic stations are single stations. The only planned polar instruments that state a depth beyond a few meters are radars.</p>
+
+    <p>The idea of a roving seismic survey for lunar ice is not new and is not claimed here. A 2020 workshop abstract proposed a source rover with receiver rovers, and the German Aerospace Center has tested a seismic source in a lunar analog facility. A 2026 paper combined laboratory measurements on icy simulant with models and concluded that &ldquo;seismic exploration techniques are a robust tool for characterizing lunar water resources&rdquo; (Lisabeth, Schmerr and Siegler 2026). It proposes no mission of its own, but its authors are reported as planning to use VIPER as it stands: the rover&rsquo;s percussive drill as a source of seismic waves and its navigation accelerometers as sensors. That would be a first look below the top meter from one place, with a source and sensors built for other jobs. None of these, as far as could be found, is manifested as a survey for ice at this depth.</p>
+
+    <h2><span class="num">03</span>Why radar does not settle it</h2>
+
+    <p>A radar&rsquo;s depth of penetration is a statement about the signal, not about what the signal can tell apart. A radar sees a boundary by the change in permittivity across it. One radar study takes the relative permittivity of water ice as 3.11 and that of dry regolith as 3 in its comparison case, a few percent apart; it notes that real regolith is often lower, which widens the difference, and it concludes that a radar of enough dynamic range can detect an ice-bearing layer in the top tens of centimeters (Takekura, Miyamoto and Kobayashi 2025). In seismic speed, icy simulant is reported two to three times as fast as dry.</p>
+
+    <p>A 2025 study of the south polar craters states that &ldquo;radar identification of lunar ice has so far remained ambiguous&rdquo; (Himani et al. 2025). A field study of ice buried under volcanic tephra in Iceland found &ldquo;ambiguity associated with identifying the unique signature of ice within low-loss stratigraphies&rdquo; and called it &ldquo;a possible challenge for its identification in the martian or lunar subsurface using radar&rdquo; (Shoemaker et al. 2024).</p>
+
+    <p>These studies concern ice at or near the surface, and none tests the radars in the table. This page does not claim that those radars cannot find deep ice. No primary source was found stating that they tell ice-bearing from dry regolith at depth, and the published work gives reason to want a second, independent method beside them.</p>
+
+    <h2><span class="num">04</span>What the measurement takes</h2>
+
+    <p>This is stated so that any builder could meet it. It does not depend on any one vehicle.</p>
+
+    <ol class="recs">
+      <li><strong>A source that can be fired many times, at many points along a line.</strong> Explosive charges, which Apollo used at this depth, are ruled out: a charge fires once, and its strength cannot be set or repeated. A swept source is commanded. It can be repeated, summed, weakened or stopped.</li>
+      <li><strong>Receivers several times farther away than the target is deep.</strong> A faster layer at depth is heard first only beyond a certain distance. A short fixed array cannot see these depths however strong the source.</li>
+      <li><strong>Shots from both ends of each line.</strong> Timing from one end cannot separate a dipping layer from a faster one.</li>
+      <li><strong>Gravity read at the same stops.</strong> A body in which ice stands in place of ground is lighter than its surroundings and is a gravity low: about 1.4 to 1.9 milligal over a body 100 meters thick and half ice. A fast layer that is also light is the signature of massive ice. Two independent methods that agree are a result. One alone is an anomaly.</li>
+      <li><strong>More than one line, and crossing.</strong> A deposit has a shape, and one line gives one section through it.</li>
+    </ol>
+
+  <figure class="demo">
+    <canvas id="cCross" role="img" aria-label="Cross-section of ground with a buried fast layer. As the layer is set deeper, the distance at which its arrival is heard first moves farther from the source, and the line of receivers has to grow."></canvas>
+    <div class="controls">
+      <label><span>Top of the buried body: <b id="crossDepth">100 m</b> below the surface</span>
+        <input id="crossIn" type="range" min="50" max="300" step="5" value="100" aria-label="Depth to the top of the buried body, in meters">
+      </label>
+    </div>
+    <div class="stats"><span>The body is heard first beyond <b id="crossX">240 m</b></span><span>A line has to reach well past that</span></div>
+    <figcaption>How long a line has to be. The distances at 50, 100, 200 and 300 m are arithmetic with the layer speeds Apollo 17 measured and a body two and a half times as fast as the ground it replaces; between them the figure interpolates. A drawing, not a simulation.</figcaption>
+  </figure>
+
+    <p>Two limits belong with the requirement. Refraction does not see a layer much thinner than the seismic wavelength, a few tens of meters here, so thin or broken ice needs gravity or another method. And ice that only fills the pores of regolith adds mass: such a layer is fast but not light, and this survey does not tell it from rock.</p>
+
+    <p>A survey gives a shape. Grade and composition take a sample, which means a hole afterward.</p>
+
+    <h2><span class="num">05</span>How a line is flown</h2>
+
+    <p>One vehicle carries the source and two groups of receiver pods. It sets one group at the start of a line and drives out, stopping at intervals to press the source to the ground, sweep, listen, and read gravity. At the far end it sets the second group and drives back, firing at the same points into both. Each pod has then heard shots from near and far and from both directions, which is what a long receiver line with a source at each end would give. For the next stretch the first group is lifted and carried past the second, and the line rolls along.</p>
+
+    <figure class="art">
+      <svg viewBox="0 0 720 368" role="img" aria-label="Three steps of a roll-along survey line. One: the vehicle sets receiver group A at the start and drives out, firing at each stop. Two: it sets group B at the far end and drives back, firing at the same stops into both groups. Three: it lifts group A and carries it past group B to the next far end.">
+        <rect width="720" height="368" fill="#080c12"/><g font-family="'IBM Plex Mono', monospace" font-size="10" letter-spacing="0.6"><text x="24" y="24" fill="#6fb6d8">01</text><text x="48" y="24" fill="#d9e1ea">OUT</text><line x1="60" y1="72" x2="370" y2="72" stroke="#8a94a3" stroke-opacity="0.35"/><g fill="#080c12" stroke="#8a94a3"><circle cx="60" cy="72" r="2.6"/><circle cx="91" cy="72" r="2.6"/><circle cx="122" cy="72" r="2.6"/><circle cx="153" cy="72" r="2.6"/><circle cx="184" cy="72" r="2.6"/><circle cx="215" cy="72" r="2.6"/><circle cx="246" cy="72" r="2.6"/><circle cx="277" cy="72" r="2.6"/><circle cx="308" cy="72" r="2.6"/><circle cx="339" cy="72" r="2.6"/><circle cx="370" cy="72" r="2.6"/></g><rect x="50" y="56" width="20" height="6" fill="#f0e1aa"/><text x="50" y="50" fill="#f0e1aa" text-anchor="start">GROUP A</text><line x1="60" y1="88" x2="362" y2="88" stroke="#6fb6d8" stroke-width="1.2"/><path d="M370 88 l-9 -4 v8 z" fill="#6fb6d8"/><text x="60" y="105" fill="#8a94a3">SET GROUP A, THEN FIRE AT EVERY STOP</text><text x="24" y="132" fill="#6fb6d8">02</text><text x="48" y="132" fill="#d9e1ea">BACK</text><line x1="60" y1="180" x2="370" y2="180" stroke="#8a94a3" stroke-opacity="0.35"/><g fill="#080c12" stroke="#8a94a3"><circle cx="60" cy="180" r="2.6"/><circle cx="91" cy="180" r="2.6"/><circle cx="122" cy="180" r="2.6"/><circle cx="153" cy="180" r="2.6"/><circle cx="184" cy="180" r="2.6"/><circle cx="215" cy="180" r="2.6"/><circle cx="246" cy="180" r="2.6"/><circle cx="277" cy="180" r="2.6"/><circle cx="308" cy="180" r="2.6"/><circle cx="339" cy="180" r="2.6"/><circle cx="370" cy="180" r="2.6"/></g><rect x="50" y="164" width="20" height="6" fill="#f0e1aa"/><text x="50" y="158" fill="#f0e1aa" text-anchor="start">GROUP A</text><rect x="360" y="164" width="20" height="6" fill="#6fb6d8"/><text x="360" y="158" fill="#6fb6d8" text-anchor="start">GROUP B</text><line x1="68" y1="196" x2="370" y2="196" stroke="#6fb6d8" stroke-width="1.2"/><path d="M60 196 l9 -4 v8 z" fill="#6fb6d8"/><text x="60" y="213" fill="#8a94a3">SET GROUP B, THEN FIRE AT THE SAME STOPS INTO BOTH GROUPS</text><text x="24" y="240" fill="#6fb6d8">03</text><text x="48" y="240" fill="#d9e1ea">ROLL ALONG</text><line x1="60" y1="288" x2="680" y2="288" stroke="#8a94a3" stroke-opacity="0.35"/><g fill="#080c12" stroke="#8a94a3"><circle cx="60" cy="288" r="2.6"/><circle cx="91" cy="288" r="2.6"/><circle cx="122" cy="288" r="2.6"/><circle cx="153" cy="288" r="2.6"/><circle cx="184" cy="288" r="2.6"/><circle cx="215" cy="288" r="2.6"/><circle cx="246" cy="288" r="2.6"/><circle cx="277" cy="288" r="2.6"/><circle cx="308" cy="288" r="2.6"/><circle cx="339" cy="288" r="2.6"/><circle cx="370" cy="288" r="2.6"/><circle cx="401" cy="288" r="2.6"/><circle cx="432" cy="288" r="2.6"/><circle cx="463" cy="288" r="2.6"/><circle cx="494" cy="288" r="2.6"/><circle cx="525" cy="288" r="2.6"/><circle cx="556" cy="288" r="2.6"/><circle cx="587" cy="288" r="2.6"/><circle cx="618" cy="288" r="2.6"/><circle cx="649" cy="288" r="2.6"/><circle cx="680" cy="288" r="2.6"/></g><rect x="50" y="272" width="20" height="6" fill="none" stroke="#f0e1aa" stroke-dasharray="3 2"/><text x="50" y="266" fill="#8a94a3" text-anchor="start">A, LIFTED</text><rect x="360" y="272" width="20" height="6" fill="#6fb6d8"/><text x="360" y="266" fill="#6fb6d8" text-anchor="start">GROUP B</text><rect x="670" y="272" width="20" height="6" fill="#f0e1aa"/><text x="690" y="266" fill="#f0e1aa" text-anchor="end">GROUP A</text><line x1="370" y1="304" x2="672" y2="304" stroke="#6fb6d8" stroke-width="1.2"/><path d="M680 304 l-9 -4 v8 z" fill="#6fb6d8"/><text x="370" y="321" fill="#8a94a3">CARRY GROUP A PAST B: THE GROUPS EXCHANGE ENDS</text><circle cx="27" cy="350" r="2.6" fill="#080c12" stroke="#8a94a3"/><text x="38" y="353" fill="#8a94a3">A STOP: THE SOURCE FIRES AND GRAVITY IS READ</text></g>
+      </svg>
+      <figcaption>How a line is flown. Not to scale: the number of stops, the spacing and the size of each group are not shown.</figcaption>
+    </figure>
+
+    <p>On Earth this is called a roll-along line, and it is an old technique. What is particular here is doing it with one vehicle and a handful of pods, unattended, on a crater floor with no line of sight to Earth.</p>
+
+    <h2><span class="num">06</span>What has been done, and what has not</h2>
+
+    <p>The survey has been designed to the requirement above. Its flight software is written on NASA&rsquo;s core Flight System. A simulator stands in for the ground, built on the layer speeds Apollo 17 measured, and ground tools turn the stored records into speed, depth and thickness without being told what the simulated ground holds.</p>
+
+    <p>The survey has been flown from end to end in simulation. In one flight a buried body 100 meters down was recovered within 2% in speed and depth. In others, including a flight over dry ground, it correctly reported nothing found.</p>
+
+    <p class="pull">Every one of those results is a simulation, and Aegis Station Infrastructure built both the simulated ground and the tools that read it.</p>
+
+    <p>Agreement between them shows that the survey design, the software and the analysis are consistent and that the procedure works from end to end. It does not show how real ground behaves. Nothing here has been tested on hardware or on real ground. The largest open number is the strength of a source held down only by a vehicle&rsquo;s weight: how many sweeps a stop needs follows from it, and it could be several times too few or too many.</p>
+
+    <p>FROST is the larger successor to <a href="wok.html">WOK</a>, a small prospecting rover whose flight software is public and can be built and run by anyone. FROST&rsquo;s software is not published. The capability class both belong to is defined on this site as <a href="subsurface-ice-deposit-assessment.html">Subsurface Ice Deposit Assessment</a>.</p>
+
+    <h2><span class="num">07</span>Two instruments that do not exist yet</h2>
+
+    <p><strong>A swept seismic source on a vehicle.</strong> No swept source has operated on the Moon, as far as could be found. The nearest planned is the handheld source the Artemis IV crew will use, for structure to several meters. A source carried by a vehicle, pressed down by the vehicle&rsquo;s own weight and sized for a target 100 meters down, has not been built for flight.</p>
+
+    <p><strong>A gravimeter read along a traverse.</strong> One gravimeter has been carried along a lunar traverse, on Apollo 17 in 1972. Its final report gives an accuracy of better than 2 milligal from the flight results, and NASA&rsquo;s description of the instrument gives 0.5 to 1 milligal. The signal sought here is about that size. A field gravimeter on Earth resolves roughly 0.01 milligal, so the instrument this survey needs lies between the two: finer than what flew, coarser than what is routine on Earth, and able to read from a vehicle on ground near 40 kelvin.</p>
+
+    <p>Both are instrument developments, not purchases. Each would serve surveys other than this one, and either could be started before any vehicle is chosen.</p>
+
+    <h2><span class="num">08</span>It does not need a vehicle of its own</h2>
+
+    <p>Nothing in the survey requires its own vehicle. The source, the pods, the gravimeter and the flight software could ride as a payload on a vehicle built for other work. What the survey asks of such a host is short: that it can rest most of its weight on the source plate, place and recover the pods or let the payload do so, supply the energy, and drive the line unattended. The flight software reaches all hardware through one layer, and driving a host means filling in that layer for the host&rsquo;s interface.</p>
+
+    <p>Whether any vehicle now ordered for the south polar region could carry this load, or work in permanent shadow, is not known here.</p>
+
+    <h2><span class="num">09</span>Three ways this can be acted on</h2>
+
+    <p>Aegis Station Infrastructure offers analysis and software, taken to a hand-off point: the survey design, the flight software, the simulator, the ground tools, and a statement of what the survey requires of a vehicle, a lander, a power system and the two instruments. It does not build hardware.</p>
+
+    <ol class="recs">
+      <li><strong>Fund that work.</strong> The buyer receives the design, the software and the requirements, and decides afterward whether to build to them.</li>
+      <li><strong>Build to the requirement in section 04, without Aegis Station Infrastructure.</strong> It is stated here so that any builder can meet it.</li>
+      <li><strong>Compete it.</strong> A solicitation for a deep-ice survey would be welcome and would be answered.</li>
+    </ol>
+
+    <p>In each case the question in section 01 gets a measurement designed for its depth.</p>
+
+    <p class="note">Why this is on this site: the Aegis Station program gates on lunar water at industrial scale. This is the survey that would say whether a concentrated deposit is there.</p>
+
+    <p class="note">Sources. Mission dates are as announced and may move. The radar quotations are from the published papers; the Apollo gravimeter figures are from its final report and NASA&rsquo;s instrument description.<br><br>
+    NASA, Lunar Water ISRU Measurement Study, <a href="https://ntrs.nasa.gov/citations/20205008626">NASA/TM-20205008626</a>, 2020.
+    Wilcoski, Hayne and Landis 2022, <a href="https://doi.org/10.3847/PSJ/ac649c">Planetary Science Journal</a>.
+    Tai Udovicic et al. 2023, <a href="https://doi.org/10.1029/2022JE007567">JGR Planets</a>.
+    Lisabeth, Schmerr and Siegler 2026, <a href="https://doi.org/10.1126/sciadv.adz7220">Science Advances</a>; their plans for VIPER and the Berkeley Lab chamber as reported by <a href="https://dailygalaxy.com/2026/08/new-way-detect-hidden-ice-moon/">The Daily Galaxy</a>, August 4, 2026.
+    Takekura, Miyamoto and Kobayashi 2025, <a href="https://doi.org/10.3390/rs17061050">Remote Sensing</a>.
+    Himani et al. 2025, <a href="https://doi.org/10.3847/PSJ/adbbe5">Planetary Science Journal</a>.
+    Shoemaker et al. 2024, <a href="https://doi.org/10.1029/2023JE007834">JGR Planets</a>.
+    Courville, Putzig, Sava et al. 2020, <a href="https://www.hou.usra.edu/meetings/lunarsurface2020/pdf/5055.pdf">workshop abstract</a>.
+    German Aerospace Center, <a href="https://www.dlr.de/en/latest/news/2025/water-ice-on-the-moon-simulated-detection-in-the-luna-facility">release of November 17, 2025</a>.
+    NASA, <a href="https://www.nasa.gov/news-release/nasa-selects-instruments-for-artemis-lunar-terrain-vehicle/">Lunar Terrain Vehicle instruments</a>, 2025.
+    Kovach and Watkins 1976, <a href="https://ntrs.nasa.gov/api/citations/19760018052/downloads/19760018052_V1.pdf">Apollo active seismic final report</a>.
+    Buck et al. 1973, <a href="https://ntrs.nasa.gov/citations/19730015763">Traverse Gravimeter Experiment final report</a>.
+    NASA Planetary Data System, <a href="https://pds-geosciences.wustl.edu/lunar/urn-nasa-pds-a17tg_traverse_gravity/document/a17l_tg.txt">Apollo 17 traverse gravimeter</a>.
+    Aegis Station Infrastructure, <a href="https://github.com/Aegis-Station-Infrastructure/wok-cfs">WOK flight software</a>.
+    </p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">A.S. <span>&mdash; Principal Architect, Aegis Station</span></div>
+    <div class="backrow">
+      <a href="index.html">&larr; Home</a>
+      <a href="what-has-to-be-flown.html">What Has to Be Flown</a>
+      <a href="where-the-moons-water-came-from.html">Where the Moon&rsquo;s Water Came From</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const MONO = "'IBM Plex Mono', monospace";
+  const $ = id => document.getElementById(id);
+  const c = $('cCross'), ctx = c.getContext('2d'), inp = $('crossIn');
+  // Distance beyond which the body's arrival is first, at four depths to its top (m).
+  const PTS = [[50, 110], [100, 240], [200, 540], [300, 850]];
+  const cross = d => {
+    for (let i = 1; i < PTS.length; i++) {
+      if (d <= PTS[i][0]) {
+        const [d0, x0] = PTS[i - 1], [d1, x1] = PTS[i];
+        return x0 + (x1 - x0) * (d - d0) / (d1 - d0);
+      }
+    }
+    return PTS[PTS.length - 1][1];
+  };
+  let W = 0, H = 0;
+  function fit() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.clientWidth || 600; H = Math.round(W * (W < 560 ? 0.95 : 0.56));
+    c.style.height = H + 'px';
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  function label(text, x, y, align, color) {
+    ctx.font = '10px ' + MONO; ctx.textAlign = align || 'left';
+    ctx.fillStyle = color || 'rgba(138,148,163,0.9)'; ctx.fillText(text.toUpperCase(), x, y);
+  }
+  function draw() {
+    const d = +inp.value, X = Math.round(cross(d) / 10) * 10;
+    $('crossDepth').textContent = d + ' m'; $('crossX').textContent = X + ' m';
+    ctx.clearRect(0, 0, W, H);
+    const x0 = W * 0.17, x1 = W * 0.96, yS = H * 0.30, yB = H * 0.88;
+    const sx = m => x0 + (x1 - x0) * m / 1000, sy = m => yS + (yB - yS) * m / 340;
+    // ground
+    ctx.fillStyle = '#434851'; ctx.fillRect(0, yS, W, yB - yS);
+    ctx.fillStyle = '#3b4048'; ctx.fillRect(0, sy(120), W, yB - sy(120));
+    // body
+    const yT = sy(d), xa = 0, xb = W;
+    ctx.fillStyle = '#a9d3e8'; ctx.globalAlpha = 0.9;
+    ctx.fillRect(xa, yT, xb - xa, Math.min(yB - yT, sy(d + 100) - yT)); ctx.globalAlpha = 1;
+    label('fast, light body', sx(980), yT + 13, 'right', '#0a0e15');
+    // surface and scale
+    ctx.strokeStyle = '#d9e1ea'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, yS); ctx.lineTo(W, yS); ctx.stroke();
+    ctx.strokeStyle = 'rgba(217,225,234,0.25)'; ctx.lineWidth = 1;
+    for (let m = 0; m <= 1000; m += 250) {
+      ctx.beginPath(); ctx.moveTo(sx(m), yS); ctx.lineTo(sx(m), yS + 5); ctx.stroke();
+      label(m + ' m', sx(m), H - 9, 'center');
+      ctx.beginPath(); ctx.moveTo(sx(m), yB); ctx.lineTo(sx(m), yB + 5); ctx.stroke();
+    }
+    // depth marker
+    ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(sx(0), yS); ctx.lineTo(sx(0), yT); ctx.stroke(); ctx.setLineDash([]);
+    label(d + ' m down', sx(0) - 8, (yS + yT) / 2 + 3, 'right', '#d9e1ea');
+    // refracted path to the crossover point
+    const dip = Math.min(X * 0.22, d * 0.9);
+    ctx.strokeStyle = '#6fb6d8'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(sx(0), yS); ctx.lineTo(sx(dip), yT); ctx.lineTo(sx(X - dip), yT); ctx.lineTo(sx(X), yS); ctx.stroke();
+    // receivers: unheard before X, heard first after
+    for (let m = 50; m <= 1000; m += 50) {
+      ctx.fillStyle = m >= X ? '#6fb6d8' : 'rgba(138,148,163,0.55)';
+      ctx.fillRect(sx(m) - 2, yS - 9, 4, 8);
+    }
+    // source
+    ctx.fillStyle = '#f0e1aa'; ctx.fillRect(sx(0) - 7, yS - 12, 14, 11);
+    label('source', sx(0), yS - 17, 'center', '#f0e1aa');
+    // crossover marker
+    ctx.strokeStyle = '#f0e1aa'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx(X), yS - 14); ctx.lineTo(sx(X), yS - 48); ctx.stroke();
+    label('heard first beyond ' + X + ' m', sx(X) + (X > 620 ? -6 : 6), yS - 50, X > 620 ? 'right' : 'left', '#f0e1aa');
+  }
+  inp.addEventListener('input', draw);
+  addEventListener('resize', fit);
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+
+</body>
+</html>
